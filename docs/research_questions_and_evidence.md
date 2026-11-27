@@ -127,3 +127,7 @@ The research brief proposes the following work. The repository audit located no 
 Full allocation-block separation is required. Internal buffered OOF was rejected. The complete external source screen found zero declared allocation crossings, but the fixed-threshold yield was only 1 unverified crop(s). The 512/512 matched bundle remains unavailable. [docs/NEGATIVE_MINING_DESIGN_REVIEW.md](NEGATIVE_MINING_DESIGN_REVIEW.md)
 
 The prospectively amended version-2 source diagnostic at confidence .25 yielded four uncertain crop proposals, including an adjacent-frame pair; the .50 version yielded one. Neither meets the 512-hard-crop requirement. Source-family reservation is a declared engineering heuristic; other families remain unaudited under a revised policy. [Current design review](NEGATIVE_MINING_DESIGN_REVIEW.md)
+
+## RQ2 extension: resolution control
+
+E0@1280 uses the same v3 settings as E0@960 except input resolution at train and unified evaluation. Seed17 is running; seeds42/123 remain prespecified. The actual-AMP optimizer/resume preflight is DIAGNOSTIC. No resolution efficacy result exists yet. Primary paired contrast: E0@1280 minus E0@960; secondary: E0@1280 versus E1-P2@960. [Prospective protocol and limits](E0_1280_RESOLUTION_CONTROL.md)

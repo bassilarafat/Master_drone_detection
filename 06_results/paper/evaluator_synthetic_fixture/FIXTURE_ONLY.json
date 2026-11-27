@@ -1,0 +1,6 @@
+{
+  "synthetic": true,
+  "purpose": "Export-schema and metric demonstration only; not detector/paper results",
+  "model_loaded": false,
+  "training": false
+}

@@ -1,0 +1,109 @@
+{
+  "images": 4,
+  "GT": 2,
+  "TP": 1,
+  "FP": 3,
+  "FN": 1,
+  "precision": 0.25,
+  "recall": 0.5,
+  "F1": 0.3333333333333333,
+  "mAP50": 0.504950495049505,
+  "mAP50_95": 0.5049504950495048,
+  "AP_by_iou": {
+    "0.50": 0.504950495049505,
+    "0.55": 0.504950495049505,
+    "0.60": 0.504950495049505,
+    "0.65": 0.504950495049505,
+    "0.70": 0.504950495049505,
+    "0.75": 0.504950495049505,
+    "0.80": 0.504950495049505,
+    "0.85": 0.504950495049505,
+    "0.90": 0.504950495049505,
+    "0.95": 0.504950495049505
+  },
+  "AP_by_class_and_iou": {
+    "0.50": {
+      "0": 0.504950495049505
+    },
+    "0.55": {
+      "0": 0.504950495049505
+    },
+    "0.60": {
+      "0": 0.504950495049505
+    },
+    "0.65": {
+      "0": 0.504950495049505
+    },
+    "0.70": {
+      "0": 0.504950495049505
+    },
+    "0.75": {
+      "0": 0.504950495049505
+    },
+    "0.80": {
+      "0": 0.504950495049505
+    },
+    "0.85": {
+      "0": 0.504950495049505
+    },
+    "0.90": {
+      "0": 0.504950495049505
+    },
+    "0.95": {
+      "0": 0.504950495049505
+    }
+  },
+  "fp_subtype_counts": {
+    "Background": 2,
+    "Localization": 0,
+    "Duplicate": 1,
+    "ClassConfusion": 0,
+    "InvalidBox": 0
+  },
+  "FP_per_image": 0.75,
+  "recall_by_size": {
+    "Tiny": {
+      "GT": 1,
+      "TP": 1,
+      "FN": 0,
+      "recall": 1.0
+    },
+    "Small": {
+      "GT": 1,
+      "TP": 0,
+      "FN": 1,
+      "recall": 0.0
+    },
+    "Medium": {
+      "GT": 0,
+      "TP": 0,
+      "FN": 0,
+      "recall": null
+    },
+    "Large": {
+      "GT": 0,
+      "TP": 0,
+      "FN": 0,
+      "recall": null
+    }
+  },
+  "background_only": {
+    "annotation_empty_images": 2,
+    "verified_negative_images": 2,
+    "verified_negative_images_with_fp": 1,
+    "false_positive_rate": 0.5,
+    "annotation_empty_fp_image_rate": 0.5,
+    "reason": null
+  },
+  "operating_confidence": 0.25,
+  "matching_iou": 0.5,
+  "AP_prediction_floor": 0.001,
+  "AP_definition": "101-recall-point precision-envelope mean; IoU .50:.05:.95; score-ordered one-to-one matching; maxDet=300 post-NMS; not full COCO crowd/area evaluation",
+  "semantic_fp_counts": {
+    "unreviewed": 3
+  },
+  "synthetic_fixture": true,
+  "not_paper_results": true,
+  "model_loaded": false,
+  "real_dataset_used": false
+}

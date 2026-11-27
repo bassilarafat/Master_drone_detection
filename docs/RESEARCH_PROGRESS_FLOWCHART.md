@@ -152,3 +152,24 @@ flowchart TD
     class Requirement,Source,Boundary,Screen,Yield completed
     class Internal,Review,Shortfall,Next blocked
 ```
+
+```mermaid
+flowchart TD
+    Base["Completed v3 E0/E1 study at 960 · six verified endpoints"]
+    Base --> Resolution["Resolution-only E0@1280 · preserve v3 batch4 / AMP / accumulation4"]
+    Resolution --> Gate["Actual AMP + MuSGD state + resume preflight passed"]
+    Gate --> Lock["New version2 executable lock"]
+    Lock --> S17["Seed17 running · no endpoint yet"]
+    Lock --> S42["Seed42 queued after verified seed17 endpoint"]
+    Lock --> S123["Seed123 queued after verified seed42 endpoint"]
+    S17 --> Endpoint["Every seed: fixed epoch100 last.pt + unified Validation"]
+    S42 --> Endpoint
+    S123 --> Endpoint
+    Endpoint --> Contrast["Paired resolution and P2 contrasts · mean + sample SD"]
+    classDef done fill:#dcf2e9,stroke:#257253,color:#14392b
+    classDef ongoing fill:#fff4c8,stroke:#967412,color:#493900
+    classDef pending fill:#e9effb,stroke:#3a5f99,color:#193050
+    class Base,Resolution,Gate,Lock done
+    class S17 ongoing
+    class S42,S123,Endpoint,Contrast pending
+```

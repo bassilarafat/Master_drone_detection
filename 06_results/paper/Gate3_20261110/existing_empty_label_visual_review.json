@@ -1,0 +1,11 @@
+{
+  "image": "images/train/train_00639.jpg",
+  "image_sha256": "9ee1601089cb0cb74e931f32aeaa62e9e0e19e0a42477703fd2e6335486a40cc",
+  "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "reviewer": "Codex visual inspection",
+  "observation": "No recognizable UAV observed in the native-resolution frame; sky, trees/buildings and promotional text are visible.",
+  "independent_human_certification": false,
+  "negative_pool_approval": false,
+  "source_modified": false,
+  "model_used": false
+}

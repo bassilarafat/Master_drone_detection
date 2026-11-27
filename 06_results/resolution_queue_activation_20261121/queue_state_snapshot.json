@@ -1,0 +1,20 @@
+{
+  "status": "WAITING_FOR_ACTIVE_RUN",
+  "queue_started_at_utc": "2026-11-21T21:36:45.716759+00:00",
+  "plan_sha256": "9242d6bc2125f62829f5e8a900e288559b32adcb5b7fccc6bc0585c215071a47",
+  "seeds": [
+    17,
+    42,
+    123
+  ],
+  "completed_seeds": [],
+  "launches": [],
+  "abrupt_exit_resumes": {},
+  "idle_sleep_prevention": true,
+  "evaluation_split": "val",
+  "test_inference": false,
+  "heartbeat_at_utc": "2026-11-21T21:38:15.848164+00:00",
+  "current_seed": 17,
+  "worker_state": "TRAINING",
+  "last_completed_epoch": 87
+}

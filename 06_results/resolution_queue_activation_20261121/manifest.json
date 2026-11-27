@@ -1,0 +1,22 @@
+{
+  "generated_at_utc": "2026-11-21T21:38:29.414111+00:00",
+  "snapshot_note": "Live queue state and logs continue changing; copied state is bound. Scientific configuration remains unchanged.",
+  "sha256": {
+    "04_experiments/controlled_yolo26_resolution_v1/queue_20261121_overnight/plan.json": "9242d6bc2125f62829f5e8a900e288559b32adcb5b7fccc6bc0585c215071a47",
+    "04_experiments/controlled_yolo26_resolution_v1/queue_20261121_overnight/launch.json": "f33d8a1a38d581f644fbd5f702957549769249c7b3a5edb51db5d940c151fdc0",
+    "06_results/resolution_queue_activation_20261121/verification.json": "52a60129da8518ce9f5003315740f7de637355729b02ab98b208d42f8c9b28cd",
+    "06_results/resolution_queue_activation_20261121/queue_state_snapshot.json": "873c828b26c76ad964b4d967bf298450de9278323c33e5a277fdc1d05b009c2f",
+    "tools/queue_resolution_training.py": "807765b85a57db361dda2661fda7709c2fcdd56554f3f5627574cd6243a14dcc",
+    "tools/summarize_resolution_endpoints.py": "e77cbf94b79074c2f684ee5ff5c60ed5390b85e9ea657c4bcb769fc696657e17",
+    "tools/run_e0_resolution_control.py": "c5a4263939a71215eed3a427de6519193e83d5e220edb1c19bbfd24270437ca0",
+    "tests/test_resolution_queue.py": "cdacb79a568241119ffbed139592f2fb7ed7a599c628e62003787f4fb301e761",
+    "06_results/resolution_queue_checks_20261121.log": "abb59888e52b3f5530239952632f6203145f31582b3adec30c216350b203b63e",
+    "configs/paper/E0_1280_RESOLUTION_CONTROL_V2.json": "d982b6d01b3db65f65369de933512a736d08ee5ebbb0af5e2e7342fa65cfa1da",
+    "configs/paper/E0_1280_RESOLUTION_CONTROL_V2_LOCK.json": "01cd41d4cf3e49074bf49819f5d342f175c9dcf26c8deb4ab09d7bf51d00d4fd",
+    "docs/RESEARCH_PROGRESS_DASHBOARD.md": "397438adfe1e89ac4984e810dcc4f63090316ff5ef630b48d82a34ca774663a2",
+    "docs/E0_1280_RESOLUTION_CONTROL.md": "28e6e7aa42f615167c49a621b4993f935259ead2b3203746645fdc9179c3b1a9",
+    "docs/experiment_registry.csv": "bc4ed04b5ca8100e087de0baff0e5bfb0cffed5b79ba56371b43728839ff7854",
+    "docs/research_progress_dashboard.html": "3b92b59e91bcf7b5d21325f9a366678220713946644c6f40f51586ce29b23494",
+    "docs/RESEARCH_PROGRESS_FLOWCHART.md": "afafaaa15530fdaa226608265273fb2a709a353a83943950d8300bd5a7c47093"
+  }
+}

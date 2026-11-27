@@ -1,0 +1,5 @@
+image,pred_id,x1,y1,x2,y2,confidence,pred_class,status,matched_gt,iou,fp_subtype
+SYNTHETIC_positive,0,10,10,20,20,0.9,0,TP,0,1.0,
+SYNTHETIC_positive,1,10,10,20,20,0.8,0,FP,,1.0,Duplicate
+SYNTHETIC_positive,2,60,60,70,70,0.7,0,FP,,0.0,Background
+SYNTHETIC_verified_background,0,5,5,10,10,0.6,0,FP,,0,Background

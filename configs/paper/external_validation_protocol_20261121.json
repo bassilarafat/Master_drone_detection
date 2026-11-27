@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "protocol_id": "DUT_External_Independent_Validation_20261121",
+  "created_date": "2026-11-21",
+  "status": "template_frozen_pending_dataset_and_checkpoint_lock",
+  "execution_count": "one final external run per selected model",
+  "final_inference_permitted": false,
+  "dataset": {
+    "name": null,
+    "version_or_release": null,
+    "source_url": null,
+    "license_and_provenance_record": null,
+    "requested_channel": "RGB/visible",
+    "verified_channel": null,
+    "manifest_path": null,
+    "manifest_sha256": null,
+    "overlap_and_duplicate_audit_against_clean_v2": null,
+    "native_recording_or_video_identifiers_verified": null
+  },
+  "population": {
+    "inclusion_rules": null,
+    "exclusion_rules": null,
+    "frame_sampling_policy": null,
+    "explicit_all_frames_rule": null,
+    "frame_selection_seed": null,
+    "sample_counts_and_coverage": null,
+    "annotation_policy": null
+  },
+  "exposure_history": {
+    "prior_inspection": null,
+    "model_development_use": null,
+    "relationship_to_preliminary_rgpt_results": "RGPT pre-samples remain preliminary and are not a final external confirmation.",
+    "independence_criterion": "No external image, frame or group may inform model, threshold or checkpoint selection."
+  },
+  "model_selection": {
+    "allowed_selection_partition": "Clean_v2 Validation only",
+    "architecture_and_arm_selection_rule": null,
+    "checkpoint_selection_rule": null,
+    "selected_experiment_ids_and_seeds": null,
+    "checkpoint_manifest_sha256": null,
+    "threshold_tuning_on_external_scores": false
+  },
+  "inference": {
+    "image_size": null,
+    "letterbox_policy": null,
+    "batch_size": null,
+    "precision": null,
+    "head_selection": null,
+    "nms_or_nms_free_path": null,
+    "prediction_confidence_floor": null,
+    "operating_confidence_threshold": null,
+    "nms_iou": null,
+    "max_detections": null,
+    "test_time_augmentation": false,
+    "software_environment": null,
+    "evaluator_identity": null
+  },
+  "metrics": {
+    "primary_metric": null,
+    "secondary_metrics": ["precision", "recall", "Tiny recall", "Small recall", "FP", "FN"],
+    "matching_iou": 0.5,
+    "ap_definition": null,
+    "size_convention": "GT box area in original image pixels",
+    "aggregate_rule": null,
+    "statistical_unit": "recording/scene group, not frame, unless independence is independently verified",
+    "confidence_interval_method": null,
+    "bootstrap_repetitions": null,
+    "bootstrap_seed": null
+  },
+  "preservation": {
+    "save_predictions": true,
+    "save_no_detection_images": true,
+    "planned_output_location": null,
+    "missing_or_failed_sample_policy": "Record explicitly; never silently impute or omit.",
+    "freeze_timestamp_before_inference": null,
+    "protocol_and_manifest_lock_required": true
+  },
+  "amendment_rule": "After outcome exposure, preserve this version and original results. Amendments require a new dated file and prior-hash record."
+}

@@ -1,0 +1,17 @@
+{
+  "experiment_id": "E1",
+  "seed": 2026,
+  "config": "configs/paper/E1.yaml",
+  "config_sha256": "ea0def6a8a4d14c9d4822a404058c93d8f2c46ca944399e51a179b52c5a8c9e3",
+  "dataset_release": {
+    "path": "02_datasets/DUT_Anti_UAV_Clean_v2",
+    "release_id": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "manifest_sha256": "ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "freeze_sha256": "9d26198e83d537b96734c48de3220fc0c46646e15d81525d8036d6eb57c6c058",
+    "release_record": "configs/datasets/DUT_Anti_UAV_Clean_v2.release.json",
+    "release_record_sha256": "4b923ae230a4dd80b62f51b9cf2e4bc98bcb2b430392a84eaaa5513e484755a5"
+  },
+  "status": "NOT_STARTED",
+  "checkpoint": "run/weights/last.pt",
+  "protocol_sha256": "c5fc01f5fcb1d030b5a5373bb4ef4c0b986ac29ce2d4c3d88d6c7897dcf5c584"
+}

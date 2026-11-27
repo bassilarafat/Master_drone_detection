@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "protocol_id": "YOLO26s_E0_1280_20261121",
+  "created_date": "2026-11-21",
+  "status": "prospective_not_executed",
+  "purpose": "Measure the declared E0 baseline at 1280 pixels after leakage, P2 and latency comparisons are separated.",
+  "dataset": {
+    "path": "02_datasets/DUT_Anti_UAV_Clean_v2",
+    "release_id": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "split": "Clean_v2 Train for fitting; Validation for model and threshold decisions",
+    "test_locked": true
+  },
+  "arm": {
+    "experiment_id": "E0_Y26",
+    "architecture": "YOLO26s",
+    "negative_mode": "none",
+    "initialization": "public YOLO26s pretrained shared-backbone only",
+    "backbone_transfer": "modules 0..10 inclusive"
+  },
+  "seeds": [17, 42, 123],
+  "training": {
+    "epochs": 100,
+    "imgsz": 1280,
+    "batch": 1,
+    "nbs": 16,
+    "warmup_epochs": 0,
+    "mosaic": 0,
+    "amp": false,
+    "deterministic": true,
+    "resume": false,
+    "pretrained": false
+  },
+  "evaluation": {
+    "development_split": "val",
+    "imgsz": 1280,
+    "prediction_conf": 0.001,
+    "operating_conf": 0.25,
+    "matching_iou": 0.5,
+    "nms_iou": 0.7,
+    "checkpoint": "epoch 100 last.pt",
+    "test_locked": true
+  },
+  "comparison_rule": "Paired per seed against the E0@960 arm without retrospective selection.",
+  "reporting": ["AP50", "AP50:95", "precision", "recall", "Tiny recall", "Small recall", "FP", "FN"],
+  "amendment_rule": "Do not modify this version after outcome exposure; add a dated amendment file."
+}

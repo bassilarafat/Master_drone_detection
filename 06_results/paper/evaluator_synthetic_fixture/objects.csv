@@ -1,0 +1,6 @@
+image,kind,status,gt_id,pred_id,size,fp_subtype,iou,confidence,box
+SYNTHETIC_positive,GT,TP,0,0,Tiny,,1.0,0.9,"[10, 10, 20, 20]"
+SYNTHETIC_positive,PRED,FP,,1,,Duplicate,1.0,0.8,"[10, 10, 20, 20]"
+SYNTHETIC_positive,PRED,FP,,2,,Background,0.0,0.7,"[60, 60, 70, 70]"
+SYNTHETIC_miss,GT,FN,0,,Small,,0,,"[20, 20, 60, 60]"
+SYNTHETIC_verified_background,PRED,FP,,0,,Background,0,0.6,"[5, 5, 10, 10]"

@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED_ACTIVE_QUEUE",
+  "verified_at_utc": "2026-11-21T21:38:29.411918+00:00",
+  "supervisor_pid": 24752,
+  "queue_plan_sha256": "9242d6bc2125f62829f5e8a900e288559b32adcb5b7fccc6bc0585c215071a47",
+  "queue_sources_hashes_verified": true,
+  "independent_heartbeat_observed": true,
+  "adopted_existing_seed17": true,
+  "no_duplicate_worker_launches": true,
+  "seeds42_and123_queued": true,
+  "idle_sleep_request_active": true,
+  "stderr_empty": true,
+  "tests": "7 passed",
+  "postprocessor_smoke_check": "Exact metric replay matched the existing 1827-image E0 seed17 frozen Validation export; no detector inference",
+  "scientific_config_sha256_unchanged": true,
+  "evaluation_split": "val",
+  "test_inference": false,
+  "E2_E3_started": false,
+  "original_official_results_count": 6,
+  "registry_records": 145
+}

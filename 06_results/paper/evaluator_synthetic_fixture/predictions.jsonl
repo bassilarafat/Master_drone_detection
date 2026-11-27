@@ -1,0 +1,4 @@
+{"image": "SYNTHETIC_positive", "split": "synthetic", "targets": [{"box": [10, 10, 20, 20], "class": 0}], "predictions": [{"box": [10, 10, 20, 20], "class": 0, "confidence": 0.9}, {"box": [10, 10, 20, 20], "class": 0, "confidence": 0.8}, {"box": [60, 60, 70, 70], "class": 0, "confidence": 0.7}], "negative_verified": false}
+{"image": "SYNTHETIC_miss", "split": "synthetic", "targets": [{"box": [20, 20, 60, 60], "class": 0}], "predictions": [], "negative_verified": false}
+{"image": "SYNTHETIC_verified_background", "split": "synthetic", "targets": [], "predictions": [{"box": [5, 5, 10, 10], "class": 0, "confidence": 0.6}], "negative_verified": true}
+{"image": "SYNTHETIC_clear_background", "split": "synthetic", "targets": [], "predictions": [], "negative_verified": true}

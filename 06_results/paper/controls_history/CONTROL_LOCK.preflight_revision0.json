@@ -1,0 +1,19 @@
+{
+  "protocol_sha256": "f98025cf21c14dd304873d03806921d85676f4d92a47893ab5c1a802c528142c",
+  "config_sha256": {
+    "E0": "84890961c0a992f0f6efa809e36a3c5bcb5a23eac940a800980e7278ffacd272",
+    "E1": "c9f707c08c53b7c15eb99683496ef5eb45667b61e0916f6907557c71f2051661",
+    "E2": "7a5a28e66ba0a12df54fd329a10565e6ae2ba10d4ef2c0c2ac9ab49a2c69b7ae",
+    "E3": "dc1a79248fb1c12b369b8864a7d2af0c2fed144ef86bf381ca6c3c905170c4b9"
+  },
+  "dataset_release": {
+    "path": "02_datasets/DUT_Anti_UAV_Clean_v2",
+    "release_id": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "manifest_sha256": "ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "freeze_sha256": "9d26198e83d537b96734c48de3220fc0c46646e15d81525d8036d6eb57c6c058",
+    "release_record": "configs/datasets/DUT_Anti_UAV_Clean_v2.release.json",
+    "release_record_sha256": "4b923ae230a4dd80b62f51b9cf2e4bc98bcb2b430392a84eaaa5513e484755a5"
+  },
+  "training_started": false,
+  "test_unlocked": false
+}

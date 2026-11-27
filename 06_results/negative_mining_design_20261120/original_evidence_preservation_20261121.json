@@ -1,0 +1,10 @@
+{
+  "status": "VERIFIED",
+  "checked_at_utc": "2026-11-21T09:07:57.965644+00:00",
+  "basis": "06_results/controlled_yolo26_v3_three_seed_audit_20261120/verification.json",
+  "basis_sha256": "cb81e878d271e558043056274bd711398252f111aa509d7f025c7c7ab291e55d",
+  "source_hash_entries_verified": 4394,
+  "method": "Completed validate_preparation.py: all recorded original source SHA256 values, six official rows, historical branches A/B/E/F, statistics, 878 links and 139 cards passed.",
+  "verifier_script_sha256": "f295d197297dfe15dbf799c9d8b0fdaee4a5b08814766c02a593d215d5f0dbbc",
+  "training_or_inference_by_preservation_check": false
+}

@@ -6,7 +6,7 @@
 > **Primary contribution** · Evaluation integrity through scene-group-aware dataset reconstruction  
 > **Secondary case study** · The whole YOLO26s high-resolution P2 variant  
 > **Controlled status** · Six of six runs evaluated and replayed. All three seed pairs complete. **Next dependency: a sufficient allocation-separated source and verified E2/E3 data.**
-> **Next executable study** · E0@1280 resolution control is prospectively defined. The synthetic AMP loss/backward preflight passed with only 50.2 MB allocated-memory margin, so training remains unauthorized pending a real optimizer-state preflight and lock.
+> **Resolution extension** · Actual AMP/optimizer/resume preflight passed. E0@1280 seed 17 is running; seeds 42/123 are queued for unattended sequential execution. Fixed epoch100 results are pending. [Protocol and execution review](E0_1280_RESOLUTION_CONTROL.md)
 
 ## Controlled study · Clean_v2 Validation
 
@@ -36,7 +36,7 @@
 | A · Dataset integrity | Can historical splitting expose related scenes? | ✅ Release and audits complete | A01–A14 and the old-boundary analysis. A15 split-effect experiment is planned. A16 points to branch F. |
 | B · Historical and exploratory detectors | What did earlier models and error analyses show? | ⚪ Historical / 🟠 exploratory | Original YOLOv8, P2, YOLO26, GAM, EXP004 preparation, old Test and four-cell evaluations. |
 | C · Controlled P2 | What changes when the declared P2 variant replaces the baseline? | ✅ Six runs and three pairs verified | All endpoint metrics and exported rows reproduced. Next dependency is the E2/E3 discovery design and verified matched negatives. |
-| C2 · E0 resolution control | Can E0@1280 match P2@960 on Tiny recall at lower or higher practical cost? | 🔵 Prospective · preflight only | E0@1280 protocol: seeds 17/42/123, 100 epochs, batch 4, accumulation 4, `last.pt`, Validation-only. [Preflight](/D:/master/Master_Drone_Detection/06_results/e0_1280_preflight_20261121/preflight.json) |
+| C2 · E0 resolution control | Can E0@1280 account for the observed P2@960 difference? | 🟡 Seed17 running · 42/123 planned | Same sealed v3 settings except train/eval resolution. No official endpoint yet. [Execution review](E0_1280_RESOLUTION_CONTROL.md) |
 | D · Negative selection | Do random backgrounds help, and does error-driven selection outperform random? | 🔴 Blocked · all six seeds | Freeze mining and matched verified negatives. Acquire an independent negative benchmark. |
 | E · External validation | Do results generalize to other recordings? | ⚪ Historical diagnostics / 🔴 final study blocked | Finish the prospective protocol and exposure audit before inference. |
 | F · Multi-detector re-benchmarking | Does reconstruction shift absolute performance or ranking? | 🔵 Planned | YOLOv8s, YOLO11s, YOLO26s, RT-DETR-R18 and Faster R-CNN are candidate families. |
@@ -159,15 +159,15 @@ Each card has one stable registry ID. A training run with its sealed endpoint is
 | OFFICIAL CONTROLLED | 6 |
 | HISTORICAL | 29 |
 | EXPLORATORY | 12 |
-| DIAGNOSTIC | 42 |
+| DIAGNOSTIC | 45 |
 | SUPERSEDED | 27 |
 | INVALID / EXCLUDED | 8 |
-| PLANNED | 15 |
+| PLANNED | 18 |
 
-**139 records** overall, including **97** with execution or audit evidence. The rest document prospective or retired plans, untrained designs or unverified setups.
+**145 records** overall, including **101** with execution or audit evidence. The rest document prospective or retired plans, untrained designs or unverified setups.
 
 <details>
-<summary><b>C · Controlled P2 study</b> — 14 records</summary>
+<summary><b>C · Controlled P2 study</b> — 20 records</summary>
 
 #### C-42-FAIL · E0 seed 42 • failed first launch
 
@@ -376,6 +376,60 @@ Each card has one stable registry ID. A training run with its sealed endpoint is
 - **Limit** — Fixed development Validation population. Seed SD measures training variability. Actual optimizer counts differ by up to two updates across arms, and resume histories differ. External confirmation and verified negative-only evaluation remain open.
 - **Next dependency** — Prepare matched Train-only negatives after discovery-design resolution.
 - **Evidence** — [summary.json](../04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/evaluation/val/summary.json) · [evaluation.json](../04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/evaluation/val/evaluation.json) · [recall_by_size.csv](../04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/evaluation/val/recall_by_size.csv) · [fp_subtypes.csv](../04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/evaluation/val/fp_subtypes.csv) · [images.csv](../04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/evaluation/val/images.csv) · [state.json](../04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/state.json) · [initialization.json](../04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/run/initialization.json) · [resolved_training.json](../04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/resolved_training.json) · [20261119T040756650377_46072e56a543496d9734075adc2ed383.json](../04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/events/20261119T040756650377_46072e56a543496d9734075adc2ed383.json) · [20261119T154342316981_4fdcfd52089841e3bc93d7692c390a22.json](../04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/events/20261119T154342316981_4fdcfd52089841e3bc93d7692c390a22.json) · [results.csv](../04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/run/results.csv) · [E1_seed42_20261119_060708.stdout.log](../04_experiments/controlled_yolo26_v3/logs/E1_seed42_20261119_060708.stdout.log) · [verification.json](../06_results/controlled_yolo26_v3_three_seed_audit_20261120/verification.json) · [paired_differences.csv](../06_results/controlled_yolo26_v3_three_seed_audit_20261120/paired_differences.csv) · [CONTROLLED_P2_THREE_SEED_RESULTS.md](CONTROLLED_P2_THREE_SEED_RESULTS.md)
+
+
+#### C-RES1280-OLD-PREFLIGHT · Archived float32 backward-only resolution preflight
+
+**Complete / insufficient execution scope** · DIAGNOSTIC · RQ2
+
+- **Finding** — Batch4 float32 backward completed. args.amp was assigned without an autocast context; no optimizer/EMA state was exercised.
+- **Limit** — The 50,215,424-byte allocated-memory margin does not qualify actual AMP optimizer-state training.
+- **Evidence** — [preflight.json](../06_results/e0_1280_preflight_20261121/preflight.json) · [E0_1280_RESOLUTION_CONTROL.md](E0_1280_RESOLUTION_CONTROL.md) · [preflight_e0_1280.py](../tools/preflight_e0_1280.py)
+
+
+#### C-RES1280-PREFLIGHT-FAILED · Optimizer preflight attempt1 / process permission failure
+
+**Failed / before optimizer updates** · DIAGNOSTIC · RQ2
+
+- **Finding** — Windows sandbox denied multiprocessing pipes before optimizer updates. Full dataset integrity check passed.
+- **Limit** — An execution-environment failure; no E0@1280 efficacy conclusion.
+- **Evidence** — [preflight.json](../06_results/e0_1280_optimizer_preflight_20261121/preflight.json) · [E0_1280_RESOLUTION_CONTROL.md](E0_1280_RESOLUTION_CONTROL.md)
+
+
+#### C-RES1280-PREFLIGHT · Actual AMP optimizer and resume resolution preflight
+
+**Complete** · DIAGNOSTIC · RQ2
+
+- **Finding** — Fixed 128 Train / 4 Val execution subset. Observed autocast/FP16; actual optimizer steps 1 then 9 after resume. Minimum reserved headroom 2.313049 GiB.
+- **Limit** — Subset execution only. Native subset AP is not an official endpoint; headroom is an engineering screen.
+- **Evidence** — [preflight.json](../06_results/e0_1280_optimizer_preflight_20261121_attempt2/preflight.json) · [E0_1280_RESOLUTION_CONTROL.md](E0_1280_RESOLUTION_CONTROL.md) · [state_restore_witness.json](../06_results/e0_1280_optimizer_preflight_20261121_attempt2/state_restore_witness.json) · [E0_1280_RESOLUTION_CONTROL_V2_LOCK.json](../configs/paper/E0_1280_RESOLUTION_CONTROL_V2_LOCK.json)
+
+
+#### C-RES1280-SEED17 · E0 resolution control at 1280 / seed 17
+
+**Running / official endpoint pending** · PLANNED · RQ2
+
+- **Finding** — Full fixed-population training launched; official epoch100 endpoint remains unavailable.
+- **Limit** — PLANNED labels the unmeasured endpoint; status separately records execution. Do not compare partial trainer metrics as the final result.
+- **Evidence** — [state.json](../04_experiments/controlled_yolo26_resolution_v1/E0_Y26_1280/seed_17/state.json) · [E0_1280_RESOLUTION_CONTROL.md](E0_1280_RESOLUTION_CONTROL.md) · [E0_1280_RESOLUTION_CONTROL_V2_LOCK.json](../configs/paper/E0_1280_RESOLUTION_CONTROL_V2_LOCK.json) · [resolved_training.json](../04_experiments/controlled_yolo26_resolution_v1/E0_Y26_1280/seed_17/resolved_training.json)
+
+
+#### C-RES1280-SEED42 · E0 resolution control at 1280 / seed 42
+
+**Queued / official endpoint pending** · PLANNED · RQ2
+
+- **Finding** — Prespecified resolution-only arm queued for automatic sequential execution; no completed training or endpoint.
+- **Limit** — PLANNED labels the unmeasured endpoint; status separately records execution. Do not compare partial trainer metrics as the final result.
+- **Evidence** — [E0_1280_RESOLUTION_CONTROL_V2.json](../configs/paper/E0_1280_RESOLUTION_CONTROL_V2.json) · [E0_1280_RESOLUTION_CONTROL.md](E0_1280_RESOLUTION_CONTROL.md) · [E0_1280_RESOLUTION_CONTROL_V2_LOCK.json](../configs/paper/E0_1280_RESOLUTION_CONTROL_V2_LOCK.json)
+
+
+#### C-RES1280-SEED123 · E0 resolution control at 1280 / seed 123
+
+**Queued / official endpoint pending** · PLANNED · RQ2
+
+- **Finding** — Prespecified resolution-only arm queued for automatic sequential execution; no completed training or endpoint.
+- **Limit** — PLANNED labels the unmeasured endpoint; status separately records execution. Do not compare partial trainer metrics as the final result.
+- **Evidence** — [E0_1280_RESOLUTION_CONTROL_V2.json](../configs/paper/E0_1280_RESOLUTION_CONTROL_V2.json) · [E0_1280_RESOLUTION_CONTROL.md](E0_1280_RESOLUTION_CONTROL.md) · [E0_1280_RESOLUTION_CONTROL_V2_LOCK.json](../configs/paper/E0_1280_RESOLUTION_CONTROL_V2_LOCK.json)
 
 </details>
 
@@ -1910,3 +1964,11 @@ Add a registry row for a new experiment or distinct evaluation. Preserve the ID 
 The researcher requires full allocation-block separation. Internal OOF was retired. The external source passed its declared overlap screen, but yielded only 1 unverified candidate crop(s) at confidence .50, below the required 512. E2/E3 remain blocked by candidate-source sufficiency, verification and source/protocol integration. [docs/NEGATIVE_MINING_DESIGN_REVIEW.md](NEGATIVE_MINING_DESIGN_REVIEW.md)
 
 Version 2 used the official operating confidence .25 and produced four uncertain candidate crops from the same 2,398 frames, including an adjacent-frame pair. Version 1 (.50, one crop) is preserved. Neither yield supplies the required 512 verified hard negatives. The source reservation heuristic and possible future policy changes are explicit in the design review.
+
+## Resolution-control launch · 21 November 2026
+
+E0@1280 seed17 is running under a new lock and isolated output directory. The actual AMP/optimizer-state preflight passed; the old backward-only memory diagnostic is explicitly qualified. Seeds42/123 remain planned. The original six official results are unchanged. Endpoint evidence remains PLANNED until the fixed epoch100 export exists, even while execution status is Running. [Execution review](E0_1280_RESOLUTION_CONTROL.md)
+
+## Unattended continuation authorized
+
+The researcher explicitly authorized completing the remaining resolution runs while away. A separate operational queue adopts active seed17, then starts42 and123 only after the previous worker exits with epoch100 evaluation and dataset integrity verified. Idle system sleep is inhibited while the queue process is alive; screen-off remains allowed. Known failures and manual pauses stop advancement. E2/E3 remain blocked. The scientific configuration and its earlier automatic-followup default are unchanged; the new authorization governs sequencing only. [Queue plan](../04_experiments/controlled_yolo26_resolution_v1/queue_20261121_overnight/plan.json) ? [Live queue state](../04_experiments/controlled_yolo26_resolution_v1/queue_20261121_overnight/state.json)

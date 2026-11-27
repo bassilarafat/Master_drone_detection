@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "experiments": {
+    "E0": "READY_FOR_APPROVED_TRAINING",
+    "E1": "READY_FOR_APPROVED_TRAINING",
+    "E2": "BLOCKED_NEGATIVE_REVIEW",
+    "E3": "BLOCKED_NEGATIVE_REVIEW"
+  },
+  "model_training_started": false,
+  "real_dataset_predictions_generated": false,
+  "test_unlocked": false,
+  "test_evaluated": false,
+  "expected_blockers": "E2/E3 require explicitly verified matched negative bundle; E0/E1 await user training approval"
+}

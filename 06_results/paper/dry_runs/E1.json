@@ -1,0 +1,42 @@
+{
+  "status": "READY_FOR_APPROVED_TRAINING",
+  "experiment_id": "E1",
+  "seed": 17,
+  "config_sha256": "ff11d907a4fcfa3c1eea95b7d31139efb13a2c3dbf2a488da77e13f1f5d213ec",
+  "protocol_sha256": "a4f55bb5a419939aa3c5cf2cfd2f4dd4eaf0bcac7524f674df217e36e1c36876",
+  "dataset_release": {
+    "release_id": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "manifest_sha256": "ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "freeze_sha256": "9d26198e83d537b96734c48de3220fc0c46646e15d81525d8036d6eb57c6c058"
+  },
+  "physical_batch": 1,
+  "gradient_accumulation": 16,
+  "nominal_effective_batch": 16,
+  "epochs": 100,
+  "imgsz": 960,
+  "checkpoint_selection": "last.pt epoch100",
+  "negative_samples": 0,
+  "blockers": [],
+  "implementation_sha256": {
+    "src/drone_detection/__main__.py": "3129adff95e0f38b87ab34cddfc27082c7892bcaec267ff5d40f160fdf55b44a",
+    "src/drone_detection/cli.py": "a9c0735a96570ce5e28b9789d2a6fe4e2e7c6c35ef01d1539409bc0aa7e26cb4",
+    "src/drone_detection/data_audit.py": "4add1bda480be668b8090f3e514377742d21f6666da0de2d97c9e249643c2efd",
+    "src/drone_detection/dataset_snapshot.py": "8b461f0b52053fb0de4515c29d18a864964b87b859f5df7f2b7711087fff5ac3",
+    "src/drone_detection/metrics.py": "6e85ce0f22345b736d91e54b94adc7b2a44c94dbef48d55b5daf17810428bffb",
+    "src/drone_detection/paper_audit.py": "e93fbef755f404fe5cfa4001aefc594f3102fdc65da969da8bb173c3da8ea9de",
+    "src/drone_detection/paper_cli.py": "02be2849e26bfc1a3be3fc91abbc56b5dc0929a775b4880553cf5d3b8f6af7c0",
+    "src/drone_detection/paper_common.py": "037b19a9eed5f18899be4d61705bb13aeef269530b18b4beecd668fb00b3f4c7",
+    "src/drone_detection/paper_metrics.py": "9041288b53f7b7a2d2a54bfd7f6ac15ab9594f1b58833f06b6a721f7d0e08ca9",
+    "src/drone_detection/paper_negatives.py": "190c3d601d1a121ed8cba77cd39887d55fa8afcc2471c380021464242669f759",
+    "src/drone_detection/paper_runner.py": "2214007dbfb5adc4b7412c454af32b8ec81618f8978259dffbcabac80c4a6082",
+    "src/drone_detection/paper_seal.py": "853d5caf1103b917456a08b9063caae7e5d6e886b8451e72192ce5a6beceef22",
+    "src/drone_detection/paper_setup.py": "07cfa3865ba4a02a504d55e64a07a06569689ac1f46e4c9878d13ec65c1b89ef",
+    "src/drone_detection/paper_weights.py": "ae78b1a80988dbf930ec3a642ad2e97e8b2edb07780c69f967f38d42465bdd69",
+    "src/drone_detection/paths.py": "49cc3b154052f2346ed62bdd8c5659a06127d2c7ff5ddebab7f57f1c11c9a68f",
+    "src/drone_detection/training.py": "44102b8d4b049eb31fe8ee6977df52c89008ee90d8da6c3416aa555456ce74f6"
+  },
+  "model_loaded": false,
+  "training_called": false,
+  "test_evaluated": false,
+  "frozen_dataset_writes": 0
+}

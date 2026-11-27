@@ -1,0 +1,11 @@
+{
+  "status": "SUPERSEDED_DIAGNOSTIC_SCRIPT_FAILURE",
+  "failures": [
+    "Loss components are a dictionary in the pinned Ultralytics version, not a tensor; serialization failed after E0 backward.",
+    "The original filename-only cache check incorrectly counted two SHA-pinned frozen embedding .npy payloads as caches. Full release SHA verification passed."
+  ],
+  "actual_work": "One E0 forward/backward before the serialization error; no E1 attempt in that process; no optimizer update or checkpoint.",
+  "correction": "Handle dictionary loss components and compare existing cache-like payload inventory before/after, in addition to full SHA verification.",
+  "accepted_run": "../../pretraining_review_20261110/gpu_preflight.json",
+  "dataset_was_not_modified": true
+}

@@ -199,3 +199,16 @@ Each row below is the **last recorded epoch**, including stopped attempts. These
 | D-EXT-SOURCE | DIAGNOSTIC | Complete | 160 Train clips contain 149,528 annotation entries. Conservative filename-family reservation leaves 8 clips and 2,398 absence-flag candidates. | [Source](../06_results/external_negative_source_audit_20261120/source_audit.json) |
 | D-EXT-YIELD | EXPLORATORY | Complete | At confidence .50, 1 detection(s) over 2,398 source frames produced 1 unverified crop(s), below 512 required hard negatives. | [Source](../06_results/external_negative_yield_check_20261121/progress.json) |
 | D-EXT-YIELD-V2 | EXPLORATORY | Complete | At confidence .25, 4 detections over 2,398 source frames produced 4 unverified crops, including one adjacent-frame pair; below 512 required hard negatives. | [Source](../06_results/external_negative_yield_check_v2_20261121/progress.json) |
+
+## Resolution extension: execution evidence, no official endpoint yet
+
+[Protocol and execution review](E0_1280_RESOLUTION_CONTROL.md). Native subset preflight metrics are excluded from efficacy tables.
+
+| ID | Evidence level | Status | Finding | Source |
+| --- | --- | --- | --- | --- |
+| C-RES1280-OLD-PREFLIGHT | DIAGNOSTIC | Complete / insufficient execution scope | Batch4 float32 backward completed. args.amp was assigned without an autocast context; no optimizer/EMA state was exercised. | [Source](../06_results/e0_1280_preflight_20261121/preflight.json) |
+| C-RES1280-PREFLIGHT-FAILED | DIAGNOSTIC | Failed / before optimizer updates | Windows sandbox denied multiprocessing pipes before optimizer updates. Full dataset integrity check passed. | [Source](../06_results/e0_1280_optimizer_preflight_20261121/preflight.json) |
+| C-RES1280-PREFLIGHT | DIAGNOSTIC | Complete | Fixed 128 Train / 4 Val execution subset. Observed autocast/FP16; actual optimizer steps 1 then 9 after resume. Minimum reserved headroom 2.313049 GiB. | [Source](../06_results/e0_1280_optimizer_preflight_20261121_attempt2/preflight.json) |
+| C-RES1280-SEED17 | PLANNED | Running / official endpoint pending | Full fixed-population training launched; official epoch100 endpoint remains unavailable. | [Source](../04_experiments/controlled_yolo26_resolution_v1/E0_Y26_1280/seed_17/state.json) |
+| C-RES1280-SEED42 | PLANNED | Planned / not started | Prespecified resolution-only arm; no completed training or endpoint. | [Source](../configs/paper/E0_1280_RESOLUTION_CONTROL_V2.json) |
+| C-RES1280-SEED123 | PLANNED | Planned / not started | Prespecified resolution-only arm; no completed training or endpoint. | [Source](../configs/paper/E0_1280_RESOLUTION_CONTROL_V2.json) |

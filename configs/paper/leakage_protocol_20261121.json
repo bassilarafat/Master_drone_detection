@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "protocol_id": "DUT_Historical_Leakage_Magnitude_20261121",
+  "created_date": "2026-11-21",
+  "status": "prospective_not_executed",
+  "headline": "قياس التضخم",
+  "scope": {
+    "research_question": "How much does historical split leakage inflate the apparent detector performance?",
+    "claim_to_test": "A matched leakage dose-response effect, separately reported from P2 architecture effects.",
+    "not_claimed": "A leakage-free result or an estimate of native-video leakage."
+  },
+  "cpu_first_analyses": {
+    "scene_group_cluster_bootstrap": {
+      "unit": "confirmed scene group",
+      "allocation_unit_for_clean_v2": "clean-v2 allocation block",
+      "report": "cluster bootstrap confidence intervals and paired permutations",
+      "resampling_seed": 20261121,
+      "repetitions": 10000,
+      "stratification": "preserve the declared analysis partition"
+    },
+    "target_recovery_jaccard": {
+      "unit": "training-target image set",
+      "metric": "Jaccard similarity",
+      "sets": [
+        "historical reconstructed Train",
+        "Clean_v2 Train",
+        "historical reconstructed Test",
+        "Clean_v2 Test"
+      ],
+      "report": "intersection, union and Jaccard for each crossing pair"
+    },
+    "pr_curves": {
+      "population": "fixed identical evaluation population",
+      "matching_iou": 0.5,
+      "score_confidence": 0.001,
+      "curve_interpolation": "101-point precision envelope",
+      "report": "per-leakage-arm curves and paired AP differences"
+    },
+    "seed_sensitivity": {
+      "seeds": [42, 123],
+      "excluded_default_seed": 17,
+      "rationale": "Seed 17 is retained for technical review and is not used as an efficacy gate."
+    }
+  },
+  "dose_response_pilot": {
+    "status": "after_cpu_analyses",
+    "mode": "one-pilot-seed",
+    "pilot_seed": 42,
+    "fixed_training_sample_size": true,
+    "arms": [
+      {
+        "arm": "L0",
+        "name": "No retained historical leakage",
+        "historical_overlap": "none"
+      },
+      {
+        "arm": "L100",
+        "name": "Historical population with 100% declared overlap retained",
+        "historical_overlap": "fixed reconstructed leak bundle"
+      }
+    ],
+    "fixed_across_arms": [
+      "architecture",
+      "public initialization",
+      "seed",
+      "epochs",
+      "optimizer",
+      "batch and accumulation",
+      "augmentation",
+      "checkpoint rule",
+      "evaluation population",
+      "evaluator",
+      "operating threshold",
+      "image size"
+    ],
+    "evaluation_rule": "The same sealed image manifest and annotations are used by L0 and L100.",
+    "primary_endpoint": "AP50 difference L100 minus L0",
+    "secondary_endpoints": ["AP50:95", "precision", "recall", "Tiny recall", "FP", "FN"],
+    "checkpoint_rule": "epoch 100 last.pt; no validation-based best checkpoint selection",
+    "interpretation": "A single seed is pilot evidence only; it is not a significance or generalization claim."
+  },
+  "amendment_rule": "Seal this file before execution. Any new version requires a new date, rationale, prior SHA-256 and explicit exposure history."
+}

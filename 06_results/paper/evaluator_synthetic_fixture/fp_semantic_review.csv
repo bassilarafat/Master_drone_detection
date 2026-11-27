@@ -1,0 +1,4 @@
+fp_id,image,pred_id,geometric_subtype,semantic_subtype,reviewer,verified,notes
+SYNTHETIC_positive::1,SYNTHETIC_positive,1,Duplicate,UNREVIEWED,,,
+SYNTHETIC_positive::2,SYNTHETIC_positive,2,Background,UNREVIEWED,,,
+SYNTHETIC_verified_background::0,SYNTHETIC_verified_background,0,Background,UNREVIEWED,,,

@@ -1,0 +1,32 @@
+{
+  "status": "CHECKS_PASS_APPROVAL_PENDING",
+  "date": "2026-11-10",
+  "protocol_revision": 2,
+  "protocol_sha256": "a4f55bb5a419939aa3c5cf2cfd2f4dd4eaf0bcac7524f674df217e36e1c36876",
+  "review_files_sha256": {
+    "docs/paper_protocol.md": "b740727a21f7316dc180c4059d574fe52696606bc3fcff494cd9b0fdff9d30ca",
+    "configs/paper/E0.yaml": "b73146adb4a0fc62d44b83c6d92eb9d9774ce5f386500cf654101d7da26ef629",
+    "configs/paper/E1.yaml": "ff11d907a4fcfa3c1eea95b7d31139efb13a2c3dbf2a488da77e13f1f5d213ec"
+  },
+  "config_parity": "PASS",
+  "evaluation_consistency": "PASS",
+  "gpu_preflight": "PASS",
+  "gpu_preflight_sha256": "466f3ab5c5154771a6ec4c57476e351c15a3c98c3765f379e80386bfc01516f2",
+  "dataset_release": {
+    "release_id": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "manifest_sha256": "ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "freeze_sha256": "9d26198e83d537b96734c48de3220fc0c46646e15d81525d8036d6eb57c6c058"
+  },
+  "frozen_dataset_unchanged": true,
+  "training_started": false,
+  "optimizer_updates": 0,
+  "checkpoints_saved": 0,
+  "final_test_locked": true,
+  "e2_e3_blocked": true,
+  "seeds": [
+    17,
+    42,
+    123
+  ],
+  "previous_attempt": "diagnostic_attempt1/EXPLANATION.json"
+}

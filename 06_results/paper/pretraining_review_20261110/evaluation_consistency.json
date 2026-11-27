@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "config_sha256": {
+    "E0": "b73146adb4a0fc62d44b83c6d92eb9d9774ce5f386500cf654101d7da26ef629",
+    "E1": "ff11d907a4fcfa3c1eea95b7d31139efb13a2c3dbf2a488da77e13f1f5d213ec"
+  },
+  "protocol_sha256": "a4f55bb5a419939aa3c5cf2cfd2f4dd4eaf0bcac7524f674df217e36e1c36876",
+  "same_unified_evaluator": true,
+  "evaluation": {
+    "split": "val",
+    "test_locked": true,
+    "imgsz": 960,
+    "prediction_conf": 0.001,
+    "operating_conf": 0.25,
+    "matching_iou": 0.5,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "batch": 1,
+    "rect": false,
+    "augment": false,
+    "half": false,
+    "agnostic_nms": false,
+    "AP_iou_thresholds": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "size_definitions": {
+      "Tiny": "area<1024",
+      "Small": "1024<=area<9216",
+      "Medium": "9216<=area<65536",
+      "Large": "area>=65536"
+    },
+    "size_units": "GT box area in original image pixels, not resized network-input pixels",
+    "evaluator": "python -m drone_detection paper evaluate"
+  },
+  "native_monitor_metrics_not_paper_metrics": true,
+  "original_pixel_size_bins": true,
+  "real_validation_or_test_inference_performed": false
+}

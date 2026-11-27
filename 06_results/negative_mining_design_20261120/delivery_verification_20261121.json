@@ -1,0 +1,31 @@
+{
+  "status": "VERIFIED_SAVED_EVIDENCE",
+  "checked_at_utc": "2026-11-21T09:07:32.237180+00:00",
+  "recorded_input_cache_code_hashes_checked": 2251,
+  "external_frame_hashes_checked": 2398,
+  "boundary_pairs_checked": 10431,
+  "yield_checks": [
+    {
+      "version": 1,
+      "confidence": 0.5,
+      "frames": 2398,
+      "detections": 1,
+      "uncertain_crop_proposals": 1,
+      "independently_verified_negatives": null
+    },
+    {
+      "version": 2,
+      "confidence": 0.25,
+      "frames": 2398,
+      "detections": 4,
+      "uncertain_crop_proposals": 4,
+      "independently_verified_negatives": null
+    }
+  ],
+  "version1_predictions_subset_of_version2": true,
+  "candidate_crop_pixels_verified": 5,
+  "registry_records": 139,
+  "markdown_links_checked": 876,
+  "inference_or_training_performed_by_verifier": false,
+  "native_recording_independence_proven": false
+}

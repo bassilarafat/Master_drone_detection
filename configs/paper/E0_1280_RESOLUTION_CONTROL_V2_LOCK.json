@@ -1,0 +1,19 @@
+{
+  "status": "SEALED",
+  "sealed_at_utc": "2026-11-21T09:19:37.732692+00:00",
+  "configuration_sha256": "d982b6d01b3db65f65369de933512a736d08ee5ebbb0af5e2e7342fa65cfa1da",
+  "purpose": "Prospective resolution-only control; original three-seed v3 evidence preserved",
+  "sha256": {
+    "configs/paper/E0_1280_RESOLUTION_CONTROL_V2.json": "d982b6d01b3db65f65369de933512a736d08ee5ebbb0af5e2e7342fa65cfa1da",
+    "06_results/e0_1280_optimizer_preflight_20261121_attempt2/preflight.json": "6c0b074914156185098f8b01b8e6d377e2331d219623af6cd53b5adbe064a9f7",
+    "06_results/e0_1280_optimizer_preflight_20261121_attempt2/plan.json": "bb5fa84dd22fe0955ae3d3ea5fd16d7b8329667c53e7cd5b53b1c7bb7e45ec35",
+    "06_results/e0_1280_optimizer_preflight_20261121_attempt2/fixture_provenance.json": "7d291688e51cb954e7d7347455d5e993547d6bafe619d29ebb029227c7c01373",
+    "tools/run_e0_resolution_control.py": "c5a4263939a71215eed3a427de6519193e83d5e220edb1c19bbfd24270437ca0",
+    "06_results/e0_1280_optimizer_preflight_20261121_attempt2/state_restore_witness.json": "9c44f5974b93a949f008dc2072f79a1d3e1372bb1c2debc293364ca4e5e4d1c6",
+    "tools/preflight_e0_resolution_optimizer.py": "6866a2c018f55f27180e95f81914555e4c6e3dc04a0b404fa6b3d459300491f5",
+    "tests/test_resolution_control.py": "362def0d84e4fd9e45c337fe97cd7ad9ede93beea840de71fa5376fe5b82c2c0",
+    "06_results/e0_1280_runner_checks_20261121.log": "5278f9c24adf24b6dcaf8b4c376adc9dd638ad43c4405a0aa6ddf6b521516fc3",
+    "configs/paper/YOLO26_LAPTOP_V3_LOCK.json": "4f9fa682607670bf3d4412ceda53b8532c3462b2e88f2aac713652182515a42d"
+  },
+  "test_locked": true
+}

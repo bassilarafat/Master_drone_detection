@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "suites": [
+    {
+      "pattern": "test_paper_metrics.py",
+      "tests": 12,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": true,
+      "seconds": 0.0779999999795109
+    },
+    {
+      "pattern": "test_paper_safety.py",
+      "tests": 18,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": true,
+      "seconds": 5.625
+    },
+    {
+      "pattern": "test_workflows.py",
+      "tests": 6,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": true,
+      "seconds": 0.2029999999795109
+    },
+    {
+      "pattern": "test_frozen_training.py",
+      "tests": 9,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": true,
+      "seconds": 0.18799999996554106
+    },
+    {
+      "pattern": "test_evaluation.py",
+      "tests": 5,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": true,
+      "seconds": 2.234000000054948
+    }
+  ],
+  "total_tests": 50,
+  "real_training_performed": false,
+  "final_test_model_evaluation": false,
+  "separate_real_loader_fixture": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests -p test_paper_cache_guard.py",
+    "status": "PASS",
+    "tests": 1,
+    "execution": "Observed successful sandbox-escalated execution after Windows denied the ThreadPool IPC pipe; temporary fixture images only",
+    "frozen_dataset_writes": 0
+  }
+}
