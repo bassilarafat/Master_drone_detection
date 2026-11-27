@@ -1,0 +1,52 @@
+{
+  "dataset": "DUT_Anti_UAV_Clean_v1",
+  "source_evidence": "02_datasets/DUT_Anti_UAV_Clean_v2/scene_pair_candidates.csv and scene_groups.csv; source image bytes copied from Clean_v1",
+  "analysis_scope": "All 1,106,071 retained scene-pair evidence rows, restricted to original cross-split pairs; exact Test-only duplicates excluded.",
+  "confirmed_definition": [
+    "review_decision == CONFIRMED_SAME_SCENE",
+    "review_decision == CONFIRMED_PATH"
+  ],
+  "counts": {
+    "all_cross_split_candidate_pairs": 638111,
+    "confirmed_cross_split_scene_overlap_pairs": 158285,
+    "confirmed_direct_or_review_pairs": 21944,
+    "confirmed_transitive_path_pairs": 136341,
+    "unresolved_or_unconfirmed_cross_split_candidates": 250339,
+    "allocation_only_non_leakage_constraints": 229487,
+    "unique_affected_images": 8177,
+    "unique_affected_train_images": 4620,
+    "unique_affected_validation_images": 2313,
+    "unique_affected_test_images": 1244,
+    "scene_groups_spanning_multiple_original_splits": 322,
+    "affected_scene_group_size_min": 2,
+    "affected_scene_group_size_max": 219,
+    "affected_scene_group_size_mean": 25.3944099378882,
+    "confirmed_pair_split_counts": {
+      "test-train": 37565,
+      "test-val": 18752,
+      "train-val": 101968
+    },
+    "candidate_class_counts_cross_split": {
+      "CONFIRMED_SAME_SCENE": 21944,
+      "CONFIRMED_PATH": 136341,
+      "UNCERTAIN_COLOCATE": 53060,
+      "ALLOCATION_PATH": 229487,
+      "NO_CONFIRMED_LINK": 197279
+    }
+  },
+  "group_representatives_missing": [],
+  "limitations": [
+    "Native video IDs and frame numbers remain unresolved; scene groups are protocol-defined visual/geometric groups, not recovered native sequences.",
+    "Transitive confirmed pairs retain pHash/cosine evidence but direct SSIM/SIFT/RANSAC fields are unavailable and are left blank, not inferred.",
+    "The confirmed set is the complete set retained by the final Clean_v2 scene-pair evidence ledger; it is not a new independent re-run of the raw images.",
+    "ALLOCATION_PATH and UNCERTAIN_COLOCATE are not counted as confirmed leakage.",
+    "The 539 exact duplicate Test pairs are excluded from all cross-split counts."
+  ],
+  "deliverables": {
+    "complete_confirmed_scene_pairs.csv": "06_results/Gate2_scene_sequence_audit_v1_20261109/complete_cross_split_scene_leakage/complete_confirmed_scene_pairs.csv",
+    "all_affected_images.csv": "06_results/Gate2_scene_sequence_audit_v1_20261109/complete_cross_split_scene_leakage/all_affected_images.csv",
+    "affected_scene_groups.csv": "06_results/Gate2_scene_sequence_audit_v1_20261109/complete_cross_split_scene_leakage/affected_scene_groups.csv",
+    "visual_comparison_grid.png": "06_results/Gate2_scene_sequence_audit_v1_20261109/complete_cross_split_scene_leakage/visual_comparison_grid.png"
+  },
+  "affected_images_folder": "06_results/Gate2_scene_sequence_audit_v1_20261109/complete_cross_split_scene_leakage/all_affected_images"
+}
