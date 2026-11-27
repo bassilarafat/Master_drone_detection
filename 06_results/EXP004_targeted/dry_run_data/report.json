@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "samples": 12,
+  "negative_samples": 4,
+  "optimizer_steps": 0,
+  "checkpoint_sha256": "7ed12fb00a6cc985cfdf333b2a86d157d919a30bc9e444539746268e95e135d6",
+  "dataset_sha256": "e0692d8c71881e058c5d827e1bf2de46ae6139d65d22b516d6aa64f0ab19f826",
+  "candidates_sha256": "7ce574cf8d750405b4889e3bbb64880ebc0800b96b89f228487fa0c9bb07064c",
+  "imgsz": 960,
+  "batch": 2
+}

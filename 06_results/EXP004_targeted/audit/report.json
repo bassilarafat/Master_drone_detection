@@ -1,0 +1,28 @@
+{
+  "dataset": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV",
+  "dataset_sha256": "e0692d8c71881e058c5d827e1bf2de46ae6139d65d22b516d6aa64f0ab19f826",
+  "stable_during_audit": true,
+  "images": {
+    "train": 5199,
+    "val": 2600,
+    "test": 2200
+  },
+  "annotation_issues": 33,
+  "cross_split_exact": 0,
+  "within_split_exact_byte_pairs": 543,
+  "near_duplicate_pairs": 82700,
+  "near_duplicate_pairs_by_splits": {
+    "train/val": 43520,
+    "train/test": 26063,
+    "val/test": 13117
+  },
+  "verified_source_coverage": false,
+  "shared_video_sources": [],
+  "sequence_errors": [
+    "No verified complete source-video manifest; independence unresolved"
+  ],
+  "sequence_manifest": null,
+  "sequence_manifest_sha256": null,
+  "limitation": "pHash<=8 + SSIM>=.95 is a candidate screen, not proof of scene independence",
+  "ready_for_experiment": false
+}

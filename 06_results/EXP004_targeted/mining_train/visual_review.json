@@ -1,0 +1,98 @@
+[
+  {
+    "crop": "hn_02572_1.png",
+    "decision": "hold_uncertain",
+    "reason": "Small/blurred flying object; cannot exclude an unannotated UAV",
+    "reviewer": "Codex visual inspection, not human ground truth",
+    "sampling": "random seed 0, 12 of 39",
+    "crop_sha256": "fecdddcfb10d0fd14c89af66f7cdc0798acf13432ef651f7b4627f7643f1c7da"
+  },
+  {
+    "crop": "hn_03098_1.png",
+    "decision": "accepted_visual_sample",
+    "reason": "Building windows/balcony; no visible UAV",
+    "reviewer": "Codex visual inspection, not human ground truth",
+    "sampling": "random seed 0, 12 of 39",
+    "crop_sha256": "efecb0aa5ca7bc29ba60fbdf0778984d02ce6a616f5cfcfd14e5eb24d5cd340d"
+  },
+  {
+    "crop": "hn_00352_1.png",
+    "decision": "accepted_visual_sample",
+    "reason": "Tree foliage; no visible UAV",
+    "reviewer": "Codex visual inspection, not human ground truth",
+    "sampling": "random seed 0, 12 of 39",
+    "crop_sha256": "f7b1fb8775f3bab6a3855c53590e6d55a1885ad99fcdef7ea5819ef8d534a40e"
+  },
+  {
+    "crop": "hn_01601_1.png",
+    "decision": "hold_uncertain",
+    "reason": "Small/blurred flying object; cannot exclude an unannotated UAV",
+    "reviewer": "Codex visual inspection, not human ground truth",
+    "sampling": "random seed 0, 12 of 39",
+    "crop_sha256": "b98d22d13ff7e4da1f80f1f572641f08de50503f7f201da2375f9f168acd1412"
+  },
+  {
+    "crop": "hn_03570_1.png",
+    "decision": "accepted_visual_sample",
+    "reason": "Visible bird silhouette with wings, not a verified UAV",
+    "reviewer": "Codex visual inspection, not human ground truth",
+    "sampling": "random seed 0, 12 of 39",
+    "crop_sha256": "08261f05cc6a10289fcd426ebd6700a3d3270b656f6e3cc18ea078d8dfa3afdd"
+  },
+  {
+    "crop": "hn_03544_1.png",
+    "decision": "hold_uncertain",
+    "reason": "Small/blurred flying object; cannot exclude an unannotated UAV",
+    "reviewer": "Codex visual inspection, not human ground truth",
+    "sampling": "random seed 0, 12 of 39",
+    "crop_sha256": "4215bf63054a10f748d81a35c910d5148ce1e0ba04e5425f10ba2810b9cb1a2e"
+  },
+  {
+    "crop": "hn_02708_1.png",
+    "decision": "hold_uncertain",
+    "reason": "Small/blurred flying object; cannot exclude an unannotated UAV",
+    "reviewer": "Codex visual inspection, not human ground truth",
+    "sampling": "random seed 0, 12 of 39",
+    "crop_sha256": "6af310530d748665d2cf16a9db1d025926f7049321687e5078c7cba9f47ca7b8"
+  },
+  {
+    "crop": "hn_02345_1.png",
+    "decision": "hold_uncertain",
+    "reason": "Small/blurred flying object; cannot exclude an unannotated UAV",
+    "reviewer": "Codex visual inspection, not human ground truth",
+    "sampling": "random seed 0, 12 of 39",
+    "crop_sha256": "96c47c25587d44fb44ed5dd880cdbfaf771606f4c7fda057c629ca7f854ba0c2"
+  },
+  {
+    "crop": "hn_03544_0.png",
+    "decision": "hold_uncertain",
+    "reason": "Small/blurred flying object; cannot exclude an unannotated UAV",
+    "reviewer": "Codex visual inspection, not human ground truth",
+    "sampling": "random seed 0, 12 of 39",
+    "crop_sha256": "eebb2875240e67253b8957c7ef7fe5e5838ea98b2990ed53bdd855bbad628784"
+  },
+  {
+    "crop": "hn_01409_1.png",
+    "decision": "hold_uncertain",
+    "reason": "Small/blurred flying object; cannot exclude an unannotated UAV",
+    "reviewer": "Codex visual inspection, not human ground truth",
+    "sampling": "random seed 0, 12 of 39",
+    "crop_sha256": "4aab6ed6606f6a3d56f7ad03dcd9cd2eaaafabf83d9ccb02ed231c2af34a0189"
+  },
+  {
+    "crop": "hn_00621_1.png",
+    "decision": "accepted_visual_sample",
+    "reason": "Roof ornament/structure; no visible UAV",
+    "reviewer": "Codex visual inspection, not human ground truth",
+    "sampling": "random seed 0, 12 of 39",
+    "crop_sha256": "a03271d0199322c7777a8141a96e8b89c697c8b180881d44c0c2f27f915c719e"
+  },
+  {
+    "crop": "hn_02311_1.png",
+    "decision": "hold_uncertain",
+    "reason": "Small/blurred flying object; cannot exclude an unannotated UAV",
+    "reviewer": "Codex visual inspection, not human ground truth",
+    "sampling": "random seed 0, 12 of 39",
+    "crop_sha256": "f895db1b444f3266be161e13ed79355972a050ad227ca32d3fdad2e0562a59eb"
+  }
+]

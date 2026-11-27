@@ -1,0 +1,17 @@
+{
+  "images": 64,
+  "TP": 65,
+  "FP": 2,
+  "FN": 0,
+  "precision": 0.9701492537313433,
+  "recall": 1.0,
+  "F1": 0.9848484848484849,
+  "Background_FP": 1,
+  "sample_only": true,
+  "split": "train",
+  "imgsz": 960,
+  "confidence": 0.25,
+  "matching_iou": 0.5,
+  "nms_iou": 0.7,
+  "safety_margin_pixels": 16
+}

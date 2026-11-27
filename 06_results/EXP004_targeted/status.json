@@ -1,0 +1,8 @@
+{
+  "historical_baseline_unchanged": true,
+  "original_checkpoint_unchanged": true,
+  "dry_run_passed": true,
+  "optimizer_steps": 0,
+  "audit_gate_blocks_training": true,
+  "training_started": false
+}

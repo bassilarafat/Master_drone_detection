@@ -71,3 +71,6 @@ Thumbs.db
 !06_results/paper_yolo26_v3/numerical_checkpoint_audit.json
 !06_results/paper_yolo26_v3/cpu_regression_report.json
 !06_results/paper_yolo26_v3/validation_summary.json
+
+# Research papers (third-party PDFs and drafts) stay local; already tracked files are kept.
+09_papers/

@@ -1,0 +1,110 @@
+[
+  {
+    "source": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV\\images\\train\\02572.jpg",
+    "crop": "D:\\master\\Master_Drone_Detection\\06_results\\EXP004_targeted\\mining_train\\candidates\\hn_02572_1.png",
+    "confidence": "0.6849396824836731",
+    "crop_box": "[1383, 298, 1512, 427]",
+    "source_sha256": "a2369f8cdfe79908433acff5f8cc53b630caf7e0abadb7e715c4f384dbb4302c",
+    "crop_sha256": "fecdddcfb10d0fd14c89af66f7cdc0798acf13432ef651f7b4627f7643f1c7da",
+    "approved": ""
+  },
+  {
+    "source": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV\\images\\train\\03098.jpg",
+    "crop": "D:\\master\\Master_Drone_Detection\\06_results\\EXP004_targeted\\mining_train\\candidates\\hn_03098_1.png",
+    "confidence": "0.5925977826118469",
+    "crop_box": "[1265, 663, 1394, 792]",
+    "source_sha256": "2a1fff565ddcdc3120137cc48f76dcbc347c146fd07757f6cd1bf16a63e4af6e",
+    "crop_sha256": "efecb0aa5ca7bc29ba60fbdf0778984d02ce6a616f5cfcfd14e5eb24d5cd340d",
+    "approved": ""
+  },
+  {
+    "source": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV\\images\\train\\00352.jpg",
+    "crop": "D:\\master\\Master_Drone_Detection\\06_results\\EXP004_targeted\\mining_train\\candidates\\hn_00352_1.png",
+    "confidence": "0.6382343769073486",
+    "crop_box": "[949, 71, 1078, 200]",
+    "source_sha256": "6d43229c2bd2c59595f59ec636c3ffa7226cdcef6909a71570d47f58802410fb",
+    "crop_sha256": "f7b1fb8775f3bab6a3855c53590e6d55a1885ad99fcdef7ea5819ef8d534a40e",
+    "approved": ""
+  },
+  {
+    "source": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV\\images\\train\\01601.jpg",
+    "crop": "D:\\master\\Master_Drone_Detection\\06_results\\EXP004_targeted\\mining_train\\candidates\\hn_01601_1.png",
+    "confidence": "0.5704573392868042",
+    "crop_box": "[285, 639, 414, 768]",
+    "source_sha256": "6327725a654549d464a6b0db111678c6777a41e9e7ed252ea540c335775afb43",
+    "crop_sha256": "b98d22d13ff7e4da1f80f1f572641f08de50503f7f201da2375f9f168acd1412",
+    "approved": ""
+  },
+  {
+    "source": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV\\images\\train\\03570.jpg",
+    "crop": "D:\\master\\Master_Drone_Detection\\06_results\\EXP004_targeted\\mining_train\\candidates\\hn_03570_1.png",
+    "confidence": "0.6258993148803711",
+    "crop_box": "[1457, 0, 1586, 103]",
+    "source_sha256": "ca30c607186faadebdb04bea2153dd029b249c81685a9e9ad451ac37aa361307",
+    "crop_sha256": "08261f05cc6a10289fcd426ebd6700a3d3270b656f6e3cc18ea078d8dfa3afdd",
+    "approved": ""
+  },
+  {
+    "source": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV\\images\\train\\03544.jpg",
+    "crop": "D:\\master\\Master_Drone_Detection\\06_results\\EXP004_targeted\\mining_train\\candidates\\hn_03544_1.png",
+    "confidence": "0.6283735632896423",
+    "crop_box": "[1060, 168, 1189, 297]",
+    "source_sha256": "81b43734abb292abff0d0e8b38d759e46acccaee0a9ba3568fdbe0d819da92fb",
+    "crop_sha256": "4215bf63054a10f748d81a35c910d5148ce1e0ba04e5425f10ba2810b9cb1a2e",
+    "approved": ""
+  },
+  {
+    "source": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV\\images\\train\\02708.jpg",
+    "crop": "D:\\master\\Master_Drone_Detection\\06_results\\EXP004_targeted\\mining_train\\candidates\\hn_02708_1.png",
+    "confidence": "0.6929795145988464",
+    "crop_box": "[0, 907, 121, 1036]",
+    "source_sha256": "7f561a7e78ad53472b14516550852e4e379c7fe270b5fc82feea0410edbeeb12",
+    "crop_sha256": "6af310530d748665d2cf16a9db1d025926f7049321687e5078c7cba9f47ca7b8",
+    "approved": ""
+  },
+  {
+    "source": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV\\images\\train\\02345.jpg",
+    "crop": "D:\\master\\Master_Drone_Detection\\06_results\\EXP004_targeted\\mining_train\\candidates\\hn_02345_1.png",
+    "confidence": "0.5212881565093994",
+    "crop_box": "[1370, 96, 1499, 225]",
+    "source_sha256": "c8b1e4d3a465a7787275bc52840b862adb7c48dc0b39dfe5731122b255b00673",
+    "crop_sha256": "96c47c25587d44fb44ed5dd880cdbfaf771606f4c7fda057c629ca7f854ba0c2",
+    "approved": ""
+  },
+  {
+    "source": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV\\images\\train\\03544.jpg",
+    "crop": "D:\\master\\Master_Drone_Detection\\06_results\\EXP004_targeted\\mining_train\\candidates\\hn_03544_0.png",
+    "confidence": "0.6441208124160767",
+    "crop_box": "[922, 358, 1051, 487]",
+    "source_sha256": "81b43734abb292abff0d0e8b38d759e46acccaee0a9ba3568fdbe0d819da92fb",
+    "crop_sha256": "eebb2875240e67253b8957c7ef7fe5e5838ea98b2990ed53bdd855bbad628784",
+    "approved": ""
+  },
+  {
+    "source": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV\\images\\train\\01409.jpg",
+    "crop": "D:\\master\\Master_Drone_Detection\\06_results\\EXP004_targeted\\mining_train\\candidates\\hn_01409_1.png",
+    "confidence": "0.6110175251960754",
+    "crop_box": "[656, 88, 785, 217]",
+    "source_sha256": "d2ded0a37458a33bc4c4b44ad1ab4c8362be4bd3e4614243911c3602890c19b3",
+    "crop_sha256": "4aab6ed6606f6a3d56f7ad03dcd9cd2eaaafabf83d9ccb02ed231c2af34a0189",
+    "approved": ""
+  },
+  {
+    "source": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV\\images\\train\\00621.jpg",
+    "crop": "D:\\master\\Master_Drone_Detection\\06_results\\EXP004_targeted\\mining_train\\candidates\\hn_00621_1.png",
+    "confidence": "0.5194075107574463",
+    "crop_box": "[871, 520, 960, 649]",
+    "source_sha256": "269dc54942e43d228c6709a3fa1d3548a685b5193e4d6f764357af44225239a1",
+    "crop_sha256": "a03271d0199322c7777a8141a96e8b89c697c8b180881d44c0c2f27f915c719e",
+    "approved": ""
+  },
+  {
+    "source": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV\\images\\train\\02311.jpg",
+    "crop": "D:\\master\\Master_Drone_Detection\\06_results\\EXP004_targeted\\mining_train\\candidates\\hn_02311_1.png",
+    "confidence": "0.6348389387130737",
+    "crop_box": "[807, 232, 936, 361]",
+    "source_sha256": "1fbdf3ffe89c388f57579ad2bb82bdc57c00dc145fa9fadb804b2164fa76680f",
+    "crop_sha256": "f895db1b444f3266be161e13ed79355972a050ad227ca32d3fdad2e0562a59eb",
+    "approved": ""
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "images": 32,
+  "TP": 37,
+  "FP": 3,
+  "FN": 0,
+  "precision": 0.925,
+  "recall": 1.0,
+  "F1": 0.961038961038961,
+  "Background_FP": 2,
+  "sample_only": true,
+  "split": "val",
+  "imgsz": 960,
+  "confidence": 0.25,
+  "matching_iou": 0.5,
+  "nms_iou": 0.7,
+  "safety_margin_pixels": null
+}

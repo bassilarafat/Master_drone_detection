@@ -1,0 +1,50 @@
+[
+  {
+    "split_a": "train",
+    "image_a": "01858.jpg",
+    "split_b": "val",
+    "image_b": "00930.jpg",
+    "phash_distance": "0",
+    "ssim": "0.9975646991734287"
+  },
+  {
+    "split_a": "train",
+    "image_a": "01857.jpg",
+    "split_b": "val",
+    "image_b": "00930.jpg",
+    "phash_distance": "2",
+    "ssim": "0.9970114026527604"
+  },
+  {
+    "split_a": "train",
+    "image_a": "01864.jpg",
+    "split_b": "val",
+    "image_b": "00933.jpg",
+    "phash_distance": "0",
+    "ssim": "0.9969882211456245"
+  },
+  {
+    "split_a": "train",
+    "image_a": "01872.jpg",
+    "split_b": "val",
+    "image_b": "00937.jpg",
+    "phash_distance": "0",
+    "ssim": "0.9968765517564783"
+  },
+  {
+    "split_a": "train",
+    "image_a": "01878.jpg",
+    "split_b": "val",
+    "image_b": "00940.jpg",
+    "phash_distance": "0",
+    "ssim": "0.9968589780906687"
+  },
+  {
+    "split_a": "train",
+    "image_a": "01877.jpg",
+    "split_b": "val",
+    "image_b": "00940.jpg",
+    "phash_distance": "0",
+    "ssim": "0.9968549855519804"
+  }
+]
