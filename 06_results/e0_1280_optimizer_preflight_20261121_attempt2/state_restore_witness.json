@@ -1,0 +1,10 @@
+{
+  "status": "VERIFIED",
+  "scaler_equal_to_saved_epoch1": true,
+  "scheduler_equal_to_saved_epoch1": true,
+  "ema_update_count_equal_to_saved_epoch1": true,
+  "optimizer_state_entries": 366,
+  "actual_steps_before_resume": 1,
+  "actual_steps_after_resume": 9,
+  "bitwise_resume_equivalence_claimed": false
+}

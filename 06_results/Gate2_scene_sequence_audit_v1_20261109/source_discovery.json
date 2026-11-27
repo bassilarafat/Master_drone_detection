@@ -1,0 +1,308 @@
+{
+  "scope": "Read-only targeted discovery; no datasets or historical artifacts changed.",
+  "searched_scopes": [
+    "C:\\Users\\basel\\Downloads (recursive matching filename discovery, including hidden/ignored)",
+    "D:\\master (top-level roots and relevant filename discovery)",
+    "D:\\master\\master_code (recursive matching filename discovery, including hidden/ignored)",
+    "D:\\master\\Master_Drone_Detection\\04_experiments\\dataset_integrity and notebooks (historical source mapping evidence)"
+  ],
+  "patterns": [
+    "DUT",
+    "Anti*UAV",
+    "anti*uav",
+    "train*.zip",
+    "val*.zip",
+    "test*.zip",
+    "*.xml",
+    "*manifest*",
+    "*mapping*"
+  ],
+  "discovery_result": "No original DUT detection train/val/test archive or original VOC XML collection was found within these searched scopes. This is not a statement of global absence.",
+  "relevant_matches": {
+    "xml": {
+      "path": "C:\\Users\\basel\\Downloads\\00724.xml",
+      "sha256": "73caeb5c66a45632f84a6aadbe4ab6365248b1e7374196a7f1bebc62d2ebbcfe",
+      "fields": {
+        "folder": "Downloads",
+        "filename": "00724.jpg",
+        "path": "C:/Users/basel/Downloads/00724.jpg",
+        "source/database": "Unknown"
+      },
+      "conclusion": "Manually exported current flat filename; source database Unknown; no recovered source sequence or frame."
+    },
+    "roboflow_exports": [
+      {
+        "path": "C:\\Users\\basel\\Downloads\\Drone Detection-Uploaded on 09-13-26 at 9-37 am - Auto Label.coco.zip",
+        "sha256": "2b2b99914434b3318f4afc965928a1e283bf2a8c2e64fc8278c8cd0622414c71",
+        "archive_entries": 4,
+        "coco": [
+          {
+            "entry": "train/_annotations.coco.json",
+            "images": 1,
+            "filenames": [
+              "00579_jpg.rf.PUDuO0ocZsYuVVcULTOG.jpg"
+            ],
+            "original_names": [
+              "00579.jpg"
+            ],
+            "image_field_names": [
+              "date_captured",
+              "extra",
+              "file_name",
+              "height",
+              "id",
+              "license",
+              "width"
+            ],
+            "date_created": "2026-09-13T12:46:40+00:00",
+            "provenance_conclusion": "Export/upload metadata only; no sequence_id,video_id,clip_id,frame_number."
+          }
+        ]
+      },
+      {
+        "path": "C:\\Users\\basel\\Downloads\\Find drones-Uploaded on 09-13-26 at 8-49 am - Auto Label.coco (1).zip",
+        "sha256": "0244f1cca289721039ab6e095a804257729e7ca932412aa0853ac6060416f4a8",
+        "archive_entries": 4,
+        "coco": [
+          {
+            "entry": "train/_annotations.coco.json",
+            "images": 1,
+            "filenames": [
+              "00724_jpg.rf.j1L0F4cHL37QmVhlr7Yg.jpg"
+            ],
+            "original_names": [
+              "00724.jpg"
+            ],
+            "image_field_names": [
+              "date_captured",
+              "extra",
+              "file_name",
+              "height",
+              "id",
+              "license",
+              "width"
+            ],
+            "date_created": "2026-09-13T05:57:53+00:00",
+            "provenance_conclusion": "Export/upload metadata only; no sequence_id,video_id,clip_id,frame_number."
+          }
+        ]
+      },
+      {
+        "path": "C:\\Users\\basel\\Downloads\\Find drones-Uploaded on 09-13-26 at 8-49 am - Auto Label.coco.zip",
+        "sha256": "33066be3a8123ea8ec3176b78842c470b194ba445689ca4065ee9a7736116179",
+        "archive_entries": 4,
+        "coco": [
+          {
+            "entry": "train/_annotations.coco.json",
+            "images": 1,
+            "filenames": [
+              "00724_jpg.rf.j1L0F4cHL37QmVhlr7Yg.jpg"
+            ],
+            "original_names": [
+              "00724.jpg"
+            ],
+            "image_field_names": [
+              "date_captured",
+              "extra",
+              "file_name",
+              "height",
+              "id",
+              "license",
+              "width"
+            ],
+            "date_created": "2026-09-13T05:55:08+00:00",
+            "provenance_conclusion": "Export/upload metadata only; no sequence_id,video_id,clip_id,frame_number."
+          }
+        ]
+      },
+      {
+        "path": "C:\\Users\\basel\\Downloads\\Find drones.yolov8.zip",
+        "sha256": "fe2bf08441a0766bf022b6f301de2164b34cb1882783a4569c17bdcede709d34",
+        "archive_entries": 27,
+        "coco": []
+      }
+    ],
+    "roboflow_yolo_directory": {
+      "path": "C:\\Users\\basel\\Downloads\\Find drones.yolov8",
+      "dataset_images": 11,
+      "conclusion": "00724 correction plus ten other Roboflow sample images; not the original DUT detection archive."
+    },
+    "incomplete_tracking_download": {
+      "path": "C:\\Users\\basel\\Downloads\\Anti-UAV-Tracking-V0.zip.crdownload",
+      "is_complete_archive": false
+    }
+  },
+  "sample_exif": {
+    "sample_count": 9,
+    "method": "First, middle and last retained filename in each clean split; sample only, not exhaustive.",
+    "records": [
+      {
+        "path": "02_datasets\\DUT_Anti_UAV_Clean_v1\\images\\train\\00001.jpg",
+        "exif_tags": [],
+        "info_keys": [
+          "jfif",
+          "jfif_density",
+          "jfif_unit",
+          "jfif_version"
+        ]
+      },
+      {
+        "path": "02_datasets\\DUT_Anti_UAV_Clean_v1\\images\\train\\02604.jpg",
+        "exif_tags": [],
+        "info_keys": [
+          "jfif",
+          "jfif_density",
+          "jfif_unit",
+          "jfif_version"
+        ]
+      },
+      {
+        "path": "02_datasets\\DUT_Anti_UAV_Clean_v1\\images\\train\\05200.jpg",
+        "exif_tags": [],
+        "info_keys": [
+          "jfif",
+          "jfif_density",
+          "jfif_unit",
+          "jfif_version"
+        ]
+      },
+      {
+        "path": "02_datasets\\DUT_Anti_UAV_Clean_v1\\images\\val\\00001.jpg",
+        "exif_tags": [],
+        "info_keys": [
+          "jfif",
+          "jfif_density",
+          "jfif_unit",
+          "jfif_version"
+        ]
+      },
+      {
+        "path": "02_datasets\\DUT_Anti_UAV_Clean_v1\\images\\val\\01302.jpg",
+        "exif_tags": [],
+        "info_keys": [
+          "jfif",
+          "jfif_density",
+          "jfif_unit",
+          "jfif_version"
+        ]
+      },
+      {
+        "path": "02_datasets\\DUT_Anti_UAV_Clean_v1\\images\\val\\02600.jpg",
+        "exif_tags": [],
+        "info_keys": [
+          "jfif",
+          "jfif_density",
+          "jfif_unit",
+          "jfif_version"
+        ]
+      },
+      {
+        "path": "02_datasets\\DUT_Anti_UAV_Clean_v1\\images\\test\\00001.jpg",
+        "exif_tags": [],
+        "info_keys": [
+          "jfif",
+          "jfif_density",
+          "jfif_unit",
+          "jfif_version"
+        ]
+      },
+      {
+        "path": "02_datasets\\DUT_Anti_UAV_Clean_v1\\images\\test\\00831.jpg",
+        "exif_tags": [],
+        "info_keys": [
+          "jfif",
+          "jfif_density",
+          "jfif_unit",
+          "jfif_version"
+        ]
+      },
+      {
+        "path": "02_datasets\\DUT_Anti_UAV_Clean_v1\\images\\test\\02198.jpg",
+        "exif_tags": [],
+        "info_keys": [
+          "jfif",
+          "jfif_density",
+          "jfif_unit",
+          "jfif_version"
+        ]
+      }
+    ]
+  },
+  "historical_mapping_review": {
+    "clean_images": 9451,
+    "artifacts": {
+      "current_to_original_exact_mapping.csv": {
+        "rows": 9999,
+        "sha256": "4b26d52226c03072bbeaff052dccff299fee0a6401d850d5eed4f5175b67c59c",
+        "clean_rows": 9451,
+        "statuses": {
+          "NO_EXACT_MATCH": 9451
+        }
+      },
+      "original_source_phash_sample.csv": {
+        "rows": 90,
+        "sha256": "b5746000345062f9972dbf3fbd7103a3070a31c99acb8f4c936bf142161e1d76",
+        "clean_rows": 83,
+        "clean_distances_le_10": 5,
+        "clean_distances_le_20": 5,
+        "clean_strong_by_video_split": {
+          "video12/train": 1,
+          "video19/train": 1,
+          "video12/val": 1,
+          "video19/val": 1,
+          "video15/test": 1
+        }
+      },
+      "temporal_source_mapping_validation.csv": {
+        "rows": 105,
+        "sha256": "7b78cf5a82e72986c0a64ffb12bf2fcf10b227903bf6a0174bc98dadc2ffd5cb",
+        "clean_rows": 105,
+        "clean_ssim_ge_095": 42,
+        "warning": "Local search around assumed anchors; repeated best frame IDs and nonconstant offsets; not verified temporal alignment."
+      },
+      "sequence_classification_sample.csv": {
+        "rows": 900,
+        "sha256": "f08ea72f962cbb8fac410fb777d9ed573b35118b517d309cb7d681a7f84b6a2d",
+        "clean_rows": 825,
+        "clean_distances_le_10": 31,
+        "clean_distances_le_20": 39,
+        "clean_strong_by_video_split": {
+          "video11/train": 1,
+          "video12/train": 2,
+          "video13/train": 1,
+          "video15/train": 3,
+          "video16/train": 2,
+          "video17/train": 1,
+          "video18/train": 1,
+          "video19/train": 3,
+          "video12/val": 1,
+          "video13/val": 1,
+          "video15/val": 3,
+          "video16/val": 2,
+          "video17/val": 1,
+          "video18/val": 1,
+          "video19/val": 3,
+          "video15/test": 2,
+          "video17/test": 1,
+          "video19/test": 1,
+          "video11/test": 1
+        }
+      },
+      "original_frame_annotations.csv": {
+        "rows": 24804,
+        "sha256": "9c93bd1926a1deda176fa3c0961d6ec5580660f4d3eaf7f40f619cf3c9bba70c"
+      },
+      "original_video_profile.csv": {
+        "rows": 20,
+        "sha256": "44db806a6aca295bb5bdc85b250bfe0e63cf009bd0ed666e5b1e4dcd2f6430f1"
+      }
+    },
+    "conclusion": "Existing artifacts provide no verified current-to-original exact mapping; perceptual neighbors remain candidates."
+  },
+  "recommended_interpretation": "Existing video/sequence IDs are perceptual candidate labels until independently verified. Current numeric filenames are export indices, not original frame_number. GT frame indices enumerate original tracking annotation rows and do not map current detection images.",
+  "artifacts_written": [
+    ".cache/gate2_mapping_review/discovery.json",
+    ".cache/gate2_mapping_review/historical_mapping_review.json",
+    ".cache/gate2_mapping_review/historical_strong_candidates_clean.csv"
+  ]
+}

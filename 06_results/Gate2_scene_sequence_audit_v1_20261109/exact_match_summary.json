@@ -1,0 +1,42 @@
+{
+  "created_at_utc": "2026-11-09T06:45:18.465006+00:00",
+  "original_root": "D:\\master\\DUT Anti-UAV tracking\\Anti-UAV-Tracking-V0\\Anti-UAV-Tracking-V0",
+  "original_videos": 20,
+  "original_frames": 24804,
+  "issues": 0,
+  "clean_images": 9451,
+  "match_status_counts": {
+    "NO_EXACT_PIXEL_MATCH": 9451
+  },
+  "byte_matched_images": 0,
+  "pixel_matched_images": 0,
+  "ambiguous_video_mappings": [],
+  "clean_pixel_hash_cache_validation": "Every reused cache image byte SHA matches the frozen MANIFEST.csv entry.",
+  "frame_number_semantics": "Integer original JPEG basename, not a recovered capture timestamp or verified pre-extraction video frame counter.",
+  "phash_semantics": "63-bit algorithm from src/drone_detection/data_audit.py; candidates only, never promoted to source identity.",
+  "elapsed_seconds": 185.40599999995902,
+  "sequence_split_counts_exact": {},
+  "original_inventory_columns_finalized": [
+    "sequence_id",
+    "video_id",
+    "frame_number",
+    "frame_file",
+    "original_path",
+    "sha256",
+    "pixel_sha256",
+    "width",
+    "height",
+    "phash",
+    "gt_path",
+    "clip_id",
+    "original_frame_index",
+    "phash63",
+    "gt_source",
+    "gt_rows",
+    "gt_row_index",
+    "issue"
+  ],
+  "source_id_namespace_recommendation": "DUT_Anti_UAV_Tracking_V0/<video_folder>",
+  "authoritative_video_ids_are_local_sequence_folder_names": true,
+  "clip_id_recovered": false
+}

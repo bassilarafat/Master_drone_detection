@@ -1,0 +1,10 @@
+{
+  "images": 2600,
+  "all_97_fp_have_boxes_confidence_and_review": true,
+  "evaluation_images_and_labels_unchanged": true,
+  "original_checkpoint_unchanged": true,
+  "one_correction_setting": 0.9,
+  "training_started": false,
+  "recovered_gt": 8,
+  "newly_missed_gt": 17
+}

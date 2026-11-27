@@ -1,0 +1,9 @@
+{
+  "dataset": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV",
+  "write": true,
+  "changed_boxes": 33,
+  "changed_files": 33,
+  "errors": 1,
+  "format": "class x_center y_center width height",
+  "coordinate_space": "pixel corners clipped to image bounds, then normalized"
+}

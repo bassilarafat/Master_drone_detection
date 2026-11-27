@@ -1,0 +1,36 @@
+{
+  "images": 2600,
+  "TP": 2470,
+  "FP": 97,
+  "FN": 151,
+  "Background_FP": 60,
+  "Duplicate_FP": 3,
+  "Localization_FP": 34,
+  "precision": 0.9622126996493962,
+  "recall": 0.9423884013735215,
+  "F1": 0.9521973785659213,
+  "confidence": 0.25,
+  "extra_nms_iou": null,
+  "recall_by_size": {
+    "Tiny": {
+      "GT": 720,
+      "TP": 644,
+      "FN": 76
+    },
+    "Small": {
+      "GT": 1427,
+      "TP": 1365,
+      "FN": 62
+    },
+    "Medium": {
+      "GT": 315,
+      "TP": 304,
+      "FN": 11
+    },
+    "Large": {
+      "GT": 159,
+      "TP": 157,
+      "FN": 2
+    }
+  }
+}

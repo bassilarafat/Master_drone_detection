@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "started_at_utc": "2026-11-21T09:15:06.074657+00:00",
+  "plan_sha256": "24d0395ea8a4ee597e961b7a89e64a80813e2deed52bf03da7fcdecd82e396b4",
+  "test_inference_performed": false,
+  "full_research_training_started": false,
+  "stages": [],
+  "checks": {
+    "dataset_unchanged": true
+  },
+  "old_preflight_interpretation": "Old script assigned args.amp but contained no autocast or scaler/optimizer update; its measurements were not actual AMP optimizer-state peaks.",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "gpu_vram_bytes": 8546484224,
+  "error": "PermissionError: [WinError 5] Access is denied",
+  "finished_at_utc": "2026-11-21T09:15:46.053870+00:00"
+}

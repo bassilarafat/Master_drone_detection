@@ -1,0 +1,11 @@
+review_scene_id,split,image,source_relative_path,paired_split,paired_image,ssim,confirmed_same_scene
+review_scene_001,train,01858.jpg,02_datasets/DUT_Anti_UAV_Clean_v1/images/train/01858.jpg,val,00930.jpg,0.9973130518436892,true
+review_scene_001,val,00930.jpg,02_datasets/DUT_Anti_UAV_Clean_v1/images/val/00930.jpg,train,01858.jpg,0.9973130518436892,true
+review_scene_002,train,01025.jpg,02_datasets/DUT_Anti_UAV_Clean_v1/images/train/01025.jpg,test,01502.jpg,0.9943222227801674,true
+review_scene_002,test,01502.jpg,02_datasets/DUT_Anti_UAV_Clean_v1/images/test/01502.jpg,train,01025.jpg,0.9943222227801674,true
+review_scene_003,train,00966.jpg,02_datasets/DUT_Anti_UAV_Clean_v1/images/train/00966.jpg,test,00393.jpg,0.9936386399601055,true
+review_scene_003,test,00393.jpg,02_datasets/DUT_Anti_UAV_Clean_v1/images/test/00393.jpg,train,00966.jpg,0.9936386399601055,true
+review_scene_003,train,00946.jpg,02_datasets/DUT_Anti_UAV_Clean_v1/images/train/00946.jpg,test,00392.jpg,0.9922438929187448,true
+review_scene_003,test,00392.jpg,02_datasets/DUT_Anti_UAV_Clean_v1/images/test/00392.jpg,train,00946.jpg,0.9922438929187448,true
+review_scene_004,train,01230.jpg,02_datasets/DUT_Anti_UAV_Clean_v1/images/train/01230.jpg,test,00440.jpg,0.9932997326885622,true
+review_scene_004,test,00440.jpg,02_datasets/DUT_Anti_UAV_Clean_v1/images/test/00440.jpg,train,01230.jpg,0.9932997326885622,true

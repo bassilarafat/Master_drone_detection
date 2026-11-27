@@ -1,0 +1,19 @@
+{
+  "status": "STARTING",
+  "identity": {
+    "arm": "E0_Y26_1280",
+    "seed": 17,
+    "configuration_sha256": "d982b6d01b3db65f65369de933512a736d08ee5ebbb0af5e2e7342fa65cfa1da",
+    "dataset_release": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "model_architecture_sha256": "24b6925090d73b76224ae873b6511417e5b04ad80b5ead0bbef9babb04c888f5",
+    "initialization_donor_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+    "initialization_policy": "pinned_public_backbone_transfer_modules0..10"
+  },
+  "started_at_utc": "2026-11-21T09:20:11.100662+00:00",
+  "test_evaluated": false,
+  "dataset_verified_before": true,
+  "dataset_verified_after": false,
+  "imgsz": 1280,
+  "physical_batch": 4,
+  "gradient_accumulation": 4
+}

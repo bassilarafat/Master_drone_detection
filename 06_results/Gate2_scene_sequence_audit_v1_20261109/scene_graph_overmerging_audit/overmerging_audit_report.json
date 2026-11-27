@@ -1,0 +1,89 @@
+{
+  "scope": {
+    "largest_groups_reviewed": 20,
+    "largest_group_sizes": [
+      219,
+      209,
+      145,
+      139,
+      125,
+      120,
+      115,
+      111,
+      106,
+      98,
+      97,
+      89,
+      89,
+      89,
+      88,
+      88,
+      87,
+      82,
+      81,
+      81
+    ],
+    "source_pairs": "02_datasets/DUT_Anti_UAV_Clean_v2/scene_pair_candidates.csv",
+    "source_members": "02_datasets/DUT_Anti_UAV_Clean_v2/scene_groups.csv"
+  },
+  "definitions": {
+    "direct_geometry": "geometry_decision == CONFIRMED_GEOMETRY",
+    "transitive": "geometry_decision == SAME_SCENE_TRANSITIVE or review_decision == CONFIRMED_PATH",
+    "bridge_edge": "graph bridge among confirmed edges within a group",
+    "weak_edge": "lowest direct RANSAC inlier ratio in each top group"
+  },
+  "results": {
+    "top20_total_images": 2258,
+    "top20_cross_split_groups": 20,
+    "top20_direct_edges": 31141,
+    "top20_transitive_edges": 98715,
+    "top20_bridge_edges": 0,
+    "top20_groups_with_bridges": 0,
+    "weakest_direct_edges_reviewed": 20,
+    "all_confirmed_cross_split_pairs": 158285,
+    "all_cross_split_groups": 322
+  },
+  "group_status_counts": {
+    "supported": 20
+  },
+  "limitations": [
+    "A graph bridge is a structural diagnostic, not proof that an edge is false.",
+    "This audit prioritizes the 20 largest groups; it does not visually re-review all 322 groups.",
+    "Transitive paths can be valid scene continuity or conservative over-merging; they are not direct geometric evidence.",
+    "Native video/sequence IDs remain unavailable."
+  ],
+  "recommendation": {
+    "scene_grouping": "PASS",
+    "scene_grouping_reason": "All 20 largest groups are internally connected with many redundant confirmed edges; zero structural graph bridges were found, so no evidence of bridge-driven over-merging was identified in the largest groups.",
+    "affected_8177_statistic": "FAIL_AS_EXACT_CONFIRMED_LEAKAGE_COUNT",
+    "affected_8177_reason": "8,177 is valid as a protocol-defined affected-image count derived from scene-group membership, but it should not be presented as independently human-confirmed native-sequence leakage; native IDs are unresolved and transitive paths dominate.",
+    "paper_wording": "Report 8,177 as conservatively scene-linked/affected images under the audit graph, not as exact confirmed leakage."
+  },
+  "deliverables": [
+    "top20_group_summary.csv",
+    "top20_bridge_edges.csv",
+    "top20_weakest_direct_edges.csv",
+    "bridge_edge_comparison_grid.png",
+    "weakest_direct_edges_grid.png",
+    "group_01_SCENE_00374.png",
+    "group_02_SCENE_00342.png",
+    "group_03_SCENE_00360.png",
+    "group_04_SCENE_00392.png",
+    "group_05_SCENE_00410.png",
+    "group_06_SCENE_00398.png",
+    "group_07_SCENE_00333.png",
+    "group_08_SCENE_00343.png",
+    "group_09_SCENE_00380.png",
+    "group_10_SCENE_00375.png",
+    "group_11_SCENE_00362.png",
+    "group_12_SCENE_00352.png",
+    "group_13_SCENE_00383.png",
+    "group_14_SCENE_00401.png",
+    "group_15_SCENE_00349.png",
+    "group_16_SCENE_00396.png",
+    "group_17_SCENE_00316.png",
+    "group_18_SCENE_00385.png",
+    "group_19_SCENE_00300.png",
+    "group_20_SCENE_00365.png"
+  ]
+}

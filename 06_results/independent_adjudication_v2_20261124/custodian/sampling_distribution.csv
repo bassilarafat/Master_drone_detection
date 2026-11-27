@@ -1,0 +1,13 @@
+﻿sample_component,source_pool,geometric_subtype,count,percent_of_original_60
+preserved_original_60,pool_123,Background,7,11.666666666666666
+preserved_original_60,pool_123,Localization,17,28.333333333333332
+preserved_original_60,pool_42,Background,17,28.333333333333332
+preserved_original_60,pool_42,Localization,19,31.666666666666668
+supplementary_fn_16,pool_42,Tiny,2,
+supplementary_fn_16,pool_123,Tiny,2,
+supplementary_fn_16,pool_42,Small,2,
+supplementary_fn_16,pool_123,Small,2,
+supplementary_fn_16,pool_42,Medium,2,
+supplementary_fn_16,pool_123,Medium,2,
+supplementary_fn_16,pool_42,Large,2,
+supplementary_fn_16,pool_123,Large,2,

@@ -1,0 +1,64 @@
+[
+  {
+    "issue": "out_of_bounds_boxes",
+    "file": "02_datasets\\DUT_Anti_UAV_Clean_v1\\provenance\\annotation_normalization_changes.csv",
+    "example": "train/05000.jpg",
+    "original": "0 0.985938 0.480093 0.029167 0.021296",
+    "corrected": "0.000000000000 0.985677250000 0.480093000000 0.028645500000 0.021296000000"
+  },
+  {
+    "issue": "exact_duplicates",
+    "retained": "test/00794.jpg",
+    "excluded": "test/02006.jpg",
+    "sha256": "579f8c1b1f93e17e653ecf1beccbaccf6d2265c57eb78e3da3c8b1d3eac12795",
+    "numeric_labels_identical": true
+  },
+  {
+    "issue": "conflicting_annotations",
+    "images": [
+      "train/00004.jpg",
+      "train/00014.jpg"
+    ],
+    "rgb_identical": true,
+    "labels": [
+      "0 0.507307 0.509579 0.576200 0.636015",
+      "0 0.505219 0.498084 0.576200 0.628352"
+    ]
+  },
+  {
+    "issue": "zero_height",
+    "image": "val/00991.jpg",
+    "label": "0 0.550781 0.410185 0.001563 0.000000\n0 0.564583 0.408796 0.021875 0.015741"
+  },
+  {
+    "issue": "scene_overlap",
+    "images": [
+      "train/04923.jpg",
+      "val/02462.jpg"
+    ],
+    "saved_review": {
+      "image_a": "train/04923.jpg",
+      "image_b": "val/02462.jpg",
+      "decision": "CONFIRMED_SAME_SCENE",
+      "reason": "Same distinctive low skyline, rooftop structures and tree line.",
+      "reviewer": "Codex visual inspection",
+      "evidence_sheet": "visual_borderline/pairs_01.jpg",
+      "evidence_row": 1,
+      "native_video_id_claimed": false
+    },
+    "final_scene": "SCENE_01254",
+    "final_split": "train"
+  },
+  {
+    "issue": "uncertain_source_context",
+    "images": [
+      "test/00310.jpg",
+      "test/00311.jpg"
+    ],
+    "scene_ids": [
+      "SCENE_00240",
+      "SCENE_00241"
+    ],
+    "allocation_block": "BLOCK_00002"
+  }
+]

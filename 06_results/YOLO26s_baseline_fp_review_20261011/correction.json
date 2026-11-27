@@ -1,0 +1,275 @@
+{
+  "most_frequent_confirmed": [
+    [
+      "box_extent_or_offset_mismatch",
+      32
+    ],
+    [
+      "background_structure",
+      14
+    ],
+    [
+      "duplicate",
+      3
+    ],
+    [
+      "road_vehicle",
+      3
+    ],
+    [
+      "suspended_payload",
+      1
+    ],
+    [
+      "merged_gt_regions",
+      1
+    ],
+    [
+      "annotation_alignment_suspect",
+      1
+    ]
+  ],
+  "reviewer": "Codex visual review; not human ground truth",
+  "protocol": {
+    "checkpoint": "D:\\master\\Master_Drone_Detection\\04_experiments\\YOLO26s_baseline-5\\weights\\best.pt",
+    "checkpoint_sha256": "13360cdd96314739c8b22ae56161d065bf03387ad2676094e321a02643ccaf67",
+    "dataset": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV",
+    "split": "val",
+    "split_sha256": "a665bc1d24b3e8f0e3d01d03a2927a17d1feb06f6257834489e5a98363233d37",
+    "imgsz": 960,
+    "confidence": 0.25,
+    "matching_iou": 0.5,
+    "predict_iou": 0.7,
+    "rect": true,
+    "max_det": 300,
+    "device": "0",
+    "ultralytics": "8.4.157",
+    "torch": "2.11.0+cu128",
+    "end2end": false,
+    "note": "YOLO26 end-to-end predictions may not apply NMS; geometric and semantic FP categories differ."
+  },
+  "uncertain": 42,
+  "before": {
+    "images": 2600,
+    "TP": 2470,
+    "FP": 97,
+    "FN": 151,
+    "Background_FP": 60,
+    "Duplicate_FP": 3,
+    "Localization_FP": 34,
+    "precision": 0.9622126996493962,
+    "recall": 0.9423884013735215,
+    "F1": 0.9521973785659213,
+    "confidence": 0.25,
+    "extra_nms_iou": null,
+    "box_scale": 1,
+    "recall_by_size": {
+      "Tiny": {
+        "GT": 720,
+        "TP": 644,
+        "FN": 76
+      },
+      "Small": {
+        "GT": 1427,
+        "TP": 1365,
+        "FN": 62
+      },
+      "Medium": {
+        "GT": 315,
+        "TP": 304,
+        "FN": 11
+      },
+      "Large": {
+        "GT": 159,
+        "TP": 157,
+        "FN": 2
+      }
+    }
+  },
+  "after": {
+    "images": 2600,
+    "TP": 2461,
+    "FP": 106,
+    "FN": 160,
+    "Background_FP": 60,
+    "Duplicate_FP": 4,
+    "Localization_FP": 42,
+    "precision": 0.958706661472536,
+    "recall": 0.9389545974818772,
+    "F1": 0.948727833461835,
+    "confidence": 0.25,
+    "extra_nms_iou": null,
+    "box_scale": 0.9,
+    "recall_by_size": {
+      "Tiny": {
+        "GT": 720,
+        "TP": 643,
+        "FN": 77
+      },
+      "Small": {
+        "GT": 1427,
+        "TP": 1361,
+        "FN": 66
+      },
+      "Medium": {
+        "GT": 315,
+        "TP": 302,
+        "FN": 13
+      },
+      "Large": {
+        "GT": 159,
+        "TP": 155,
+        "FN": 4
+      }
+    }
+  },
+  "delta": {
+    "TP": -9,
+    "FP": 9,
+    "FN": 9,
+    "precision": -0.0035060381768601268,
+    "recall": -0.0034338038916443825,
+    "F1": -0.003469545104086369
+  },
+  "confirmed_types_after_correction": {
+    "duplicate": {
+      "before": 3,
+      "remaining": 3
+    },
+    "suspended_payload": {
+      "before": 1,
+      "remaining": 1
+    },
+    "box_extent_or_offset_mismatch": {
+      "before": 32,
+      "remaining": 24
+    },
+    "merged_gt_regions": {
+      "before": 1,
+      "remaining": 1
+    },
+    "road_vehicle": {
+      "before": 3,
+      "remaining": 3
+    },
+    "background_structure": {
+      "before": 14,
+      "remaining": 14
+    },
+    "annotation_alignment_suspect": {
+      "before": 1,
+      "remaining": 1
+    }
+  },
+  "retained_fp_ids": [
+    "00038_1",
+    "00080_1",
+    "00198_0",
+    "00214_0",
+    "00225_0",
+    "00234_2",
+    "00237_1",
+    "00253_0",
+    "00285_0",
+    "00340_0",
+    "00350_0",
+    "00410_1",
+    "00423_0",
+    "00549_1",
+    "00607_0",
+    "00611_1",
+    "00656_0",
+    "00760_1",
+    "00796_0",
+    "00798_1",
+    "00802_1",
+    "00807_1",
+    "00812_0",
+    "00863_1",
+    "00992_1",
+    "01035_0",
+    "01040_1",
+    "01050_1",
+    "01184_0",
+    "01185_0",
+    "01188_0",
+    "01188_1",
+    "01196_1",
+    "01198_0",
+    "01199_1",
+    "01200_0",
+    "01200_1",
+    "01201_1",
+    "01204_0",
+    "01226_1",
+    "01241_1",
+    "01243_1",
+    "01296_1",
+    "01319_0",
+    "01425_0",
+    "01518_0",
+    "01550_1",
+    "01553_1",
+    "01605_1",
+    "01611_0",
+    "01647_1",
+    "01663_0",
+    "01796_0",
+    "01919_0",
+    "02012_1",
+    "02034_1",
+    "02034_2",
+    "02035_1",
+    "02036_1",
+    "02039_1",
+    "02045_0",
+    "02046_1",
+    "02047_1",
+    "02048_1",
+    "02051_0",
+    "02053_0",
+    "02055_0",
+    "02083_1",
+    "02102_0",
+    "02117_0",
+    "02117_1",
+    "02118_1",
+    "02121_0",
+    "02122_0",
+    "02123_0",
+    "02126_0",
+    "02127_0",
+    "02127_1",
+    "02141_1",
+    "02149_0",
+    "02176_1",
+    "02191_0",
+    "02217_0",
+    "02231_0",
+    "02255_0",
+    "02260_0",
+    "02275_0",
+    "02290_0",
+    "02323_0",
+    "02328_0",
+    "02347_0",
+    "02367_0",
+    "02398_0",
+    "02403_0",
+    "02428_1",
+    "02432_0",
+    "02439_0",
+    "02440_1",
+    "02449_0",
+    "02527_0",
+    "02544_0",
+    "02555_0",
+    "02557_0",
+    "02561_0",
+    "02579_0",
+    "02585_0"
+  ],
+  "warning": "Exploratory validation correction, not independent test evidence; no training or architecture change.",
+  "recovered_gt": 8,
+  "newly_missed_gt": 17
+}

@@ -1,0 +1,38 @@
+{
+  "status": "VERIFIED_LAUNCH_SNAPSHOT",
+  "checked_at_utc": "2026-11-21T09:24:19.033507+00:00",
+  "configuration_sha256": "d982b6d01b3db65f65369de933512a736d08ee5ebbb0af5e2e7342fa65cfa1da",
+  "executable_lock_sha256": "01cd41d4cf3e49074bf49819f5d342f175c9dcf26c8deb4ab09d7bf51d00d4fd",
+  "preflight_status": "PASS",
+  "preflight_checkpoint_identity_note": "Each stage recorded the then-current last.pt alias; immutable epoch0/epoch1 files resolve its preserved stage hash.",
+  "immutable_preflight_checkpoints": [
+    {
+      "stage": "fresh_epoch_1",
+      "immutable_checkpoint": "06_results/e0_1280_optimizer_preflight_20261121_attempt2/run/weights/epoch0.pt",
+      "sha256": "45ace38b51faa0bd706d2a45173221841aefa9ac82c72769f9cdd6fa0d9bbf17"
+    },
+    {
+      "stage": "resumed_epoch_2",
+      "immutable_checkpoint": "06_results/e0_1280_optimizer_preflight_20261121_attempt2/run/weights/epoch1.pt",
+      "sha256": "e4caf39d1d585fdbaf9d8a62dd8109243121d0e4c5c9a8f5e2472856a805f252"
+    }
+  ],
+  "full_training_batches_observed": true,
+  "seed": 17,
+  "epoch_in_progress": 1,
+  "full_train_images": 6299,
+  "full_validation_images": 1827,
+  "actual_training_settings_equal_to_locked_config": true,
+  "actual_resolution": 1280,
+  "amp": true,
+  "batch": 4,
+  "accumulation": 4,
+  "original_v3_source_validation": "All 4394 recorded original source SHA256 values, six official registry rows, historical branches A/B/E/F, statistics and 145 cards passed validate_resolution.py.",
+  "browser_check": "Chrome offline: 145 records, six official runs, active resolution status, branch/evidence/search, CSV import, saved copy reload and mobile width passed.",
+  "test_check": "15 tests passed; safety, isolation and existing checkpoint recovery.",
+  "official_resolution_endpoint_available": false,
+  "seeds42_and123_started": false,
+  "test_inference_performed": false,
+  "training_dataset_integrity_after_run": "Pending until run exits",
+  "registry_records": 145
+}

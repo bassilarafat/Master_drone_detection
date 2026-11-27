@@ -1,0 +1,9 @@
+image,line,issue
+00022.jpg,1,out-of-image GT retained unchanged
+00299.jpg,1,out-of-image GT retained unchanged
+00304.jpg,1,out-of-image GT retained unchanged
+00991.jpg,1,zero-area GT retained as unmatchable FN
+01852.jpg,1,out-of-image GT retained unchanged
+02391.jpg,1,out-of-image GT retained unchanged
+02460.jpg,1,out-of-image GT retained unchanged
+02499.jpg,1,out-of-image GT retained unchanged

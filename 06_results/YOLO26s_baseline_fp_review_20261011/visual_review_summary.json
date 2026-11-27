@@ -1,0 +1,29 @@
+{
+  "all_fp_reviewed": 97,
+  "confirmed_counts": {
+    "duplicate": 3,
+    "suspended_payload": 1,
+    "box_extent_or_offset_mismatch": 32,
+    "merged_gt_regions": 1,
+    "road_vehicle": 3,
+    "background_structure": 14,
+    "annotation_alignment_suspect": 1
+  },
+  "all_counts": {
+    "duplicate": 3,
+    "suspended_payload": 1,
+    "uncertain": 42,
+    "box_extent_or_offset_mismatch": 32,
+    "merged_gt_regions": 1,
+    "road_vehicle": 3,
+    "background_structure": 14,
+    "annotation_alignment_suspect": 1
+  },
+  "uncertain": 42,
+  "confirmed_extent_cases": 32,
+  "oversize_prediction_cases": 24,
+  "undersize_prediction_cases": 8,
+  "median_predicted_to_gt_area_ratio": 2.020205570804354,
+  "reviewer": "Codex visual inspection, not human ground truth",
+  "claim": "Largest category among visually confirmed cases; unresolved cases can change the overall ranking."
+}

@@ -1,0 +1,71 @@
+{
+  "clean_images": 9451,
+  "artifacts": {
+    "current_to_original_exact_mapping.csv": {
+      "rows": 9999,
+      "sha256": "4b26d52226c03072bbeaff052dccff299fee0a6401d850d5eed4f5175b67c59c",
+      "clean_rows": 9451,
+      "statuses": {
+        "NO_EXACT_MATCH": 9451
+      }
+    },
+    "original_source_phash_sample.csv": {
+      "rows": 90,
+      "sha256": "b5746000345062f9972dbf3fbd7103a3070a31c99acb8f4c936bf142161e1d76",
+      "clean_rows": 83,
+      "clean_distances_le_10": 5,
+      "clean_distances_le_20": 5,
+      "clean_strong_by_video_split": {
+        "video12/train": 1,
+        "video19/train": 1,
+        "video12/val": 1,
+        "video19/val": 1,
+        "video15/test": 1
+      }
+    },
+    "temporal_source_mapping_validation.csv": {
+      "rows": 105,
+      "sha256": "7b78cf5a82e72986c0a64ffb12bf2fcf10b227903bf6a0174bc98dadc2ffd5cb",
+      "clean_rows": 105,
+      "clean_ssim_ge_095": 42,
+      "warning": "Local search around assumed anchors; repeated best frame IDs and nonconstant offsets; not verified temporal alignment."
+    },
+    "sequence_classification_sample.csv": {
+      "rows": 900,
+      "sha256": "f08ea72f962cbb8fac410fb777d9ed573b35118b517d309cb7d681a7f84b6a2d",
+      "clean_rows": 825,
+      "clean_distances_le_10": 31,
+      "clean_distances_le_20": 39,
+      "clean_strong_by_video_split": {
+        "video11/train": 1,
+        "video12/train": 2,
+        "video13/train": 1,
+        "video15/train": 3,
+        "video16/train": 2,
+        "video17/train": 1,
+        "video18/train": 1,
+        "video19/train": 3,
+        "video12/val": 1,
+        "video13/val": 1,
+        "video15/val": 3,
+        "video16/val": 2,
+        "video17/val": 1,
+        "video18/val": 1,
+        "video19/val": 3,
+        "video15/test": 2,
+        "video17/test": 1,
+        "video19/test": 1,
+        "video11/test": 1
+      }
+    },
+    "original_frame_annotations.csv": {
+      "rows": 24804,
+      "sha256": "9c93bd1926a1deda176fa3c0961d6ec5580660f4d3eaf7f40f619cf3c9bba70c"
+    },
+    "original_video_profile.csv": {
+      "rows": 20,
+      "sha256": "44db806a6aca295bb5bdc85b250bfe0e63cf009bd0ed666e5b1e4dcd2f6430f1"
+    }
+  },
+  "conclusion": "Existing artifacts provide no verified current-to-original exact mapping; perceptual neighbors remain candidates."
+}

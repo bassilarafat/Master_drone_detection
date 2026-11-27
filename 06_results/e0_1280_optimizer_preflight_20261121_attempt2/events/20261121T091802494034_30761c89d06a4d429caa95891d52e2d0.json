@@ -1,0 +1,7 @@
+{
+  "event": "checkpoint_committed",
+  "at_utc": "2026-11-21T09:18:02.494034+00:00",
+  "completed_epoch": 1,
+  "checkpoint": "D:\\master\\Master_Drone_Detection\\06_results\\e0_1280_optimizer_preflight_20261121_attempt2\\run\\weights\\epoch0.pt",
+  "checkpoint_sha256": "45ace38b51faa0bd706d2a45173221841aefa9ac82c72769f9cdd6fa0d9bbf17"
+}

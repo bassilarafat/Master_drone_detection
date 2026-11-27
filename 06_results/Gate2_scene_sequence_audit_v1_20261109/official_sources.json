@@ -1,0 +1,30 @@
+{
+  "retrieved_at_utc": "2026-11-09T06:52:40.817657+00:00",
+  "sources": [
+    {
+      "url": "https://github.com/wangdongdut/DUT-Anti-UAV",
+      "kind": "Official authors repository",
+      "findings": [
+        "Detection train/val/test archives are distinct from Tracking image/GT archives.",
+        "No per-Detection-image sequence crosswalk found in the inspected README."
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2205.10851#S3.SS1",
+      "kind": "Original paper section III-A",
+      "findings": [
+        "Detection counts5200/2600/2200 and20Tracking sequences.",
+        "No scene/video-disjoint Detection split protocol or image-to-sequence manifest found in the inspected section."
+      ]
+    }
+  ],
+  "absence_caution": "Absence in inspected documentation is not proof no mapping exists elsewhere.",
+  "archive_ids": {
+    "train.zip": "1RVsSGPUKTdmoyoPTBTWwroyulLek1eTj",
+    "val.zip": "1333uEQfGuqTKslRkkeLSCxylh6AQ0X6n",
+    "test.zip": "1L1zeW1EMDLlXHClSDcCjl3rs_A6sVai0",
+    "Tracking_images.zip": "1dlSPDggg6TRFMcC1jlYIJxxzUQS1mIh9",
+    "Tracking_GT.zip": "16PE3tBhT0lUGZLA8-zIRYvNUvxfhFZJq"
+  },
+  "downloads_performed": false
+}

@@ -1,0 +1,10 @@
+{
+  "correction": "Global centered shrink of every predicted box",
+  "width_and_height_factor": 0.9,
+  "confidence_unchanged": 0.25,
+  "matching_iou_unchanged": 0.5,
+  "rationale": "Box extent/offset mismatch is the largest confirmed category (32). In 24 cases predicted area exceeds GT; median area ratio is 2.02. Try one conservative 10 percent shrink, without using GT to adjust individual predictions.",
+  "number_of_tested_settings": 1,
+  "no_training": true,
+  "review_uncertainty": "42 unresolved cases; box mismatch is not proof that detector boxes rather than GT are wrong."
+}

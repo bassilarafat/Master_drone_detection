@@ -1,0 +1,42 @@
+[
+  {
+    "purpose": "split_gallery",
+    "image": "images/train/train_04809.jpg"
+  },
+  {
+    "purpose": "split_gallery",
+    "image": "images/train/train_03636.jpg"
+  },
+  {
+    "purpose": "split_gallery",
+    "image": "images/val/val_01593.jpg"
+  },
+  {
+    "purpose": "split_gallery",
+    "image": "images/val/train_00958.jpg"
+  },
+  {
+    "purpose": "split_gallery",
+    "image": "images/test/train_03501.jpg"
+  },
+  {
+    "purpose": "split_gallery",
+    "image": "images/test/train_02190.jpg"
+  },
+  {
+    "purpose": "tiny",
+    "image": "images/train/train_03982.jpg"
+  },
+  {
+    "purpose": "small",
+    "image": "images/train/train_02648.jpg"
+  },
+  {
+    "purpose": "medium",
+    "image": "images/train/train_00291.jpg"
+  },
+  {
+    "purpose": "large",
+    "image": "images/val/train_00230.jpg"
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "preserved_original_cases": 60,
+  "preserved_original_unique_scenes": 60,
+  "preserved_original_source_composition": {
+    "seed123": 24,
+    "seed42": 36
+  },
+  "preserved_original_geometric_subtypes": {
+    "Localization": {
+      "count": 36,
+      "percent": 60.0
+    },
+    "Background": {
+      "count": 24,
+      "percent": 40.0
+    }
+  },
+  "preserved_original_source_by_subtype": {
+    "pool_123": {
+      "Localization": 17,
+      "Background": 7
+    },
+    "pool_42": {
+      "Localization": 19,
+      "Background": 17
+    }
+  },
+  "supplementary_fn_cases": 16,
+  "supplementary_fn_size_by_source_pool": {
+    "Tiny": {
+      "seed42": 2,
+      "seed123": 2
+    },
+    "Small": {
+      "seed42": 2,
+      "seed123": 2
+    },
+    "Medium": {
+      "seed42": 2,
+      "seed123": 2
+    },
+    "Large": {
+      "seed42": 2,
+      "seed123": 2
+    }
+  },
+  "full_e1_validation_fn_counts_by_size": {
+    "seed42": {
+      "Tiny": 254,
+      "Small": 109,
+      "Medium": 66,
+      "Large": 23
+    },
+    "seed123": {
+      "Tiny": 254,
+      "Small": 117,
+      "Medium": 58,
+      "Large": 25
+    }
+  },
+  "fn_operating_confidence": 0.25,
+  "matching_iou": 0.5,
+  "source_pools": {
+    "pool_42": "Seed 42",
+    "pool_123": "Seed 123"
+  },
+  "sampling_design": "Original n=60 remains unchanged: purposive one-candidate-per-scene sample from two source pools, preferring the existing Background-overlap geometric tag over Localization when the scene appeared in both pools, then higher confidence. It is not a probability sample and cannot estimate dataset-wide error prevalence. The planned five cases per size band was infeasible while preserving unique scenes and excluding original scenes: only four eligible distinct Tiny scenes were available. The supplement was therefore balanced at four unique non-overlapping scenes per area band (n=16), chosen deterministically from the two Validation FN pools; it is also not a prevalence sample.",
+  "reviewer_blinding": "Reviewer-facing files use random case IDs and contain no seed, model, resolution, experiment, confidence, split, source frame name, or geometric subtype.",
+  "test_accessed": false,
+  "clean_v2_modified": false,
+  "automatic_case_classification": false
+}

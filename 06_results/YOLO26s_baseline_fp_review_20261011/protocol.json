@@ -1,0 +1,18 @@
+{
+  "checkpoint": "D:\\master\\Master_Drone_Detection\\04_experiments\\YOLO26s_baseline-5\\weights\\best.pt",
+  "checkpoint_sha256": "13360cdd96314739c8b22ae56161d065bf03387ad2676094e321a02643ccaf67",
+  "dataset": "D:\\master\\Master_Drone_Detection\\02_datasets\\DUT_Anti_UAV",
+  "split": "val",
+  "split_sha256": "a665bc1d24b3e8f0e3d01d03a2927a17d1feb06f6257834489e5a98363233d37",
+  "imgsz": 960,
+  "confidence": 0.25,
+  "matching_iou": 0.5,
+  "predict_iou": 0.7,
+  "rect": true,
+  "max_det": 300,
+  "device": "0",
+  "ultralytics": "8.4.157",
+  "torch": "2.11.0+cu128",
+  "end2end": false,
+  "note": "YOLO26 end-to-end predictions may not apply NMS; geometric and semantic FP categories differ."
+}

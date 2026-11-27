@@ -1,0 +1,72 @@
+{
+  "gate": "Gate 2 / Phase 1: source sequence recovery",
+  "created_at_utc": "2026-11-09T06:50:49.964152+00:00",
+  "dataset_snapshot": {
+    "dataset_name": "DUT_Anti_UAV_Clean_v1",
+    "created_at_utc": "2026-11-09T06:27:44.921534+00:00",
+    "manifest_sha256": "d2225406e2ce663121d878552ccadd63593c49ffb9a3c90ad0251d2ba805b408",
+    "freeze_sha256": "5333d581387a0cca460293679025ab47377598c8d6da88b1915e5070e8ea0fb7",
+    "files": 18912,
+    "counts": {
+      "train": {
+        "images": 5193,
+        "objects": 5238,
+        "negative_images": 1
+      },
+      "val": {
+        "images": 2597,
+        "objects": 2617,
+        "negative_images": 0
+      },
+      "test": {
+        "images": 1661,
+        "objects": 1706,
+        "negative_images": 0
+      }
+    },
+    "source_dataset_sha256": "e6733f40d30e86d3b37c1ef414d0ba13aff657ef1e479e3d1d8f750609a0fe71",
+    "scientific_limits": [
+      "Existing split membership is preserved; this is not a scene/video-disjoint resplit.",
+      "Known shared Train/Validation scenes and unresolved Test provenance remain.",
+      "Historical Test use during development is not undone by deduplication.",
+      "Current source annotations are frozen, not independently human-adjudicated ground truth."
+    ]
+  },
+  "dataset_unchanged": true,
+  "images": 9451,
+  "original_sequences": 20,
+  "original_frames": 24804,
+  "original_index_sha256": "79d98555b11b4dea2a717764e8ab6f401e16bab2ba8e9919c836680e45e2e2b9",
+  "embedded_exif_images": 0,
+  "embedded_identity_claim_images": 0,
+  "verified_source_images": 0,
+  "unresolved_source_images": 9451,
+  "mapping_status_counts": {
+    "UNRESOLVED": 9451
+  },
+  "verified_shared_source_sequences": [],
+  "confirmed_reviewed_cross_split_scene_links": 5,
+  "status": "FAIL_CONFIRMED_CROSS_SPLIT_SCENE_OR_SEQUENCE",
+  "independence_pass": false,
+  "limitations": [
+    "Detection and Tracking are separate official dataset components; Tracking may cover only part of Detection.",
+    "Numeric Detection filenames are export indices, not source frame numbers.",
+    "pHash/SSIM candidates do not verify recording identity or exact original frame index.",
+    "Reviewed scene links confirm visible shared scenes, not a timestamp or native video ID.",
+    "This phase is not exhaustive scene clustering; incomplete source coverage cannot establish independence."
+  ],
+  "current_index_sha256": "f6aad366bb8c019c4d8959413b5808166f5e028b632782c5fe3da1c72399cad8",
+  "scene_links_input_sha256": "8d661c3c814710ecdd4e965e7caa7cc40414328306257bace2aff620930220a1",
+  "audit_code_sha256": "908c30a4fa7c4e52b26bc98b75f274d0d3b17a639b8791146e1a6297a86a7b7f",
+  "identity_resolution_rechecked_after_code_review": true,
+  "native_frame_numbers_recovered": 0,
+  "clip_ids_recovered": 0,
+  "byte_matched_images": 0,
+  "decoded_rgb_matched_images": 0,
+  "reviewed_scene_groups": 4,
+  "reviewed_scene_pairs_by_boundary": {
+    "train/val": 1,
+    "train/test": 4
+  },
+  "definitive_sequence_fields_left_blank": true
+}

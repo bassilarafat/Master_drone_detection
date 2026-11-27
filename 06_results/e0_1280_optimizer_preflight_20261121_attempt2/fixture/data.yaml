@@ -1,0 +1,6 @@
+names:
+  0: UAV
+nc: 1
+path: D:\master\Master_Drone_Detection\06_results\e0_1280_optimizer_preflight_20261121_attempt2\fixture
+train: images/train
+val: images/val

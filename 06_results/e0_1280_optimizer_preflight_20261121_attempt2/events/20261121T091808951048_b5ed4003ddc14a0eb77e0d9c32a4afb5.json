@@ -1,0 +1,50 @@
+{
+  "event": "training_state_restored",
+  "at_utc": "2026-11-21T09:18:08.951048+00:00",
+  "start_epoch": 2,
+  "optimizer_state_entries": 366,
+  "scheduler": {
+    "base_lrs": [
+      0.03,
+      0.01,
+      0.03,
+      0.01,
+      0.03,
+      0.01,
+      0.03,
+      0.01
+    ],
+    "last_epoch": 0,
+    "_step_count": 2,
+    "_is_initial": false,
+    "_get_lr_called_within_step": false,
+    "_last_lr": [
+      0.03,
+      0.01,
+      0.03,
+      0.01,
+      0.03,
+      0.01,
+      0.03,
+      0.01
+    ],
+    "lr_lambdas": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "scaler": {
+    "scale": 512.0,
+    "growth_factor": 2.0,
+    "backoff_factor": 0.5,
+    "growth_interval": 2000,
+    "_growth_tracker": 1
+  },
+  "ema_updates": 8
+}
