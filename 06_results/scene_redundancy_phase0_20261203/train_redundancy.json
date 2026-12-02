@@ -1,0 +1,44 @@
+{
+  "images": 6299,
+  "scene_groups": 1064,
+  "singleton_groups": 879,
+  "largest_groups": [
+    219,
+    145,
+    125,
+    120,
+    111,
+    106,
+    98,
+    97,
+    89,
+    89,
+    88,
+    88,
+    87,
+    82,
+    81
+  ],
+  "median_group_size": 1.0,
+  "top10_groups_image_share": 0.1903476742340054,
+  "top10pct_groups_image_share": 0.8318780758850611,
+  "tiny_share_groups_ge50": 0.6339481774264383,
+  "images_groups_ge50": 4554,
+  "tiny_share_groups_lt50": 0.25921724333522406,
+  "images_groups_lt50": 1745,
+  "naive_inverse_size_weighting": {
+    "0.0": {
+      "top10_groups_share": 0.1903476742340054,
+      "singleton_groups_share": 0.13954595967613906
+    },
+    "0.5": {
+      "top10_groups_share": 0.06479962558319977,
+      "singleton_groups_share": 0.5253411511898439
+    },
+    "1.0": {
+      "top10_groups_share": 0.009398496240601503,
+      "singleton_groups_share": 0.8261278195488722
+    }
+  },
+  "note": "Naive n^-alpha weighting shifts mass toward small groups, which hold far fewer Tiny objects; a Phase 1 sampler must normalise within size strata to avoid confounding redundancy with size."
+}

@@ -1,0 +1,70 @@
+{
+  "net_delta_bg_FP": 32.666666666666664,
+  "positive_delta_sum": 57.000000000000014,
+  "scenes_with_increase": 21,
+  "scenes_with_decrease": 16,
+  "top5_share_of_increase": 0.8538011695906431,
+  "scenes_for_half_of_increase": 2,
+  "top_scenes": [
+    {
+      "scene_group_id": "SCENE_00370",
+      "images": 71,
+      "delta_bg_FP": 22.999999999999996,
+      "mean_train_exposure": 0.7289146327636611
+    },
+    {
+      "scene_group_id": "SCENE_00412",
+      "images": 67,
+      "delta_bg_FP": 11.666666666666666,
+      "mean_train_exposure": 0.6557339367581837
+    },
+    {
+      "scene_group_id": "SCENE_00413",
+      "images": 37,
+      "delta_bg_FP": 10.0,
+      "mean_train_exposure": 0.676651964316497
+    },
+    {
+      "scene_group_id": "SCENE_00392",
+      "images": 139,
+      "delta_bg_FP": 3.0000000000000036,
+      "mean_train_exposure": 0.6546609779056027
+    },
+    {
+      "scene_group_id": "SCENE_00033",
+      "images": 8,
+      "delta_bg_FP": 1.0,
+      "mean_train_exposure": 0.34675927087664604
+    },
+    {
+      "scene_group_id": "SCENE_00185",
+      "images": 25,
+      "delta_bg_FP": 1.0,
+      "mean_train_exposure": 0.5123747634887695
+    },
+    {
+      "scene_group_id": "SCENE_00369",
+      "images": 73,
+      "delta_bg_FP": 1.0,
+      "mean_train_exposure": 0.6702237096551347
+    },
+    {
+      "scene_group_id": "SCENE_00795",
+      "images": 1,
+      "delta_bg_FP": 0.6666666666666667,
+      "mean_train_exposure": 0.6111699938774109
+    },
+    {
+      "scene_group_id": "SCENE_00206",
+      "images": 2,
+      "delta_bg_FP": 0.6666666666666666,
+      "mean_train_exposure": 0.40048691630363464
+    },
+    {
+      "scene_group_id": "SCENE_00305",
+      "images": 43,
+      "delta_bg_FP": 0.6666666666666666,
+      "mean_train_exposure": 0.5889981125676355
+    }
+  ]
+}

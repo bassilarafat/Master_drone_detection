@@ -1,0 +1,22 @@
+{
+  "exposure vs E0 recall (scenes with GT)": {
+    "rho": 0.2903942180673913,
+    "p_value_uncorrected": 1.1763917975446392e-07,
+    "n_scenes": 321
+  },
+  "exposure vs E0 Background FP per image": {
+    "rho": -0.10366411402177982,
+    "p_value_uncorrected": 0.0635890072021257,
+    "n_scenes": 321
+  },
+  "exposure vs P2 delta Background FP per image": {
+    "rho": 0.08113205549914217,
+    "p_value_uncorrected": 0.1469688755725246,
+    "n_scenes": 321
+  },
+  "exposure vs P2 delta Tiny recall (scenes with >=5 Tiny GT)": {
+    "rho": 0.2039318194861643,
+    "p_value_uncorrected": 0.43240044827550345,
+    "n_scenes": 17
+  }
+}

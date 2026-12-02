@@ -1,0 +1,84 @@
+{
+  "status": "COMPLETED",
+  "created_at_utc": "2026-12-02T23:28:53.606692+00:00",
+  "classification": "DIAGNOSTIC_EXPLORATORY",
+  "split": "val",
+  "test_read": false,
+  "training_performed": false,
+  "inference_performed": false,
+  "dataset_release": {
+    "release_id": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "manifest_sha256": "ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "freeze_sha256": "9d26198e83d537b96734c48de3220fc0c46646e15d81525d8036d6eb57c6c058"
+  },
+  "inputs": [
+    {
+      "arm": "E0_960",
+      "seed": 17,
+      "predictions": "04_experiments/controlled_yolo26_v3/E0_Y26/seed_17/evaluation/val/predictions.jsonl",
+      "sha256": "baa7ccc306d425d4452d053e9660fe58fd05479b2c5a403aa8350ce7a6d0974b"
+    },
+    {
+      "arm": "E0_960",
+      "seed": 42,
+      "predictions": "04_experiments/controlled_yolo26_v3/E0_Y26/seed_42/evaluation/val/predictions.jsonl",
+      "sha256": "62a45a118e934cfd6f225e6e0a907a2717600f1ef4d94f04180125b0ce675c9a"
+    },
+    {
+      "arm": "E0_960",
+      "seed": 123,
+      "predictions": "04_experiments/controlled_yolo26_v3/E0_Y26/seed_123/evaluation/val/predictions.jsonl",
+      "sha256": "aa6ec5bc600fcf45da84023b76e10347ecb5f995d086e13f95740651c8e76f26"
+    },
+    {
+      "arm": "E1_P2_960",
+      "seed": 17,
+      "predictions": "04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_17/evaluation/val/predictions.jsonl",
+      "sha256": "5a33eb02d6d7c1717baa0a9dc2a608fc0d4a59b27b2406883ce8332e32d1d0ae"
+    },
+    {
+      "arm": "E1_P2_960",
+      "seed": 42,
+      "predictions": "04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/evaluation/val/predictions.jsonl",
+      "sha256": "29bcccbe2743eef8f7e01a119014f0f17189332ca387816ccd3394c9c49e4d01"
+    },
+    {
+      "arm": "E1_P2_960",
+      "seed": 123,
+      "predictions": "04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_123/evaluation/val/predictions.jsonl",
+      "sha256": "99815ec10b1ab3fb63a8858b6fb42942f14f45fdaab419f311aa7dbbcfca6736"
+    },
+    {
+      "arm": "E0_1280",
+      "seed": 17,
+      "predictions": "04_experiments/controlled_yolo26_resolution_v1/E0_Y26_1280/seed_17/evaluation/val/predictions.jsonl",
+      "sha256": "32d2ab33762a9ea226969fb3c1e10b7612ec616fee6b19ea29fc5f6a9d16039f"
+    },
+    {
+      "arm": "E0_1280",
+      "seed": 42,
+      "predictions": "04_experiments/controlled_yolo26_resolution_v1/E0_Y26_1280/seed_42/evaluation/val/predictions.jsonl",
+      "sha256": "59408801149c3d0c96743e68624c57028eae26376050410e2e76a3a59760ed38"
+    },
+    {
+      "arm": "E0_1280",
+      "seed": 123,
+      "predictions": "04_experiments/controlled_yolo26_resolution_v1/E0_Y26_1280/seed_123/evaluation/val/predictions.jsonl",
+      "sha256": "9ca76b833d032445c4f7cd0eef22531b720be1f815140b755984bc88d7c96222"
+    }
+  ],
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261203,
+  "bootstrap_unit": "Validation scene_group_id (paired across runs; seeds averaged within draw)",
+  "exposure": {
+    "embedding": "DINOv2 ViT-B/14 CLS (frozen release)",
+    "statistic": "mean of top-20 cosine to Train",
+    "tercile_cuts": [
+      0.5370117028554281,
+      0.6134341359138489
+    ]
+  },
+  "operating_conf": 0.25,
+  "matching_iou": 0.5,
+  "source_sha256": "e6a46dfbe00ec589c779a1bc8f4c6b8a5ff3318f28e96fc556a122e73918857a"
+}
