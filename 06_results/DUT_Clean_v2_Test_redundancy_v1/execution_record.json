@@ -1,0 +1,18 @@
+{
+  "status": "COMPLETED",
+  "started_at_utc": "2026-12-03T23:36:09.724615+00:00",
+  "protocol_sha256": "6ad10c19ee4916b62fd389397a9c17568a9e2a7f5b375803bfd4fdbe60a56db7",
+  "protocol_commit": "a83423f5f216a44a3e23cc3a15dfed307876f5b3",
+  "source_sha256": {
+    "src/drone_detection/test_scene_bootstrap.py": "1663986b511eb8517a0f4d4a6b13e1ea975e298a8ede6a5f81eaffe01476a6dc",
+    "src/drone_detection/scene_redundancy_analysis.py": "8d25a0c5531796725f8d3c03d81ee2108bd79b073d254790fd60b8a2670d32cb"
+  },
+  "first_access_lock_sha256": "932c44c3ba1cb591d6dad0ff423561d52a1db94ee8f663ed2139a6ad53f803b2",
+  "draws": 10000,
+  "seed": 20261204,
+  "finished_at_utc": "2026-12-03T23:37:44.991406+00:00",
+  "outputs_sha256": {
+    "bootstrap_ci.csv": "ba509597412c2116f30448c3701f9bcb076a3286de2a9dd64850aff94e162d9a",
+    "report.md": "2511ba19661804973a3bb49dc233efcdda7a87ddcfc3a21ff2d7a987c12d885f"
+  }
+}

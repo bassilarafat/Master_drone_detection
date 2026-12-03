@@ -1,0 +1,153 @@
+{
+  "created_at_utc": "2026-12-03T23:36:51.332769+00:00",
+  "method": "Parameters and GFLOPs of the three controlled arms (epoch-100 last.pt, every seed).\n\nNo data is read; the checkpoints are only loaded on CPU. GFLOPs use Ultralytics' get_flops\n(THOP, stride-aware) at each arm's evaluation image size, on the fused inference model.\nWrites 06_results/model_complexity_20261204/{complexity.json, complexity.md}.",
+  "rows": [
+    {
+      "arm": "E0_960",
+      "seed": 17,
+      "imgsz": 960,
+      "checkpoint": "04_experiments/controlled_yolo26_v3/E0_Y26/seed_17/run/weights/last.pt",
+      "checkpoint_sha256": "731439097963251e71df1c5d326fd0ff169d7c3741902556713fbf2e8267a798",
+      "params": 9948638,
+      "params_fused": 9465567,
+      "gflops_fused": 47.41,
+      "gflops_fused_at_640": 20.76,
+      "strides": [
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "arm": "E0_960",
+      "seed": 42,
+      "imgsz": 960,
+      "checkpoint": "04_experiments/controlled_yolo26_v3/E0_Y26/seed_42/run/weights/last.pt",
+      "checkpoint_sha256": "6ec091fc66b0edd4fe9327aa21e86a86f391b02bc858920e68d17bfa938c4313",
+      "params": 9948638,
+      "params_fused": 9465567,
+      "gflops_fused": 47.41,
+      "gflops_fused_at_640": 20.76,
+      "strides": [
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "arm": "E0_960",
+      "seed": 123,
+      "imgsz": 960,
+      "checkpoint": "04_experiments/controlled_yolo26_v3/E0_Y26/seed_123/run/weights/last.pt",
+      "checkpoint_sha256": "1290dde2bb1871eba30f133d3d4500af08fac5cbd169aa7dfd6c6b833257d3b7",
+      "params": 9948638,
+      "params_fused": 9465567,
+      "gflops_fused": 47.41,
+      "gflops_fused_at_640": 20.76,
+      "strides": [
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "arm": "E1_P2_960",
+      "seed": 17,
+      "imgsz": 960,
+      "checkpoint": "04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_17/run/weights/last.pt",
+      "checkpoint_sha256": "7434f6c5c083992b16dfd9c9b818e8a8909afb8047ecd389cbab1a6a17c01f18",
+      "params": 9663464,
+      "params_fused": 9405796,
+      "gflops_fused": 55.4,
+      "gflops_fused_at_640": 24.32,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "arm": "E1_P2_960",
+      "seed": 42,
+      "imgsz": 960,
+      "checkpoint": "04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_42/run/weights/last.pt",
+      "checkpoint_sha256": "419980e0e44fa9ce4d12b7f234843b20b8a6a61748e80f0478d907d3c14a29e1",
+      "params": 9663464,
+      "params_fused": 9405796,
+      "gflops_fused": 55.4,
+      "gflops_fused_at_640": 24.32,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "arm": "E1_P2_960",
+      "seed": 123,
+      "imgsz": 960,
+      "checkpoint": "04_experiments/controlled_yolo26_v3/E1_Y26_P2/seed_123/run/weights/last.pt",
+      "checkpoint_sha256": "908ec08f1fd674f448dbbd6eb2283faa40785b7a59cbed7d74604653015bd5f8",
+      "params": 9663464,
+      "params_fused": 9405796,
+      "gflops_fused": 55.4,
+      "gflops_fused_at_640": 24.32,
+      "strides": [
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "arm": "E0_1280",
+      "seed": 17,
+      "imgsz": 1280,
+      "checkpoint": "04_experiments/controlled_yolo26_resolution_v1/E0_Y26_1280/seed_17/run/weights/last.pt",
+      "checkpoint_sha256": "4e91940e1769a2e1ebbb6427a103db8a6405c65caedb0158f032c35d689da841",
+      "params": 9948638,
+      "params_fused": 9465567,
+      "gflops_fused": 86.0,
+      "gflops_fused_at_640": 20.76,
+      "strides": [
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "arm": "E0_1280",
+      "seed": 42,
+      "imgsz": 1280,
+      "checkpoint": "04_experiments/controlled_yolo26_resolution_v1/E0_Y26_1280/seed_42/run/weights/last.pt",
+      "checkpoint_sha256": "79dc5f620c7c6687cfd72bf813f006fc1f7f0d2a94733fedbcf183d4d317f67c",
+      "params": 9948638,
+      "params_fused": 9465567,
+      "gflops_fused": 86.0,
+      "gflops_fused_at_640": 20.76,
+      "strides": [
+        8,
+        16,
+        32
+      ]
+    },
+    {
+      "arm": "E0_1280",
+      "seed": 123,
+      "imgsz": 1280,
+      "checkpoint": "04_experiments/controlled_yolo26_resolution_v1/E0_Y26_1280/seed_123/run/weights/last.pt",
+      "checkpoint_sha256": "7844d599e38cb35de7e80cd46ff2330eab25a170150d459b5e2203760791eebe",
+      "params": 9948638,
+      "params_fused": 9465567,
+      "gflops_fused": 86.0,
+      "gflops_fused_at_640": 20.76,
+      "strides": [
+        8,
+        16,
+        32
+      ]
+    }
+  ]
+}
