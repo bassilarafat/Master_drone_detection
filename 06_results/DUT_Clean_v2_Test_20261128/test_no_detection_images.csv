@@ -1,0 +1,2 @@
+arm,seed,image,GT,TP,FP,FN,raw_predictions
+E1_P2_960,17,train_00189.jpg,1,0,0,1,0

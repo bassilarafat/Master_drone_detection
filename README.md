@@ -133,7 +133,11 @@ No detector training was performed when creating this release.
 For Gate 3 readiness, the controlled E0--E3 plan and the unified evaluator, see
 [paper protocol](docs/paper_protocol.md). The `paper` commands provide dry-runs,
 explicitly opted-in future training, Train-only negative preparation and
-Train/Val evaluation. Final Test has no unlock option in this workflow.
+Train/Val evaluation and keep Test locked. A separate, dated one-shot final
+evaluation for the nine fixed Clean_v2 checkpoints is specified in the
+[DUT Clean_v2 Test protocol](docs/DUT_CLEAN_V2_TEST_PROTOCOL_20261128.md); it
+was executed once and audited. Test remains locked for training and model
+selection.
 
 The current YOLO26 paper milestone and reproducibility state are documented in
 [YOL026 paper milestone](docs/YOL026_PAPER_MILESTONE_20261111.md) and the

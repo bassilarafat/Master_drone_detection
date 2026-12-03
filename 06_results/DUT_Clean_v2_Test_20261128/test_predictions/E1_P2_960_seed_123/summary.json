@@ -1,0 +1,116 @@
+{
+  "images": 1325,
+  "GT": 1377,
+  "TP": 1056,
+  "FP": 160,
+  "FN": 321,
+  "precision": 0.868421052631579,
+  "recall": 0.7668845315904139,
+  "F1": 0.8145005784805245,
+  "mAP50": 0.7943713669006742,
+  "mAP50_95": 0.5133048902122407,
+  "AP_by_iou": {
+    "0.50": 0.7943713669006742,
+    "0.55": 0.7717186316566051,
+    "0.60": 0.7384723194582758,
+    "0.65": 0.7049580802116265,
+    "0.70": 0.6459588370197733,
+    "0.75": 0.5629164617704069,
+    "0.80": 0.4554266549931506,
+    "0.85": 0.292407700240914,
+    "0.90": 0.1435033833427562,
+    "0.95": 0.02331546652822371
+  },
+  "AP_by_class_and_iou": {
+    "0.50": {
+      "0": 0.7943713669006742
+    },
+    "0.55": {
+      "0": 0.7717186316566051
+    },
+    "0.60": {
+      "0": 0.7384723194582758
+    },
+    "0.65": {
+      "0": 0.7049580802116265
+    },
+    "0.70": {
+      "0": 0.6459588370197733
+    },
+    "0.75": {
+      "0": 0.5629164617704069
+    },
+    "0.80": {
+      "0": 0.4554266549931506
+    },
+    "0.85": {
+      "0": 0.292407700240914
+    },
+    "0.90": {
+      "0": 0.1435033833427562
+    },
+    "0.95": {
+      "0": 0.02331546652822371
+    }
+  },
+  "fp_subtype_counts": {
+    "Background": 115,
+    "Localization": 34,
+    "Duplicate": 11,
+    "ClassConfusion": 0,
+    "InvalidBox": 0
+  },
+  "FP_per_image": 0.12075471698113208,
+  "recall_by_size": {
+    "Tiny": {
+      "GT": 577,
+      "TP": 389,
+      "FN": 188,
+      "recall": 0.6741767764298093
+    },
+    "Small": {
+      "GT": 544,
+      "TP": 449,
+      "FN": 95,
+      "recall": 0.8253676470588235
+    },
+    "Medium": {
+      "GT": 192,
+      "TP": 162,
+      "FN": 30,
+      "recall": 0.84375
+    },
+    "Large": {
+      "GT": 64,
+      "TP": 56,
+      "FN": 8,
+      "recall": 0.875
+    }
+  },
+  "background_only": {
+    "annotation_empty_images": 0,
+    "verified_negative_images": 0,
+    "verified_negative_images_with_fp": 0,
+    "false_positive_rate": null,
+    "annotation_empty_fp_image_rate": null,
+    "reason": "No independently verified background-only images in this evaluation set"
+  },
+  "operating_confidence": 0.25,
+  "matching_iou": 0.5,
+  "AP_prediction_floor": 0.001,
+  "AP_definition": "101-recall-point precision-envelope mean; IoU .50:.05:.95; score-ordered one-to-one matching; maxDet=300 post-NMS; not full COCO crowd/area evaluation",
+  "semantic_fp_counts": {
+    "unreviewed": 160
+  },
+  "arm": "E1_P2_960",
+  "seed": 123,
+  "split": "test",
+  "dataset_release": {
+    "release_id": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "manifest_sha256": "ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "freeze_sha256": "9d26198e83d537b96734c48de3220fc0c46646e15d81525d8036d6eb57c6c058"
+  },
+  "checkpoint_sha256": "908ec08f1fd674f448dbbd6eb2283faa40785b7a59cbed7d74604653015bd5f8",
+  "protocol_lock_sha256": "932c44c3ba1cb591d6dad0ff423561d52a1db94ee8f663ed2139a6ad53f803b2",
+  "imgsz": 960
+}

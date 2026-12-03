@@ -21,7 +21,10 @@ context; these experiments use the immutable `DUT_Anti_UAV_Clean_v2` release.
 | E3_Y26_P2 | E1 plus 512 error-driven hard negatives | Proposed method |
 
 E2 and E3 are blocked until E0/E1 are completed and the negative pool is
-prepared and independently reviewed. Test remains locked for every arm.
+prepared and independently reviewed. Training and model selection remain
+Test-locked. A separate one-shot final evaluation amendment for the completed
+E0/E1/E0@1280 checkpoints was executed and audited, as recorded in
+[DUT Clean_v2 Test protocol](DUT_CLEAN_V2_TEST_PROTOCOL_20261128.md).
 
 ## Initialization fairness
 

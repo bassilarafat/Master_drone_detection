@@ -1,0 +1,37 @@
+{
+  "status": "COMPLETED",
+  "arm": "E0_1280",
+  "seed": 42,
+  "split": "test",
+  "checkpoint_sha256": "79dc5f620c7c6687cfd72bf813f006fc1f7f0d2a94733fedbcf183d4d317f67c",
+  "dataset_release": {
+    "release_id": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "manifest_sha256": "ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "freeze_sha256": "9d26198e83d537b96734c48de3220fc0c46646e15d81525d8036d6eb57c6c058"
+  },
+  "settings": {
+    "split": "test",
+    "prediction_conf": 0.001,
+    "operating_conf": 0.25,
+    "matching_iou": 0.5,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "batch": 1,
+    "rect": false,
+    "augment": false,
+    "agnostic_nms": false,
+    "nms": true,
+    "quantize": 32,
+    "device": "0",
+    "evaluator": "drone_detection.paper_metrics.export_metrics",
+    "imgsz": 1280
+  },
+  "started_at_utc": "2026-11-28T11:27:50.308071+00:00",
+  "images": 1325,
+  "GT": 1377,
+  "raw_predictions_sha256": "bfde7331790268b6434a062945b52d638495051269dd506110855a5c23d3707f",
+  "summary_sha256": "5b88d1811c4478cac087503cd213fb53bd8d146ee0d28cf20560ac6c42d129b0",
+  "finished_at_utc": "2026-11-28T11:29:12.003070+00:00",
+  "dataset_verified_after": null,
+  "test_evaluated": true
+}
