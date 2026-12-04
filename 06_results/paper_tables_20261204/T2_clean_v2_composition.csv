@@ -1,0 +1,4 @@
+split,images,objects,scene_groups,tiny,small,medium,large,tiny_or_small_pct
+train,6299,6317,1064,3344,2082,671,220,85.9
+val,1827,1867,321,715,765,289,98,79.3
+test,1325,1377,186,577,544,192,64,81.4
