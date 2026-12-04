@@ -1,0 +1,15 @@
+{
+  "created_at_utc": "2026-12-04T00:39:13.992094+00:00",
+  "design": "Build a blinded 50-pair manual review of scene links (link precision for the paper).\n\nPopulation: confirmed cross-split scene pairs of the Gate-2 audit\n(06_results/Gate2_scene_sequence_audit_v1_20261109/.../complete_confirmed_scene_pairs.csv)\nwhose two images are both retained in Clean_v2 Train or Validation. Clean_v2 Test images\nare excluded so that no Test image is opened.\nDesign: simple random sample without replacement, 25 pairs per stratum, RNG seed 20261204:\n  * direct      confirmation_method == direct_geometry_and_review\n  * transitive  confirmation_method == confirmed_transitive_scene_path\nCases are shuffled and renamed PAIR-01..PAIR-50 so the reviewer cannot see the stratum.\nWrites 06_results/scene_link_review_20261204/.",
+  "seed": 20261204,
+  "per_stratum": 25,
+  "population_sizes": {
+    "direct": 18263,
+    "transitive": 117257
+  },
+  "source_sha256": {
+    "06_results/Gate2_scene_sequence_audit_v1_20261109/complete_cross_split_scene_leakage/complete_confirmed_scene_pairs.csv": "03672505207475a897dc455b43ffd20dedd65f9c67e167e254cdd1427a97b769",
+    "02_datasets/DUT_Anti_UAV_Clean_v2/split_assignment.csv": "61534647b5be3bea1c81af5f9a54f4dc175985984299d223910e4accef08dad5"
+  },
+  "generator_sha256": "f809698e3e7cadc404eb1ec72a34eaf447569b5f97438557b9ed49912ea9605f"
+}
