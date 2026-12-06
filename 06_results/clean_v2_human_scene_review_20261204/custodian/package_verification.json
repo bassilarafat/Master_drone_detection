@@ -1,0 +1,26 @@
+{
+  "pairs": 334,
+  "image_files": 668,
+  "hash_mismatches": [],
+  "byte_identical_within_pair": [],
+  "manifest_sha256": "e9818efe91f45f4dd612d1f498f0a552ac30141ae2ea9606afd22de9017e529a",
+  "nonconforming_image_names": [],
+  "manifest_columns": [
+    "pair_id",
+    "image_a",
+    "image_b",
+    "sha256_a",
+    "sha256_b"
+  ],
+  "jpeg_segment_types_present": {
+    "APP0:JFIF": 668,
+    "0xDB": 668,
+    "0xC0": 668,
+    "0xC4": 668
+  },
+  "images_with_metadata_segments": [],
+  "leaking_strings_in_package_text": {},
+  "private_files_inside_package": [],
+  "manifest_order_equals_source_order": false,
+  "PASS": true
+}

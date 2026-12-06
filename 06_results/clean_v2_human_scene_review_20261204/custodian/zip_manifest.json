@@ -1,0 +1,17 @@
+{
+  "zip": "06_results\\clean_v2_human_scene_review_20261204\\Clean_v2_Scene_Review_v1.zip",
+  "size_bytes": 62542949,
+  "size_MB": 59.6,
+  "sha256": "540436ac6f6bf89117a8b0b98e053d276d2980839b7a7fa8fa2e12932534b050",
+  "entries": 671,
+  "images": 668,
+  "hash_mismatches_after_zip": [],
+  "private_entries": [],
+  "top_level": [
+    "INSTRUCTIONS_AR_EN.md",
+    "images",
+    "manifest.csv",
+    "review.html"
+  ],
+  "manifest_sha256": "e9818efe91f45f4dd612d1f498f0a552ac30141ae2ea9606afd22de9017e529a"
+}

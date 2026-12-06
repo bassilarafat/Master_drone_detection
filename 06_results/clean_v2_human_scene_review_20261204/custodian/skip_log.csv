@@ -1,0 +1,165 @@
+stratum,unit,reason
+B4_cos_ge_0.80,"('SCENE_00535', 'SCENE_00795')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00029', 'SCENE_00190')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_01188', 'SCENE_01448')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00157', 'SCENE_00684')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00276', 'SCENE_00416')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00678', 'SCENE_01448')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00808', 'SCENE_01467')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00003', 'SCENE_01515')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00577', 'SCENE_01460')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00362', 'SCENE_00465')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00075', 'SCENE_00465')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_01154', 'SCENE_01521')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00699', 'SCENE_00849')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_01358', 'SCENE_01528')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00182', 'SCENE_01481')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00029', 'SCENE_01175')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00029', 'SCENE_00660')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00634', 'SCENE_01521')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00325', 'SCENE_00334')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00157', 'SCENE_01523')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00575', 'SCENE_00941')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00618', 'SCENE_01197')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00795', 'SCENE_01078')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00936', 'SCENE_01440')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00416', 'SCENE_01175')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00173', 'SCENE_00577')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00941', 'SCENE_01148')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00811', 'SCENE_00833')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00760', 'SCENE_01292')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00591', 'SCENE_00618')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00941', 'SCENE_01111')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00941', 'SCENE_00965')",all pairs reuse an already-selected image
+B4_cos_ge_0.80,"('SCENE_00618', 'SCENE_01124')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00682', 'SCENE_01421')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00779', 'SCENE_01322')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00811', 'SCENE_01327')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00932', 'SCENE_01342')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00797', 'SCENE_01046')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_01321', 'SCENE_01325')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00988', 'SCENE_01413')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00505', 'SCENE_00808')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_01313', 'SCENE_01325')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00794', 'SCENE_01477')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_01300', 'SCENE_01363')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00742', 'SCENE_01050')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00118', 'SCENE_00630')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00621', 'SCENE_01300')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00754', 'SCENE_00869')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00705', 'SCENE_01091')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00067', 'SCENE_01334')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00003', 'SCENE_01361')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00101', 'SCENE_00752')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00728', 'SCENE_01455')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00772', 'SCENE_01358')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00630', 'SCENE_01355')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00742', 'SCENE_01420')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00011', 'SCENE_00988')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00249', 'SCENE_01364')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00860', 'SCENE_01134')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00807', 'SCENE_01359')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00437', 'SCENE_00686')",all pairs reuse an already-selected image
+B3_low_texture,"('SCENE_00567', 'SCENE_00630')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00656', 'SCENE_00941')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00699', 'SCENE_00814')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00493', 'SCENE_00855')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00032', 'SCENE_00808')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00736', 'SCENE_01331')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00153', 'SCENE_00825')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00913', 'SCENE_01528')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00071', 'SCENE_00550')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00988', 'SCENE_01513')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00618', 'SCENE_01122')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00020', 'SCENE_00884')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00670', 'SCENE_00988')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00497', 'SCENE_01349')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00634', 'SCENE_01098')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00845', 'SCENE_01039')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00884', 'SCENE_01292')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00795', 'SCENE_01555')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00622', 'SCENE_00798')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00096', 'SCENE_01134')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00198', 'SCENE_00201')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00618', 'SCENE_01191')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00795', 'SCENE_01267')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00563', 'SCENE_01213')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00417', 'SCENE_00892')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00563', 'SCENE_01545')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00019', 'SCENE_00808')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00235', 'SCENE_00683')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00147', 'SCENE_00233')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00572', 'SCENE_01187')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00811', 'SCENE_01122')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00289', 'SCENE_00493')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00003', 'SCENE_01124')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00201', 'SCENE_01460')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00003', 'SCENE_00524')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00107', 'SCENE_00600')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00563', 'SCENE_01222')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00260', 'SCENE_01467')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00528', 'SCENE_01265')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00534', 'SCENE_00941')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00740', 'SCENE_01013')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00103', 'SCENE_01109')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00577', 'SCENE_01148')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00801', 'SCENE_01090')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_01098', 'SCENE_01448')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00071', 'SCENE_01085')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_01098', 'SCENE_01225')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00744', 'SCENE_00926')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00224', 'SCENE_00679')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00764', 'SCENE_01324')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00194', 'SCENE_00988')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_01366', 'SCENE_01561')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00493', 'SCENE_01495')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00034', 'SCENE_01495')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00712', 'SCENE_01078')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00251', 'SCENE_00830')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00381', 'SCENE_01521')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00936', 'SCENE_01431')",all pairs reuse an already-selected image
+B5_cos_0.70_0.80,"('SCENE_00071', 'SCENE_00374')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00744', 'SCENE_01349')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00563', 'SCENE_00629')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00183', 'SCENE_01230')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00845', 'SCENE_01197')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00120', 'SCENE_01280')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00966', 'SCENE_01517')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00224', 'SCENE_00679')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00474', 'SCENE_00835')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00735', 'SCENE_00801')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_01117', 'SCENE_01329')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00235', 'SCENE_01301')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00880', 'SCENE_01239')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_01102', 'SCENE_01154')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00465', 'SCENE_00935')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00289', 'SCENE_00493')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00316', 'SCENE_00425')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00117', 'SCENE_00294')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00153', 'SCENE_01373')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00742', 'SCENE_00930')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00006', 'SCENE_00029')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00337', 'SCENE_00431')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00431', 'SCENE_01421')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00821', 'SCENE_01051')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00707', 'SCENE_00802')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00178', 'SCENE_00679')",all pairs reuse an already-selected image
+B6_cos_lt_0.70,"('SCENE_00337', 'SCENE_00959')",all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00773,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00512,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00738,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00425,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00419,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00897,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00559,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00298,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00565,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00895,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00221,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00465,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00456,all pairs reuse an already-selected image
+H1_hist_direct,SCENE_00234,all pairs reuse an already-selected image
+H2_hist_transitive,SCENE_00030,all pairs reuse an already-selected image
+H2_hist_transitive,SCENE_01242,all pairs reuse an already-selected image
+H2_hist_transitive,SCENE_00012,all pairs reuse an already-selected image
+H2_hist_transitive,SCENE_00936,all pairs reuse an already-selected image

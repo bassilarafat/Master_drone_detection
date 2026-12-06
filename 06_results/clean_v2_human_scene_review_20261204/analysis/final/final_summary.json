@@ -1,0 +1,325 @@
+{
+  "n_pairs": 334,
+  "raw_agreement_4label": 0.5359281437125748,
+  "kappa_4label": 0.29313617061947866,
+  "raw_agreement_same_vs_other": 0.8143712574850299,
+  "kappa_same_vs_other": 0.497207789054533,
+  "raw_agreement_same_or_related_vs_other": 0.6796407185628742,
+  "kappa_same_or_related_vs_other": 0.3654249085549912,
+  "confusion_rows_A_cols_B": {
+    "labels": [
+      "same_scene",
+      "related_scene",
+      "different_scene",
+      "uncertain"
+    ],
+    "matrix": [
+      [
+        50,
+        25,
+        14,
+        2
+      ],
+      [
+        16,
+        33,
+        56,
+        1
+      ],
+      [
+        5,
+        29,
+        96,
+        3
+      ],
+      [
+        0,
+        0,
+        4,
+        0
+      ]
+    ]
+  },
+  "disagreements_4label": 155,
+  "boundary_pairs": 245,
+  "boundary_case_counts": {
+    "both_different": 96,
+    "one_related": 84,
+    "both_related": 25,
+    "uncertain_involved": 7,
+    "disputed_same": 30,
+    "confirmed_same": 3
+  },
+  "historical_case_counts": {
+    "confirmed_same": 47,
+    "both_related": 8,
+    "disputed_same": 32,
+    "one_related": 2
+  },
+  "per_stratum": [
+    {
+      "stratum": "CENSUS_B1",
+      "n": 21,
+      "confirmed_same": 1,
+      "disputed_same": 4,
+      "both_related": 3,
+      "one_related": 10,
+      "uncertain_involved": 1,
+      "both_different": 2,
+      "primary_rate": 0.047619047619047616,
+      "primary_ci": [
+        0.0012048834483635125,
+        0.23815990993682107,
+        0.20672537900807
+      ],
+      "conservative_rate": 0.23809523809523808,
+      "conservative_ci": [
+        0.08217587559302258,
+        0.47165982765462133,
+        0.43697631603126574
+      ],
+      "extreme_rate": 0.8571428571428571,
+      "extreme_ci": [
+        0.636576012983019,
+        0.9695110323784845,
+        0.9599004637025256
+      ]
+    },
+    {
+      "stratum": "CENSUS_B2_only",
+      "n": 17,
+      "confirmed_same": 0,
+      "disputed_same": 2,
+      "both_related": 3,
+      "one_related": 3,
+      "uncertain_involved": 0,
+      "both_different": 9,
+      "primary_rate": 0.0,
+      "primary_ci": [
+        0.0,
+        0.19506432296909318,
+        0.16156611126074016
+      ],
+      "conservative_rate": 0.11764705882352941,
+      "conservative_ci": [
+        0.014579316840302487,
+        0.36440916210125024,
+        0.3261930630834782
+      ],
+      "extreme_rate": 0.47058823529411764,
+      "extreme_ci": [
+        0.22983268726599035,
+        0.7218816996688935,
+        0.6891704305217596
+      ]
+    },
+    {
+      "stratum": "B4_cos_ge_0.80",
+      "n": 59,
+      "confirmed_same": 2,
+      "disputed_same": 11,
+      "both_related": 10,
+      "one_related": 17,
+      "uncertain_involved": 3,
+      "both_different": 16,
+      "primary_rate": 0.03389830508474576,
+      "primary_ci": [
+        0.004131932972365215,
+        0.11714846388839309,
+        0.10288916270995396
+      ],
+      "conservative_rate": 0.22033898305084745,
+      "conservative_ci": [
+        0.12286360813448911,
+        0.3472573941875938,
+        0.32731603707673246
+      ],
+      "extreme_rate": 0.6779661016949152,
+      "extreme_ci": [
+        0.5436200109872403,
+        0.7937534868583044,
+        0.7777840079922541
+      ]
+    },
+    {
+      "stratum": "B3_low_texture",
+      "n": 59,
+      "confirmed_same": 0,
+      "disputed_same": 5,
+      "both_related": 2,
+      "one_related": 19,
+      "uncertain_involved": 0,
+      "both_different": 33,
+      "primary_rate": 0.0,
+      "primary_ci": [
+        0.0,
+        0.060608900950339835,
+        0.049507609888227
+      ],
+      "conservative_rate": 0.0847457627118644,
+      "conservative_ci": [
+        0.028091256720983906,
+        0.18679433547169688,
+        0.16996255552575096
+      ],
+      "extreme_rate": 0.4406779661016949,
+      "extreme_ci": [
+        0.3115510024067231,
+        0.5759633407602958,
+        0.5558350443660692
+      ]
+    },
+    {
+      "stratum": "B5_cos_0.70_0.80",
+      "n": 59,
+      "confirmed_same": 0,
+      "disputed_same": 7,
+      "both_related": 4,
+      "one_related": 24,
+      "uncertain_involved": 3,
+      "both_different": 21,
+      "primary_rate": 0.0,
+      "primary_ci": [
+        0.0,
+        0.060608900950339835,
+        0.049507609888227
+      ],
+      "conservative_rate": 0.11864406779661017,
+      "conservative_ci": [
+        0.049055790641763825,
+        0.22929254895749246,
+        0.2113254112234342
+      ],
+      "extreme_rate": 0.5932203389830508,
+      "extreme_ci": [
+        0.45745189238288214,
+        0.7193037988375728,
+        0.701340534991554
+      ]
+    },
+    {
+      "stratum": "B6_cos_lt_0.70",
+      "n": 30,
+      "confirmed_same": 0,
+      "disputed_same": 1,
+      "both_related": 3,
+      "one_related": 11,
+      "uncertain_involved": 0,
+      "both_different": 15,
+      "primary_rate": 0.0,
+      "primary_ci": [
+        0.0,
+        0.11570330822202779,
+        0.09503385285530419
+      ],
+      "conservative_rate": 0.03333333333333333,
+      "conservative_ci": [
+        0.0008435709266304789,
+        0.17216945563341268,
+        0.14859606865911315
+      ],
+      "extreme_rate": 0.5,
+      "extreme_ci": [
+        0.3129702858680275,
+        0.6870297141319724,
+        0.661107338390485
+      ]
+    },
+    {
+      "stratum": "H1_hist_direct",
+      "n": 59,
+      "confirmed_same": 34,
+      "disputed_same": 21,
+      "both_related": 3,
+      "one_related": 1,
+      "uncertain_involved": 0,
+      "both_different": 0,
+      "primary_rate": 0.576271186440678,
+      "primary_ci": [
+        0.4406720368279449,
+        0.7039496804878621,
+        0.6856583325027946
+      ],
+      "conservative_rate": 0.9322033898305084,
+      "conservative_ci": [
+        0.8354148273241766,
+        0.9812200365076132,
+        0.976512448112573
+      ],
+      "extreme_rate": 1.0,
+      "extreme_ci": [
+        0.9393910990496601,
+        1.0,
+        NaN
+      ]
+    },
+    {
+      "stratum": "H2_hist_transitive",
+      "n": 30,
+      "confirmed_same": 13,
+      "disputed_same": 11,
+      "both_related": 5,
+      "one_related": 1,
+      "uncertain_involved": 0,
+      "both_different": 0,
+      "primary_rate": 0.43333333333333335,
+      "primary_ci": [
+        0.254607549903263,
+        0.6257265493907792,
+        0.5983710526353454
+      ],
+      "conservative_rate": 0.8,
+      "conservative_ci": [
+        0.6143334890033928,
+        0.9228644879989344,
+        0.9091259402949787
+      ],
+      "extreme_rate": 1.0,
+      "extreme_ci": [
+        0.8842966917779722,
+        1.0,
+        NaN
+      ]
+    }
+  ],
+  "boundary_unit_weighted": {
+    "primary": 0.0001786819696031968,
+    "conservative": 0.05595392192495782,
+    "extreme": 0.4934525572705598
+  },
+  "scene_group_impact": {
+    "confirmed": {
+      "pairs": 3,
+      "scene_group_links": 3,
+      "scene_groups": 6,
+      "split_pairs": {
+        "test-train": 2,
+        "train-val": 1
+      },
+      "test_groups": 2,
+      "test_images_in_linked_groups": 4,
+      "test_images_total": 1325,
+      "test_share_pct": 0.3018867924528302
+    },
+    "conservative": {
+      "pairs": 33,
+      "scene_group_links": 31,
+      "scene_groups": 59,
+      "split_pairs": {
+        "test-val": 4,
+        "test-train": 12,
+        "train-val": 17
+      },
+      "test_groups": 15,
+      "test_images_in_linked_groups": 140,
+      "test_images_total": 1325,
+      "test_share_pct": 10.566037735849056
+    }
+  },
+  "definitions": {
+    "primary": "both reviewers same_scene",
+    "conservative": "either reviewer same_scene (disputed counted as leakage)",
+    "extreme": "either reviewer same_scene or related_scene"
+  },
+  "adjudication": "cancelled before any decision; disputed pairs are unresolved"
+}

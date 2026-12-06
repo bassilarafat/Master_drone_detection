@@ -1,0 +1,18 @@
+# This repository is public. See README.md for the three release groups.
+
+# Never published: contains dataset images (sharing was limited to the two reviewers).
+/Clean_v2_Scene_Review_v1.zip
+/package/
+/adjudication_v1/
+
+# Held until both reviewers consent: individual decisions and reviewer descriptions.
+/returns/
+/analysis/Reviewer_A_single/
+/analysis/Reviewer_B_single/
+/analysis/joint/
+/analysis/agreement/
+/analysis/final/boundary_case_register_PRIVATE.csv
+/SAMPLING_PROTOCOL_APPROVED.md
+
+# Local working note (holds a local download path).
+/SAMPLING_PROPOSAL_DRAFT.md

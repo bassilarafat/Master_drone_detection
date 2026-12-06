@@ -1,0 +1,96 @@
+{
+  "seed": 20261204,
+  "plan": [
+    [
+      "B4_cos_ge_0.80",
+      59
+    ],
+    [
+      "B3_low_texture",
+      59
+    ],
+    [
+      "B5_cos_0.70_0.80",
+      59
+    ],
+    [
+      "B6_cos_lt_0.70",
+      30
+    ],
+    [
+      "H1_hist_direct",
+      59
+    ],
+    [
+      "H2_hist_transitive",
+      30
+    ]
+  ],
+  "processing_order": [
+    "CENSUS",
+    "B4_cos_ge_0.80",
+    "B3_low_texture",
+    "B5_cos_0.70_0.80",
+    "B6_cos_lt_0.70",
+    "H1_hist_direct",
+    "H2_hist_transitive"
+  ],
+  "census_pairs": 38,
+  "census_B1": 21,
+  "census_B2_ai_reviewed": 25,
+  "census_overlap": 8,
+  "strata": {
+    "B4_cos_ge_0.80": {
+      "units_total": 312,
+      "pairs_total": 19552,
+      "selected": 59
+    },
+    "B3_low_texture": {
+      "units_total": 16904,
+      "pairs_total": 22332,
+      "selected": 59
+    },
+    "B5_cos_0.70_0.80": {
+      "units_total": 5711,
+      "pairs_total": 82399,
+      "selected": 59
+    },
+    "B6_cos_lt_0.70": {
+      "units_total": 39715,
+      "pairs_total": 157989,
+      "selected": 30
+    },
+    "H1_hist_direct": {
+      "units_total": 322,
+      "pairs_total": 21944,
+      "selected": 59
+    },
+    "H2_hist_transitive": {
+      "units_total": 201,
+      "pairs_total": 136341,
+      "selected": 30
+    }
+  },
+  "total_pairs": 334,
+  "unique_images": 660,
+  "unique_scene_groups": 471,
+  "splits_of_images": {
+    "train": 337,
+    "val": 186,
+    "test": 137
+  },
+  "skips": 164,
+  "input_sha256": {
+    "02_datasets\\DUT_Anti_UAV_Clean_v2\\fresh_boundary_geometry.csv": "7e08c323e74348d7fc278edbda0f9cfbf21cc735e1bd95c40acf821053a13089",
+    "02_datasets\\DUT_Anti_UAV_Clean_v2\\scene_groups.csv": "9045c2d450aaccaff8540323a9881e485e3fc532477c1b52c6961ecb74fe59ce",
+    "02_datasets\\DUT_Anti_UAV_Clean_v2\\dataset_manifest.csv": "61534647b5be3bea1c81af5f9a54f4dc175985984299d223910e4accef08dad5",
+    "06_results\\Gate2_scene_sequence_audit_v1_20261109\\complete_cross_split_scene_leakage\\complete_confirmed_scene_pairs.csv": "03672505207475a897dc455b43ffd20dedd65f9c67e167e254cdd1427a97b769",
+    "02_datasets\\DUT_Anti_UAV_Clean_v2\\visual_iteration2_decisions.json": "d88450fb4d28c37a62a60782ec46c4c6616d280d045ccfd7e35a050ebb1354f5",
+    "02_datasets\\DUT_Anti_UAV_Clean_v2\\visual_iteration3_decisions.json": "a87ec0df622922b1354f222d3ca2129d5c6e5158120701e33e629fe858446b83",
+    "02_datasets\\DUT_Anti_UAV_Clean_v2\\visual_iteration4_decisions.json": "93d2012582f8f813ec8fe91ff73e5eb5221e8ec30ff958809002d2243767d29c",
+    "02_datasets\\DUT_Anti_UAV_Clean_v2\\visual_iteration5_decisions.json": "3366486cf817def54c651615b83092a4c5d65b26b22680c82c2d8150b252358b",
+    "02_datasets\\DUT_Anti_UAV_Clean_v2\\visual_iteration6_decisions.json": "224de982a06abfaf7383a6e0dbea530736599e9b5308f6bf0845867d5c490394"
+  },
+  "pairs_csv_sha256": "35d3f1f040ac6b4c96d0451c2ee4608c4d8810d5e2afd0d318476a70fcadfce9",
+  "ai_decisions_used_for_selection": false
+}

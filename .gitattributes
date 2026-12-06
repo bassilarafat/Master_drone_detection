@@ -53,3 +53,4 @@
 "tests/test_yolo26_controlled.py" -text whitespace=cr-at-eol,-blank-at-eof
 "tools/preflight_controlled.py" -text whitespace=cr-at-eol,-blank-at-eof
 "tools/run_controlled.py" -text whitespace=cr-at-eol,-blank-at-eof
+"06_results/clean_v2_human_scene_review_20261204/**" -text whitespace=cr-at-eol,-blank-at-eof
