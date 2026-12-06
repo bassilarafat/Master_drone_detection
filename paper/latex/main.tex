@@ -1,0 +1,354 @@
+% Leakage-Aware Re-Benchmarking of Small-UAV Detection
+% Journal-neutral IEEE manuscript (IEEEtran, journal mode).
+% Every number is traceable to the evidence map in paper/latex/EVIDENCE_MAP.md.
+\documentclass[journal]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\pp}{\,pp}
+\newcommand{\cleanv}{Clean\_v2}
+
+\begin{document}
+
+\title{Leakage-Aware Re-Benchmarking of Small-UAV Detection: Scene-Grouped Dataset Reconstruction and Blinded Boundary Audit}
+
+\author{Basel~Mamdouh~Morsi~Arafat%
+\thanks{B.~M.~M.~Arafat is with Mansoura University, Mansoura, Egypt.}%
+\thanks{Corresponding author: B.~M.~M.~Arafat. [Contact e-mail and further author fields pending confirmation.]}}
+
+\markboth{Manuscript submitted for review}{Arafat: Leakage-Aware Re-Benchmarking of Small-UAV Detection}
+
+\maketitle
+
+\begin{abstract}
+Small-UAV detectors are often compared on public splits in which training and test images share scenes, and design changes are often judged from a single training run. We re-examine both practices on DUT-Anti-UAV. An audit of the original splits found 322 scene groups crossing split boundaries, covering 8,177 retained images, and 539 redundant exact duplicates in the original test set. We reconstruct the dataset as \cleanv{}, a scene-grouped split built from self-supervised retrieval and background-masked geometric verification. Its final automatic boundary gate passed on 282,293 directly checked cross-split pairs. Two blinded human reviewers then audited 245 sampled boundary pairs and 89 positive controls. They jointly confirmed 3 boundary pairs as the same scene, all in the highest-risk strata, and disagreed on 30 more. The estimated boundary-wide same-scene rate is 0.02\% when both reviewers must agree and 5.6\% when any single same-scene judgement counts. On \cleanv{} we compare YOLO26-s at 960\,px, the same model with a stride-4 (P2) head, and the unmodified model at 1280\,px, with identical settings, three seeds and one hash-verified test evaluation. The P2 head raised mean Tiny-object recall from 66.90\% to 69.38\% but not mAP50 (81.04\% vs.\ 80.30\%). Increasing the input to 1280\,px gave the highest mAP50 (84.39\%) and Tiny recall (71.87\%), and its scene-bootstrap intervals for both gains over 960\,px excluded zero. We release split lists, code and the full audit trail.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Anti-UAV, data leakage, dataset construction, human annotation agreement, object detection, small objects, YOLO.
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+\IEEEPARstart{D}{etecting} small unmanned aerial vehicles (UAVs) in visible-light images is hard because a distant drone may occupy only a few hundred pixels against cluttered sky, buildings or vegetation \cite{zhao2022dut,dong2025securing}. Two remedies are common in recent detectors: adding a high-resolution detection head, for example a stride-4 (P2) branch, and increasing the input resolution \cite{elsayed2025lerfnet,zhang2026spae,chen2025hierlight,chen2026sdd,chan2026mambapsa}. Comparisons between such remedies are only as reliable as the benchmark on which they are made.
+
+Two properties of a benchmark matter here. First, if training and test images come from the same scenes, test accuracy partly measures recall of familiar backgrounds rather than detection in new scenes. This form of data leakage is a known source of over-optimistic results in machine-learning-based science \cite{kapoor2023leakage}. Second, when a design change is judged from a single training run, seed variation can be mistaken for an effect.
+
+We study both issues on DUT-Anti-UAV \cite{zhao2022dut}. An audit of its original splits found shared scene content across Train, Validation and Test. We therefore reconstruct the dataset with a scene-grouped protocol, audit the resulting boundaries with blinded human reviewers, and use the reconstructed split to compare a P2 head with higher input resolution under a controlled, three-seed protocol with a single test evaluation. Fig.~\ref{fig:pipeline} summarizes the study.
+
+\input{fig_pipeline}
+
+Our contributions are:
+\begin{enumerate}
+\item \textbf{\cleanv{}, a scene-grouped reconstruction of DUT-Anti-UAV with measured residual overlap.} Scene groups are formed from DINOv2 retrieval \cite{oquab2023dinov2} and background-masked RootSIFT/RANSAC verification \cite{lowe2004sift,arandjelovic2012rootsift,fischler1981ransac}, and whole groups are allocated to splits. The construction, its failed intermediate gates and its final gate are documented.
+\item \textbf{A blinded two-reviewer audit of the final split boundaries.} The audit uses stratified sampling, positive controls, exact binomial bounds and inter-reviewer agreement. It is reported without forced consensus, with a primary estimate and a conservative sensitivity analysis.
+\item \textbf{A controlled comparison of two small-object remedies.} Three arms with three fixed seeds each share identical training settings and one evaluator. Their epoch-100 checkpoints were evaluated once on a hash-sealed test set, and accuracy is reported together with operation counts and measured latency.
+\end{enumerate}
+
+%=====================================================================
+\section{Related Work}
+%=====================================================================
+\subsection{Vision-Based Anti-UAV Detection}
+DUT-Anti-UAV provides annotated visible-light images and videos for UAV detection and tracking \cite{zhao2022dut}. A recent survey reviews anti-UAV methods and benchmarks \cite{dong2025securing}. Many recent detectors target small apparent object size through backbone changes \cite{elsayed2025lerfnet}, lightweight attention or feature-fusion modules \cite{zhang2026spae,chen2025hierlight}, edge-oriented small-target designs \cite{chen2026sdd}, or replacement attention blocks in YOLO26 \cite{chan2026mambapsa}. These works usually report a single training run on a fixed public split. We do not propose a new architecture. We use a stock YOLO26-s detector \cite{ultralytics} and its standard P2 variant.
+
+\subsection{Leakage and Split Design}
+Leakage occurs when information that would be unavailable at deployment influences model development or evaluation. Kapoor and Narayanan document how leakage, including non-independence between training and test data, produces over-optimistic results across fields \cite{kapoor2023leakage}. In video-derived image datasets, frames of one recording or one location can fall on both sides of a split even when no file is duplicated. Grouping samples by scene before splitting is the natural remedy. When recording identifiers are unavailable, however, the groups must be estimated, and the estimate needs its own audit.
+
+\subsection{Image Retrieval and Geometric Verification}
+Self-supervised DINOv2 features give strong global image descriptors without task-specific training \cite{oquab2023dinov2}. Local SIFT features \cite{lowe2004sift}, their RootSIFT normalization \cite{arandjelovic2012rootsift} and RANSAC model fitting \cite{fischler1981ransac} are standard tools for verifying that two images show the same physical structure. We combine them, masking the annotated UAV so that verification relies on background structure only.
+
+%=====================================================================
+\section{Dataset Reconstruction}
+\label{sec:dataset}
+%=====================================================================
+\subsection{Audit of the Original Splits}
+The local copy of DUT-Anti-UAV contained 9,999 images (5,199 Train, 2,600 Validation, 2,200 Test). The original Test split contained 539 redundant exact duplicates: only 1,661 of its 2,200 files had unique byte content. A first cleaned release, Clean\_v1, removed these duplicates, 8 images with conflicting duplicate annotations and 1 invalid annotation. This left 9,451 images with 9,561 annotated UAVs, still in the original split membership.
+
+A scene audit of Clean\_v1, using the retrieval and verification steps described below, found 322 scene groups spanning at least two original splits. They contained 8,177 images (4,620 Train, 2,313 Validation, 1,244 Test) and 158,285 confirmed cross-split image pairs: 21,944 confirmed by direct geometric verification and 136,341 through transitive paths. These counts are defined by our protocol. They are not native video identifiers, which are not available for this dataset.
+
+\subsection{Retrieval}
+Every image was embedded with the official DINOv2 ViT-B/14 model without fine-tuning \cite{oquab2023dinov2}. Images were letterboxed to 518$\times$518 pixels. We kept two L2-normalized 768-dimensional descriptors per image: the CLS token and the mean of valid-region patch tokens. Construction used exact cosine $k$-nearest neighbours ($k=60$ per descriptor), perceptual-hash neighbours and earlier documented links, giving 459,118 candidate pairs. A fresh audit recomputed retrieval with $k=120$ plus 40 perceptual-hash neighbours over all 9,451 images, giving 1,106,070 pairs. One more pair, found by targeted inspection of filename neighbourhoods, brought the final ledger to 1,106,071 pairs.
+
+\subsection{Background-Masked Geometric Verification}
+For each candidate pair we extracted up to 1,024 RootSIFT keypoints per image \cite{lowe2004sift,arandjelovic2012rootsift}, at a maximum long side of 640 pixels, after masking every annotated UAV box with an 8-pixel margin. An automatic same-scene edge required mutual Lowe ratio matches at 0.75, a RANSAC homography at 3-pixel tolerance \cite{fischler1981ransac}, at least 24 inliers, an inlier ratio of at least 0.55, convex-hull coverage of at least 0.10 in both images, inliers in at least 6 of 16 grid cells in both images, a median reprojection error of at most 1.5 pixels, a 95th-percentile error of at most 3.5 pixels, and a plausible non-reflected homography.
+
+\subsection{Scene Groups and Conservative Allocation}
+Confirmed edges, direct or explicitly transitive, define 1,571 scene groups. To favour independence, a fixed policy (version 5, frozen before the final gate and before any training) adds conservative co-allocation constraints that do not assert a common scene. It co-allocates pairs with DINOv2 cosine similarity of at least 0.85, weak but coherent local matches, partial distributed geometry, and declared low-texture ambiguity. All 329 images with fewer than 16 background keypoints share one conservative family. The resulting 313 allocation blocks were assigned whole to splits with a seeded multistart search followed by minimum-change repairs (seed 17). Exact split ratios were secondary to independence.
+
+One consequence is important. The largest block contains 6,299 images and became the entire Train split. Train therefore cannot be divided into grouped folds, and its share of images (66.6\%) exceeds the planned share.
+
+\subsection{Boundary Gate}
+Every pair whose images lie in different final splits received direct geometric evaluation: 282,293 pairs. The final gate requires zero exact cross-split byte duplicates, zero scene groups or allocation blocks crossing splits, zero confirmed same-scene links between any two splits, zero invalid annotations, zero unresolved high-risk crossings, zero crossing review constraints, zero missing boundary evaluations and zero unverified feature identities. Five earlier gate iterations failed and are preserved, including one that failed visual review with 5 confirmed Train--Validation links. The final gate passed with all checks at zero. Visual decisions during construction were made by an AI assistant, not by independent humans. The audit in Section~\ref{sec:audit} addresses this.
+
+\subsection{Final Splits}
+Table~\ref{tab:splits} gives the final split sizes. Image and annotation bytes are unchanged from Clean\_v1. Objects are binned by box area in original pixels: Tiny $<32^2$, Small $[32^2, 96^2)$, Medium $[96^2, 256^2)$ and Large $\geq 256^2$. These are project bins, not COCO AP-size categories. Tiny objects make up 52.94\% of Train objects, 38.30\% of Validation and 41.90\% of Test. Validation and Test contain no annotation-free images, so false positives per image describe this labelled population and are not an operational false-alarm rate.
+
+\begin{table}[t]
+\centering
+\caption{\cleanv{} split sizes and object-size counts (area bins in original pixels).}
+\label{tab:splits}
+\begin{tabular}{lrrrrrr}
+\toprule
+Split & Images & UAVs & Tiny & Small & Medium & Large \\
+\midrule
+Train      & 6,299 & 6,317 & 3,344 & 2,082 & 671 & 220 \\
+Validation & 1,827 & 1,867 &   715 &   765 & 289 &  98 \\
+Test       & 1,325 & 1,377 &   577 &   544 & 192 &  64 \\
+\midrule
+Total      & 9,451 & 9,561 & 4,636 & 3,391 & 1,152 & 382 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Blinded Human Audit of Split Boundaries}
+\label{sec:audit}
+%=====================================================================
+\subsection{Questions and Populations}
+The audit asks two questions. Q1 (primary): how often do humans judge pairs that cross the final \cleanv{} boundaries to show the same scene? Q2 (positive control): how often do humans agree with the pipeline's same-scene confirmations across the original splits? The Q1 population is the 282,293 boundary pairs, all of which passed the gate. The Q2 population is the 158,285 historical cross-split pairs confirmed by the pipeline.
+
+\subsection{Sampling}
+Pairs are not independent: the 282,293 boundary pairs involve 8,878 images and 60,769 scene-group pairs. The sampling unit was therefore a scene-group pair (Q1) or a scene group (Q2), with one image pair drawn per unit. No image was reused outside the census strata, and units whose every pair reused an already selected image were skipped and logged (164 units).
+
+We reviewed every boundary pair that geometry had left undecided outside the low-texture rule (21 pairs) and every boundary pair previously judged by the AI assistant (25 pairs, 8 of them overlapping, so 17 additional). We drew 59 random pairs from each of three higher-risk strata, namely insufficient local texture; no geometric support with DINOv2 cosine $\geq 0.80$; and no geometric support with cosine 0.70--0.80. We drew 30 pairs from the low-risk stratum (cosine $<0.70$). We also drew 59 direct and 30 transitive positive-control pairs. If a stratum yields no same-scene pair, $n=59$ gives a one-sided 95\% exact upper bound of 5.0\% on its rate, and $n=30$ gives 9.5\%. The sample contained 334 pairs, 660 unique images (337 Train, 186 Validation, 137 Test) and 471 scene groups. The selection seed (20261204), the strata and the analysis plan were frozen before any decision was collected.
+
+\subsection{Blinding and Labels}
+Both reviewers received one identical package of byte-identical image copies renamed \texttt{P000001\_a.jpg} etc. A segment scan confirmed that the copies carry no embedded metadata. Reviewers did not see filenames, splits, strata, similarity scores, geometry results or AI decisions. Pair order and the A/B side were randomized at selection and again per reviewer by the review tool. For each pair, reviewers chose \emph{same scene} (same place and shot), \emph{related scene} (shared location or context, but not the same shot), \emph{different scene}, or \emph{uncertain}. The instructions stated that sky, generic vegetation, drone appearance, logos and caption text are not evidence of the same scene on their own.
+
+\subsection{Outcomes and Analysis}
+The primary outcome counts a pair as the same scene only if \emph{both} reviewers labelled it so. Pairs labelled the same scene by exactly one reviewer are \emph{unresolved}. No adjudication was performed and no consensus label was imposed. In the conservative sensitivity analysis, any single same-scene judgement counts as potential leakage. A looser extreme bound also counts \emph{related scene}. We report per-stratum Clopper--Pearson intervals \cite{clopper1934binomial}, a boundary-wide rate weighted by the number of population units per stratum, raw agreement, and unweighted Cohen's $\kappa$ \cite{cohen1960kappa}.
+
+%=====================================================================
+\section{Experimental Protocol}
+\label{sec:protocol}
+%=====================================================================
+\subsection{Arms}
+All arms use Ultralytics YOLO26-s \cite{ultralytics} with one class. E0@960 is the stock model with detection at strides 8, 16 and 32 and an input size of 960. E1-P2@960 is the official P2 derivative, with an extra upsampling path that adds a stride-4 output (strides 4, 8, 16, 32), at input size 960. E0@1280 is E0 at input size 1280. E0@1280 was added as a follow-up resolution control after the E0/E1 Validation results were known. Its protocol was sealed before it was trained and before any Test evaluation.
+
+\subsection{Training}
+All nine runs (three arms $\times$ seeds 17, 42 and 123) share identical settings apart from input size, seed and paths (Table~\ref{tab:settings}). Only backbone modules 0--10 were initialized from a COCO-pretrained YOLO26-s checkpoint. Neck and heads were initialized from the run seed. Absolute accuracy is therefore not comparable with fully pretrained models. The epoch-100 checkpoint was used in every run, with no early stopping and no best-epoch selection. Some runs were resumed after interruptions (0--4 resumes). Optimizer step counts differ by at most 3 across runs (39,351--39,354), and bitwise equivalence is not claimed.
+
+\begin{table}[t]
+\centering
+\caption{Training and evaluation settings shared by all nine runs.}
+\label{tab:settings}
+\begin{tabular}{ll}
+\toprule
+Setting & Value \\
+\midrule
+Epochs / checkpoint & 100 / last (epoch 100) \\
+Batch / nominal batch & 4 / 16 (gradient accumulation 4) \\
+Optimizer & MuSGD, lr$_0$ 0.01, final factor 0.01, cosine \\
+Momentum / weight decay & 0.937 / $5\times10^{-4}$ \\
+Warm-up / AMP / deterministic & 0 / on / on \\
+Augmentation & HSV (0.015, 0.7, 0.4), translate 0.1, \\
+ & scale 0.5, horizontal flip 0.5; \\
+ & mosaic, mixup, copy-paste, erasing off \\
+Loss weights (box/cls/dfl) & 7.5 / 0.5 / 1.5 \\
+\midrule
+Prediction floor / operating conf. & 0.001 / 0.25 \\
+NMS IoU / max. detections & 0.70 / 300 (standard NMS) \\
+Matching & greedy one-to-one, IoU $\geq 0.50$ \\
+AP & 101-point, IoU 0.50:0.05:0.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation}
+One evaluator was used for every reported metric. Predictions are matched to ground truth greedily in descending score order, one-to-one, at IoU $\geq 0.50$, with IoU computed on original-pixel boxes. Average precision uses a 101-point precision envelope at each IoU threshold from 0.50 to 0.95, and mAP50-95 is their mean. Precision, recall, size-stratified recall and error counts use the operating threshold of 0.25. Unmatched predictions are classified geometrically: \emph{background} means zero overlap with every ground-truth box, which is not a semantic judgement. YOLO26's NMS-free output mode was not used, so all arms use standard NMS at IoU 0.70. An independent NumPy re-implementation reproduced all ten AP thresholds for six runs within $10^{-12}$.
+
+\subsection{Single Test Evaluation}
+The Test protocol, all nine checkpoint hashes and the evaluator hash were sealed before Test access. The nine checkpoints were evaluated in one hash-verified campaign (three arms $\times$ three seeds), with the dataset verified before and after. No seed, threshold or checkpoint was chosen using Test. A later, separately pre-registered, analysis-only pass re-used the saved Test predictions, without re-running any model, to compute 95\% paired scene-group bootstrap intervals over the 186 Test scene groups (10,000 draws). Seed means are averaged inside each draw, so these intervals cover scene-sampling uncertainty, and seed variation is reported separately as a standard deviation. Before the controlled runs, Test had been evaluated descriptively with two earlier non-controlled models (Section~\ref{sec:hist}). No controlled setting was chosen from that evaluation.
+
+\subsection{Cost Measurement}
+Parameters and GFLOPs were counted on the fused inference model at each arm's input size. Latency was measured on an NVIDIA RTX 5050 Laptop GPU under Windows, at batch 1, on 300 seeded Validation images held in memory. Each measurement used 50 warm-up and 300 timed images, repeated 3 times, at confidence 0.25, in FP32 and FP16. End-to-end latency includes letterboxing, host-to-device transfer, the forward pass, NMS and copying the boxes back. Clocks and power were not locked, so latencies are relative comparisons on this hardware only.
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+%=====================================================================
+All model results are means $\pm$ sample standard deviation over three seeds. Paired differences are computed within seed.
+
+\subsection{Validation}
+On Validation (1,827 images, 1,867 UAVs; Table~\ref{tab:val}), adding the P2 head raised Tiny recall by $+4.24\pm1.05$\pp{} and mAP50 by $+1.74\pm0.66$\pp{}, with all three seeds positive. Precision fell by $1.12\pm1.29$\pp{}, and geometric background false positives rose from 135.67 to 168.33. Raising the input to 1280\,px raised mAP50 by $+3.87\pm0.28$\pp{} and Tiny recall by $+7.09\pm2.24$\pp{} over E0@960. Its gains over E1-P2@960 were $+2.13\pm0.44$\pp{} mAP50 and $+2.84\pm2.99$\pp{} Tiny recall.
+
+\begin{table}[t]
+\centering
+\caption{Validation results (\%, mean $\pm$ SD over seeds 17, 42, 123).}
+\label{tab:val}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccc}
+\toprule
+Metric & E0@960 & E1-P2@960 & E0@1280 \\
+\midrule
+mAP50     & 79.62 $\pm$ 0.87 & 81.36 $\pm$ 0.99 & 83.49 $\pm$ 0.72 \\
+mAP50-95  & 51.90 $\pm$ 0.26 & 53.01 $\pm$ 0.89 & 54.66 $\pm$ 0.51 \\
+Precision & 87.38 $\pm$ 0.84 & 86.26 $\pm$ 1.31 & 87.92 $\pm$ 1.21 \\
+Recall    & 74.36 $\pm$ 1.57 & 76.54 $\pm$ 1.39 & 78.29 $\pm$ 0.08 \\
+Tiny recall & 61.91 $\pm$ 2.04 & 66.15 $\pm$ 2.91 & 69.00 $\pm$ 0.49 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sealed Test}
+Table~\ref{tab:test} gives the Test results (1,325 images, 1,377 UAVs) and Table~\ref{tab:contrast} gives the paired contrasts with scene-bootstrap intervals.
+
+On Test, the P2 head kept its direction on Tiny recall ($+2.48$\pp{}, from 66.90\% to 69.38\%), but its 95\% scene-bootstrap interval included zero ($[-0.42, +5.12]$). Its Validation gain in average precision did not carry over: mAP50 was 0.74\pp{} lower and mAP50-95 0.55\pp{} lower than E0@960, with two of three seeds negative and both intervals including zero.
+
+E0@1280 had the highest mean on every headline metric: mAP50 84.39\%, mAP50-95 55.83\%, recall 79.45\% and Tiny recall 71.87\%. Over E0@960, its gains in mAP50 ($+3.35$\pp{}), mAP50-95 ($+3.13$\pp{}), recall ($+2.64$\pp{}) and Tiny recall ($+4.97$\pp{}) all had scene-bootstrap intervals excluding zero. Over E1-P2@960 it was $+4.09$\pp{} in mAP50 and $+2.48$\pp{} in Tiny recall, and both intervals excluded zero. Medium and Large recall were lower for both alternatives than for E0@960. These bins contain only 192 and 64 Test objects, and their seed standard deviations are 1.4--4.7\pp{}.
+
+\begin{table*}[t]
+\centering
+\caption{Sealed Test results (\%, mean $\pm$ SD over three seeds). FP and FN are counts at confidence 0.25. Brackets: 95\% paired scene-group bootstrap interval over 186 Test scene groups.}
+\label{tab:test}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Arm & mAP50 & mAP50-95 & Precision & Recall & Tiny recall & FP & FN \\
+\midrule
+E0@960    & 81.04 $\pm$ 0.73 [70.54, 88.90] & 52.70 $\pm$ 0.45 [44.29, 60.54] & 84.79 $\pm$ 2.50 & 76.81 $\pm$ 0.89 & 66.90 $\pm$ 0.87 [46.79, 83.02] & 190.7 $\pm$ 39.3 & 319.3 $\pm$ 12.2 \\
+E1-P2@960 & 80.30 $\pm$ 1.41 [70.26, 88.45] & 52.15 $\pm$ 0.75 [44.01, 60.09] & 83.79 $\pm$ 2.93 & 77.63 $\pm$ 0.91 & 69.38 $\pm$ 1.91 [49.60, 84.93] & 208.0 $\pm$ 45.7 & 308.0 $\pm$ 12.5 \\
+E0@1280   & 84.39 $\pm$ 2.42 [75.40, 90.91] & 55.83 $\pm$ 1.72 [47.51, 62.91] & 87.39 $\pm$ 4.38 & 79.45 $\pm$ 1.83 & 71.87 $\pm$ 2.26 [53.66, 86.52] & 159.3 $\pm$ 60.0 & 283.0 $\pm$ 25.2 \\
+\midrule
+\multicolumn{8}{l}{Size-stratified recall (\%): Small / Medium / Large} \\
+\multicolumn{8}{l}{\quad E0@960: 83.27 $\pm$ 0.66 / 85.42 $\pm$ 1.38 / 85.42 $\pm$ 3.25;\quad E1-P2@960: 83.76 $\pm$ 1.53 / 82.99 $\pm$ 2.87 / 83.85 $\pm$ 3.25;\quad E0@1280: 85.78 $\pm$ 1.67 / 83.16 $\pm$ 3.39 / 82.81 $\pm$ 4.69} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Paired Test contrasts (pp) with 95\% scene-group bootstrap intervals.}
+\label{tab:contrast}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Metric & E1-P2 $-$ E0@960 & E0@1280 $-$ E0@960 & E0@1280 $-$ E1-P2 \\
+\midrule
+mAP50       & $-0.74$ [$-4.33$, 2.30] & 3.35 [1.16, 5.56] & 4.09 [1.80, 6.62] \\
+mAP50-95    & $-0.55$ [$-2.77$, 1.58] & 3.13 [0.72, 4.81] & 3.68 [1.44, 5.33] \\
+Recall      & 0.82 [$-0.84$, 2.28] & 2.64 [0.71, 4.58] & 1.82 [0.43, 3.37] \\
+Precision   & $-1.00$ [$-5.21$, 3.25] & 2.60 [$-0.05$, 5.05] & 3.60 [$-1.05$, 8.83] \\
+Tiny recall & 2.48 [$-0.42$, 5.12] & 4.97 [1.75, 8.56] & 2.48 [0.29, 4.98] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Accuracy and Cost}
+Table~\ref{tab:cost} relates accuracy to cost. The P2 head costs 1.17$\times$ and the 1280\,px input 1.81$\times$ the operation count of E0@960. In FP32, E0@1280 was the slowest arm end to end (53.25\,ms vs.\ 35.93\,ms for E1-P2@960). In FP16 the end-to-end latencies of E0@1280 (23.73\,ms) and E1-P2@960 (25.46\,ms) differed by less than the observed repeat noise. Operation count therefore did not predict FP16 wall time on this GPU. FP16 accuracy was not re-evaluated.
+
+\begin{table}[t]
+\centering
+\caption{Model cost. GFLOPs on the fused model at each input size; latency in ms (mean $\pm$ SD over seeds) on an RTX 5050 Laptop GPU, batch 1, end to end.}
+\label{tab:cost}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+Arm & Params (M) & GFLOPs & FP32 ms & FP16 ms \\
+\midrule
+E0@960    & 9.47 & 47.4 ($\times$1.00) & 28.80 $\pm$ 0.24 & 21.35 $\pm$ 0.82 \\
+E1-P2@960 & 9.41 & 55.4 ($\times$1.17) & 35.93 $\pm$ 0.48 & 25.46 $\pm$ 2.17 \\
+E0@1280   & 9.47 & 86.0 ($\times$1.81) & 53.25 $\pm$ 0.71 & 23.73 $\pm$ 1.46 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Human Boundary Audit}
+\textbf{Agreement.} Over all 334 pairs, raw agreement was 53.6\% on four labels (179 of 334; $\kappa=0.29$) and 81.4\% on the primary binary outcome, same scene vs.\ other (272 of 334; $\kappa=0.50$). Reviewer~A used \emph{same scene} more often than Reviewer~B (91 vs.\ 71 pairs) and \emph{different scene} less often (133 vs.\ 170).
+
+\textbf{Positive controls.} At least one reviewer labelled 93.2\% of direct and 80.0\% of transitive historical links as the same scene. Both reviewers did so for 57.6\% and 43.3\%. Reviewer~B labelled no control as \emph{different scene}. The reviewers therefore distinguished pipeline-confirmed links from \cleanv{} boundary pairs.
+
+\textbf{Clean\_v2 boundaries.} Of 245 sampled boundary pairs, both reviewers labelled 3 as the same scene (Table~\ref{tab:audit}). One is a geometry-borderline census pair and two are in the cosine $\geq 0.80$ stratum. Two of the three cross Train--Test and one crosses Train--Validation. No pair was jointly confirmed in the low-texture, cosine 0.70--0.80 or cosine $<0.70$ strata, giving one-sided 95\% upper bounds of 5.0\%, 5.0\% and 9.5\%.
+
+\textbf{Unresolved disagreements.} In 30 further boundary pairs exactly one reviewer chose \emph{same scene}. In all 30 it was Reviewer~A, and Reviewer~B chose \emph{related scene}, \emph{different scene} or \emph{uncertain}. These pairs were not adjudicated and remain unresolved. Most other disagreements were between \emph{related} and \emph{different} and do not affect the primary outcome. Across all 334 pairs the reviewers disagreed on 155 four-way labels, but only 62 binary same-vs.-other judgements. Of these 62, 30 are the boundary pairs above and 32 are positive controls.
+
+\textbf{Estimated boundary rate.} Weighting strata by their population units, the estimated boundary-wide same-scene rate is 0.02\% under the primary definition (both reviewers) and 5.6\% under the conservative definition (either reviewer). Counting \emph{related scene} as well gives a loose extreme bound of 49.3\%. \emph{Related scene} denotes shared location or context without the same shot, so this bound overstates leakage.
+
+\textbf{Scene-group impact.} The three confirmed pairs link six scene groups, including two Test groups that hold 4 of the 1,325 Test images (0.3\%). Under the conservative definition, the 33 pairs link 59 scene groups, including 15 Test groups that hold 140 Test images (10.6\%). These counts come from the sampled pairs only. They are not an exhaustive count of affected Test images in either direction, because unsampled boundary pairs may link further groups.
+
+\begin{table}[t]
+\centering
+\caption{Blinded two-reviewer audit. Confirmed: both reviewers chose \emph{same scene}. Unresolved: exactly one did. UB: one-sided 95\% exact upper bound on the confirmed rate. Either: conservative rate counting any single same-scene judgement.}
+\label{tab:audit}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrcc}
+\toprule
+Stratum & $n$ & Conf. & Unres. & Confirmed (UB) & Either \\
+\midrule
+\multicolumn{6}{l}{\emph{\cleanv{} boundary pairs}} \\
+Geometry borderline$^\ast$ & 21 & 1 & 4 & 4.8\% & 23.8\% \\
+AI-reviewed$^\ast$         & 17 & 0 & 2 & 0\% & 11.8\% \\
+No geometry, cos $\geq$ 0.80 & 59 & 2 & 11 & 3.4\% ($\leq$10.3\%) & 22.0\% \\
+Low local texture            & 59 & 0 & 5 & 0\% ($\leq$5.0\%) & 8.5\% \\
+No geometry, cos 0.70--0.80  & 59 & 0 & 7 & 0\% ($\leq$5.0\%) & 11.9\% \\
+No geometry, cos $<$ 0.70    & 30 & 0 & 1 & 0\% ($\leq$9.5\%) & 3.3\% \\
+\midrule
+\multicolumn{6}{l}{\emph{Historical cross-split links (positive controls)}} \\
+Direct geometry & 59 & 34 & 21 & 57.6\% & 93.2\% \\
+Transitive path & 30 & 13 & 11 & 43.3\% & 80.0\% \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $^\ast$Census of the stratum; no sampling bound applies.}
+\end{tabular}
+\end{table}
+
+\subsection{Historical Cross-Evaluation (Provenance Diagnostic)}
+\label{sec:hist}
+Before the controlled study, two YOLO26-s models were trained on the original split and on \cleanv{} and cross-evaluated with the Ultralytics validator. The original-split model reached mAP50-95 0.720 on the original Test and 0.703 on \cleanv{} Test. The \cleanv{} model reached 0.724 on the original Test and 0.598 on \cleanv{} Test. This matrix is \emph{not} a controlled causal comparison. The two runs used different optimizers, batch sizes, schedules and seeds. Moreover, 709 of the 1,325 \cleanv{} Test images (53.5\%) belonged to the original Train split, and 1,032 original Test images are in \cleanv{} Train. Each off-diagonal cell therefore evaluates a model on images it was trained on. We report the matrix only to document provenance and the prior descriptive exposure of \cleanv{} Test.
+
+%=====================================================================
+\section{Discussion}
+%=====================================================================
+\subsection{Head or Pixels}
+On this benchmark, more input pixels helped more than an extra high-resolution head. The P2 head's gains on Validation were consistent across seeds. On Test, only its Tiny-recall gain kept its sign, and that interval included zero. In contrast, E0@1280 improved over both 960\,px arms on Test, with intervals excluding zero for mAP50 and Tiny recall. A plausible reading is that the P2 branch adds capacity at stride 4 but does not add image information, whereas a larger input gives every stride more pixels per object. The FP16 latency result shows that the larger input need not be slower than the P2 head on this GPU, although it costs more operations and FP32 time. We do not claim the result transfers to other detectors, datasets or hardware.
+
+\subsection{Validation--Test Disagreement}
+The P2 head's mAP gain on Validation reversed on Test even though both splits were built by the same protocol. Seed variation alone is unlikely to explain this, because all three Validation seed differences were positive. Validation and Test differ in scene content and in their size mix (Tiny share 38.30\% vs.\ 41.90\%). Selecting a design from one held-out split and confirming it on another, as done here, exposes this kind of non-transfer.
+
+\subsection{What the Human Audit Adds}
+The automatic gate guarantees that no confirmed same-scene link crosses splits \emph{under the pipeline's own criteria}. The blinded audit tests this guarantee against human judgement. It finds residual overlap: three jointly confirmed pairs, concentrated where the pipeline's own risk signals were strongest, and thirty pairs on which the reviewers disagreed. We therefore describe \cleanv{} as a scene-grouped split with measured residual overlap, not as scene-disjoint or leakage-free. The positive controls show that the reviewers could recognise same-scene pairs when they were present. Moderate agreement on the binary outcome ($\kappa=0.50$) shows that the boundary between \emph{same} and \emph{related} scene is itself uncertain for humans.
+
+For the Test results, the confirmed overlap touches 4 Test images (0.3\%) in the sample, and the conservative definition touches up to 140 (10.6\%). We did not re-score Test after removing these images. All Test metrics are reported as originally measured, and the size of any leakage effect on them remains unmeasured.
+
+\subsection{Practice Recommendations}
+For video-derived detection datasets without recording identifiers, we recommend (i) grouping by verified background structure rather than by global similarity alone, (ii) reporting failed split iterations, (iii) auditing the final boundaries with blinded humans, stratified by the pipeline's own risk signals and anchored by positive controls, and (iv) reporting confirmed and unresolved cases separately rather than forcing consensus.
+
+%=====================================================================
+\section{Limitations}
+%=====================================================================
+\begin{itemize}
+\item \textbf{One dataset.} All results are on \cleanv{} of DUT-Anti-UAV. No external test set was used.
+\item \textbf{Three seeds.} Seed standard deviations rest on $n=3$. Scene-bootstrap intervals cover scene sampling, not seed variation, and may under-cover when a few scenes dominate. We make no significance claims.
+\item \textbf{Residual scene overlap.} The human audit confirmed 3 cross-split same-scene pairs and left 30 unresolved. Clean\_v2 was not modified after the audit.
+\item \textbf{Audit design.} The audit is a stratified sample, not a census. It covers only pairs proposed by retrieval and cannot judge video or sequence identity. Reviewer agreement was moderate ($\kappa=0.50$ binary, $0.29$ four-label). Both reviewers worked faster than planned (median about 3.3--3.5\,s per pair, against a planned 20--30\,s). No adjudication was performed. The author saw the first reviewer's results before the second review was completed, and the second reviewer was not informed of them. Inclusion probabilities are approximate because 164 units were skipped to avoid image reuse.
+\item \textbf{Test exposure.} Test was evaluated descriptively with two earlier non-controlled models before the controlled study, and a second analysis-only pass re-used the saved Test predictions for scene-level intervals.
+\item \textbf{Protocol details.} Initialization was backbone-only. Standard NMS was used instead of YOLO26's NMS-free mode. E0@1280 was a follow-up control, not part of the original plan. Runs had unequal resume histories. The protocol seal was recorded on a git working tree with uncommitted changes, although the hashes of all relevant sources were recorded.
+\item \textbf{Split design.} Train is a single allocation block, so grouped cross-validation within Train is impossible, and the Tiny-object share differs between splits.
+\item \textbf{No verified negatives.} Validation and Test contain no annotation-free images, so false positives per image are descriptive and no false-alarm rate can be claimed. Background false positives are geometric, not semantic.
+\item \textbf{Hardware and size.} Latency was measured on one laptop GPU with unlocked clocks. Size bins describe apparent size in pixels. No distance metadata are available, so no claim about detection range is made.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+We reconstructed DUT-Anti-UAV into \cleanv{}, a scene-grouped split built from retrieval and background-masked geometric verification, and audited its boundaries with two blinded human reviewers. The audit confirmed rare residual overlap (3 of 245 sampled boundary pairs, an estimated 0.02\% of boundary pairs) and an upper sensitivity estimate of 5.6\% when unresolved judgements are counted. On this split, under a controlled three-seed protocol with one sealed Test evaluation, raising YOLO26-s input resolution from 960 to 1280\,px improved mAP50 and Tiny recall more than adding a P2 head. The P2 head's Validation gain in average precision did not transfer to Test. Reporting confirmed and unresolved boundary cases separately, alongside controlled multi-seed results, makes the remaining uncertainty in such benchmarks explicit.
+
+\section*{Data and Code Availability}
+Split file lists, construction code, gate reports, the human-audit protocol, reviewer decision files and analysis scripts will be released with the paper. [Repository URL pending.] Images are not redistributed. Users should obtain DUT-Anti-UAV from its official source \cite{zhao2022dut} and apply the released file lists. The official repository provides a software licence (Apache-2.0) and states no separate terms for the images.
+
+\section*{Acknowledgment}
+The author thanks the two independent reviewers who performed the blinded scene audit. [Further acknowledgments and funding information pending.]
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

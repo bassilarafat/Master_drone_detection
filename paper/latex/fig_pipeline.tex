@@ -1,0 +1,41 @@
+% Fig. 1: study pipeline. Included from main.tex with \input{fig_pipeline}.
+% Every number is checked by audit_manuscript.py.
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, text width=3.75cm, minimum height=2.15cm, inner sep=3pt},
+  data/.style={box, fill=black!6},
+  proc/.style={box, fill=blue!7},
+  audit/.style={box, fill=orange!12},
+  eval/.style={box, fill=green!8},
+  arr/.style={-{Stealth[length=2.2mm]}, thick},
+  darr/.style={-{Stealth[length=2.2mm]}, thick, dashed},
+  lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt}
+]
+% ---- Row 1: from the original release to Clean_v2 ----
+\node[data]  (dut)   at (0,0)    {\textbf{Original DUT-Anti-UAV}\\[2pt] 9,999 images\\ Train 5,199 / Val 2,600 /\\ Test 2,200};
+\node[proc]  (v1)    at (4.6,0)  {\textbf{Clean\_v1}\\[2pt] remove 539 duplicates,\\ 8 conflicting, 1 invalid\\ $\rightarrow$ 9,451 images, 9,561 UAVs};
+\node[audit] (scene) at (9.2,0)  {\textbf{Scene audit of original splits}\\[2pt] 322 cross-split groups\\ 8,177 images\\ 158,285 confirmed pairs};
+\node[proc]  (build) at (13.8,0) {\textbf{Clean\_v2 construction}\\[2pt] DINOv2 retrieval (1,106,071 pairs)\\ masked RootSIFT + RANSAC\\ 1,571 groups $\rightarrow$ 313 blocks};
+
+% ---- Row 2: split, audit and evaluation ----
+% Row 2 reads right to left (snake layout), so the split sits directly under its construction.
+\node[data]  (split) at (13.8,-3.3) {\textbf{Clean\_v2 splits}\\[2pt] Train 6,299 / Val 1,827 /\\ Test 1,325\\ gate PASS on 282,293\\ boundary pairs};
+\node[proc]  (train) at (9.2,-3.3)  {\textbf{Controlled training}\\[2pt] E0@960, E1-P2@960, E0@1280\\ $\times$ seeds 17, 42, 123\\ selection on Validation only};
+\node[eval]  (test)  at (4.6,-3.3)  {\textbf{Sealed Test}\\[2pt] one hash-verified campaign\\ 9 epoch-100 checkpoints\\ scene-bootstrap intervals};
+\node[audit] (human) at (0,-3.3)    {\textbf{Blinded human audit}\\[2pt] 334 pairs, 2 reviewers\\ 3 confirmed, 30 unresolved\\ rate 0.02\% (5.6\% cons.)};
+
+% ---- Arrows ----
+\draw[arr] (dut) -- (v1);
+\draw[arr] (v1) -- (scene);
+\draw[arr] (scene) -- node[lab, above=1pt] {motivates} (build);
+\draw[arr] (build) -- (split);
+\draw[arr] (split) -- (train);
+\draw[arr] (train) -- (test);
+\draw[darr] (split.south) -- ++(0,-0.5) -| node[lab, pos=0.25, below=1pt] {audits boundaries} (human.south);
+\end{tikzpicture}}
+\caption{Study pipeline. The original release was de-duplicated (Clean\_v1) and audited for cross-split scene sharing, which motivated the scene-grouped reconstruction (Clean\_v2). The bottom row reads from right to left: the controlled arms were trained on Clean\_v2 Train, compared on Validation, and evaluated once on the sealed Test split. Independently, the Clean\_v2 boundaries were audited by two blinded human reviewers (dashed arrow). The audit rate is the estimated boundary-wide same-scene rate under the primary (both reviewers) and conservative (either reviewer) definitions.}
+\label{fig:pipeline}
+\end{figure*}
