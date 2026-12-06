@@ -1,6 +1,6 @@
 # Paper tables (frozen)
 
-Generated 2026-12-04T00:34:41.883509+00:00 by `tools/build_paper_tables.py`. Every value is read from a saved evidence file; sources and hashes are in `manifest.json`. Mean ± sample SD (ddof = 1) over training seeds 17, 42, 123. Brackets: 95% paired scene-group bootstrap interval over the 186 Test scenes (10,000 draws); scene bootstrap is reported for Test only.
+Generated 2026-12-06T22:29:29.575304+00:00 by `tools/build_paper_tables.py`. Every value is read from a saved evidence file; sources and hashes are in `manifest.json`. Mean ± sample SD (ddof = 1) over training seeds 17, 42, 123. Brackets: 95% paired scene-group bootstrap interval over the 186 Test scenes (10,000 draws); scene bootstrap is reported for Test only.
 
 ## T1. Historical split -> Clean_v2 split (retained images)
 
@@ -30,28 +30,28 @@ Total 9,451 images, 1,571 scene groups, 313 allocation blocks. Size bins: Tiny <
 | E1-P2@960 | 81.36 ± 0.99 | 53.01 ± 0.89 | 86.26 ± 1.31 | 76.54 ± 1.39 | 81.11 ± 1.33 | 66.15 ± 2.91 | 0.125 ± 0.012 | 85.53 ± 0.74 | 78.20 ± 1.51 | 77.21 ± 3.12 |
 | E0@1280 | 83.49 ± 0.72 | 54.66 ± 0.51 | 87.92 ± 1.21 | 78.29 ± 0.08 | 82.82 ± 0.50 | 69.00 ± 0.49 | 0.110 ± 0.013 | 86.75 ± 1.06 | 78.55 ± 1.93 | 79.25 ± 0.59 |
 
-## T4. Validation paired differences (same seed)
+## T4. Validation paired differences and scene-level intervals (321 scenes, 2,000 draws)
 
-| contrast | metric | seed_17 | seed_42 | seed_123 | mean | seeds_positive |
-| --- | --- | --- | --- | --- | --- | --- |
-| E1-P2@960 − E0@960 | mAP50 (pp) | +1.93 | +2.28 | +1.01 | +1.74 | 3/3 |
-| E1-P2@960 − E0@960 | mAP50-95 (pp) | +1.99 | +1.12 | +0.21 | +1.11 | 3/3 |
-| E1-P2@960 − E0@960 | Precision (pp) | +0.33 | -2.14 | -1.57 | -1.12 | 1/3 |
-| E1-P2@960 − E0@960 | Recall (pp) | +1.98 | +2.52 | +2.04 | +2.18 | 3/3 |
-| E1-P2@960 − E0@960 | Tiny recall (pp) | +5.31 | +4.20 | +3.22 | +4.24 | 3/3 |
-| E1-P2@960 − E0@960 | FP / image | -0.001 | +0.025 | +0.020 | +0.015 | 2/3 |
-| E0@1280 − E0@960 | mAP50 (pp) | +3.78 | +4.19 | +3.64 | +3.87 | 3/3 |
-| E0@1280 − E0@960 | mAP50-95 (pp) | +3.09 | +3.16 | +2.03 | +2.76 | 3/3 |
-| E0@1280 − E0@960 | Precision (pp) | +1.95 | -0.60 | +0.28 | +0.54 | 2/3 |
-| E0@1280 − E0@960 | Recall (pp) | +2.04 | +5.09 | +4.66 | +3.93 | 3/3 |
-| E0@1280 − E0@960 | Tiny recall (pp) | +4.76 | +9.23 | +7.27 | +7.09 | 3/3 |
-| E0@1280 − E0@960 | FP / image | -0.017 | +0.013 | +0.004 | +0.000 | 2/3 |
-| E0@1280 − E1-P2@960 | mAP50 (pp) | +1.84 | +1.91 | +2.64 | +2.13 | 3/3 |
-| E0@1280 − E1-P2@960 | mAP50-95 (pp) | +1.10 | +2.04 | +1.82 | +1.65 | 3/3 |
-| E0@1280 − E1-P2@960 | Precision (pp) | +1.61 | +1.53 | +1.85 | +1.67 | 3/3 |
-| E0@1280 − E1-P2@960 | Recall (pp) | +0.05 | +2.57 | +2.62 | +1.75 | 3/3 |
-| E0@1280 − E1-P2@960 | Tiny recall (pp) | -0.56 | +5.03 | +4.06 | +2.84 | 2/3 |
-| E0@1280 − E1-P2@960 | FP / image | -0.016 | -0.012 | -0.015 | -0.015 | 0/3 |
+| contrast | metric | seed_17 | seed_42 | seed_123 | mean | seeds_positive | scene_ci95 | ci_excludes_0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| E1-P2@960 − E0@960 | mAP50 (pp) | +1.93 | +2.28 | +1.01 | +1.74 | 3/3 | [+0.35, +3.07] | yes |
+| E1-P2@960 − E0@960 | mAP50-95 (pp) | +1.99 | +1.12 | +0.21 | +1.11 | 3/3 | [-0.16, +2.16] | no |
+| E1-P2@960 − E0@960 | Precision (pp) | +0.33 | -2.14 | -1.57 | -1.12 | 1/3 | [-4.15, +1.69] | no |
+| E1-P2@960 − E0@960 | Recall (pp) | +1.98 | +2.52 | +2.04 | +2.18 | 3/3 | [+0.40, +3.93] | yes |
+| E1-P2@960 − E0@960 | Tiny recall (pp) | +5.31 | +4.20 | +3.22 | +4.24 | 3/3 | [+0.80, +7.72] | yes |
+| E1-P2@960 − E0@960 | FP / image | -0.001 | +0.025 | +0.020 | +0.015 | 2/3 | [-0.015, +0.050] | no |
+| E0@1280 − E0@960 | mAP50 (pp) | +3.78 | +4.19 | +3.64 | +3.87 | 3/3 | [+1.79, +5.70] | yes |
+| E0@1280 − E0@960 | mAP50-95 (pp) | +3.09 | +3.16 | +2.03 | +2.76 | 3/3 | [+0.81, +4.13] | yes |
+| E0@1280 − E0@960 | Precision (pp) | +1.95 | -0.60 | +0.28 | +0.54 | 2/3 | [-2.97, +3.30] | no |
+| E0@1280 − E0@960 | Recall (pp) | +2.04 | +5.09 | +4.66 | +3.93 | 3/3 | [+1.45, +6.25] | yes |
+| E0@1280 − E0@960 | Tiny recall (pp) | +4.76 | +9.23 | +7.27 | +7.09 | 3/3 | [+2.66, +11.96] | yes |
+| E0@1280 − E0@960 | FP / image | -0.017 | +0.013 | +0.004 | +0.000 | 2/3 | [-0.028, +0.036] | no |
+| E0@1280 − E1-P2@960 | mAP50 (pp) | +1.84 | +1.91 | +2.64 | +2.13 | 3/3 | [+0.29, +3.83] | yes |
+| E0@1280 − E1-P2@960 | mAP50-95 (pp) | +1.10 | +2.04 | +1.82 | +1.65 | 3/3 | [+0.28, +2.75] | yes |
+| E0@1280 − E1-P2@960 | Precision (pp) | +1.61 | +1.53 | +1.85 | +1.67 | 3/3 | [-2.10, +5.06] | no |
+| E0@1280 − E1-P2@960 | Recall (pp) | +0.05 | +2.57 | +2.62 | +1.75 | 3/3 | [-0.06, +3.60] | no |
+| E0@1280 − E1-P2@960 | Tiny recall (pp) | -0.56 | +5.03 | +4.06 | +2.84 | 2/3 | [-0.10, +6.59] | no |
+| E0@1280 − E1-P2@960 | FP / image | -0.016 | -0.012 | -0.015 | -0.015 | 0/3 | [-0.051, +0.024] | no |
 
 ## T5. Locked Test (1,325 images, 1,377 objects), per arm
 

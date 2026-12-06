@@ -1,7 +1,7 @@
 {
-  "created_at_utc": "2026-12-04T00:34:43.169335+00:00",
+  "created_at_utc": "2026-12-06T22:29:31.448272+00:00",
   "generator": "tools/build_paper_tables.py",
-  "generator_sha256": "87b548bd2d557ff65c7c78e2b1f4a72ca0c7f5d7bcf0a7773157fe7e7b03bf92",
+  "generator_sha256": "980f7f2d291f23f7de6b785f74470a0bbce8a3511bbd35da20f7263ac194c3d7",
   "sources_sha256": {
     "02_datasets/DUT_Anti_UAV_Clean_v2/split_assignment.csv": "61534647b5be3bea1c81af5f9a54f4dc175985984299d223910e4accef08dad5",
     "02_datasets/DUT_Anti_UAV_Clean_v2/cleaning_report.json": "b7ec44a3e5f296063c085bf9003e1e1fb67df9043c1d9cad0aa744e604adc19d",
@@ -24,18 +24,19 @@
     "06_results/DUT_Clean_v2_Test_20261128/test_predictions/E0_1280_seed_42/summary.json": "5b88d1811c4478cac087503cd213fb53bd8d146ee0d28cf20560ac6c42d129b0",
     "06_results/DUT_Clean_v2_Test_20261128/test_predictions/E0_1280_seed_123/summary.json": "cc50162098ee906922c894357928dd67d2b1e5d5bd501a55969d21c9cfe364b2",
     "06_results/DUT_Clean_v2_Test_redundancy_v1/bootstrap_ci.csv": "ba509597412c2116f30448c3701f9bcb076a3286de2a9dd64850aff94e162d9a",
+    "06_results/scene_redundancy_phase0_20261203/bootstrap_ci.csv": "f33f2c900b60f254106372d8511e838b812cf87bced65439e66f1d49af655312",
     "06_results/model_complexity_20261204/complexity.json": "f038ad9f294c7a52286d5629f68c9bee2e04a92cc6c35dac19834eae05ced470"
   },
   "outputs_sha256": {
-    "F1_test_contrasts.pdf": "6155a1165d61ef8bef9477ff95514547eae497e094496f84f70e32d9ecedd176",
+    "F1_test_contrasts.pdf": "76407410cd3983a52d39da07132aa6fe9d622360304c0a825a861da4696885de",
     "F1_test_contrasts.png": "a7d9a5c2dcbb7af66d5e04a93f028e25e3af0fddf793c5d3b8db4bea4348b625",
     "T1_split_transitions.csv": "7d32dea114cd378d9fc528c6f63b3f8d06d9a87be5c3d5c423763d2e3c497c77",
     "T2_clean_v2_composition.csv": "d8f23ca012156352d8160840026a771e53e0ef71d2eb8d6ca3337c7325087428",
     "T3_validation_per_arm.csv": "ce4fa59bc3c69ecd079e07410d771ad7d5aaa39d2b605511524c7ddb41b7bf2c",
-    "T4_validation_contrasts.csv": "1909892272d1784f139ae247a9e5f53b5dafd651fd8d1f7f49ea502cdd3f6160",
+    "T4_validation_contrasts.csv": "d17764c67ec4838b080014f57d5349f7096f5a54f3cd500aa442a1b25eebfde6",
     "T5_test_per_arm.csv": "f6627df18c0788da54c150f140c23ff337a12ced35bbf179aafbbfe8aaf04709",
     "T6_test_contrasts.csv": "b54be2faf6e18fdfae9835c30b449c3b45c0044c3c833172fa28fc8bc612017e",
     "T7_model_complexity.csv": "ec784866d0379d03b0744e609c253436d5c53a1818b1f9f81ba2525e096ee960",
-    "tables.md": "ae682a74cdb3769741fa8405f0534be0ed33c106c777cac0b915a0498ae34dcb"
+    "tables.md": "ca363e0c324b49be5297834ff9aaf0265387eb23f97ee2bf3d81a3a2127139a6"
   }
 }

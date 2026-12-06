@@ -23,6 +23,8 @@ OUT = PROJECT_ROOT / "06_results" / "paper_tables_20261204"
 DATASET = PROJECT_ROOT / "02_datasets" / "DUT_Anti_UAV_Clean_v2"
 TEST = PROJECT_ROOT / "06_results" / "DUT_Clean_v2_Test_20261128" / "test_predictions"
 TEST_CI = PROJECT_ROOT / "06_results" / "DUT_Clean_v2_Test_redundancy_v1" / "bootstrap_ci.csv"
+# Validation scene-bootstrap intervals from the Phase 0 diagnostic (2,000 draws, seed 20261203, 321 Val scenes).
+VAL_CI = PROJECT_ROOT / "06_results" / "scene_redundancy_phase0_20261203" / "bootstrap_ci.csv"
 COMPLEXITY = PROJECT_ROOT / "06_results" / "model_complexity_20261204" / "complexity.json"
 SEEDS = (17, 42, 123)
 ARMS = (("E0_960", "E0@960", "04_experiments/controlled_yolo26_v3/E0_Y26"),
@@ -113,7 +115,9 @@ def main() -> None:
            f"{report['allocation_blocks']} allocation blocks. Size bins: Tiny < 32², Small < 96², Medium < 256² px (original image).", ""]
 
     val, test = runs("val"), runs("test")
-    ci = {(r["quantity"], r["metric"]): r for r in load(TEST_CI)}
+    test_ci = {(r["quantity"], r["metric"]): r for r in load(TEST_CI)}
+    val_ci = {(r["quantity"], r["metric"]): r for r in load(VAL_CI) if r["subset"] == "all"}
+    ci = test_ci
     ci_key = {"mAP50": "mAP50", "mAP50_95": "mAP50_95", "precision": "precision", "recall": "recall",
               "tiny_recall": "tiny_recall", "FP_per_image": "fp_per_image"}
 
@@ -132,7 +136,7 @@ def main() -> None:
             rows.append(row)
         return rows
 
-    def contrast_rows(data: dict, with_ci: bool) -> list[dict]:
+    def contrast_rows(data: dict, cis) -> list[dict]:
         rows = []
         for a, b in CONTRASTS:
             for key, (name, unit) in METRICS.items():
@@ -143,16 +147,16 @@ def main() -> None:
                 row = dict(contrast=f"{LABEL[a]} − {LABEL[b]}", metric=name + (" (pp)" if unit else ""),
                            **{f"seed_{s}": f"{v:+.{2 if unit else 3}f}" for s, v in zip(SEEDS, d)},
                            mean=f"{np.mean(d):+.{2 if unit else 3}f}", seeds_positive=f"{sum(v > 0 for v in d)}/3")
-                if with_ci:
-                    c = ci[(f"{a} - {b}", ci_key[key])]
+                if cis:
+                    c = cis[(f"{a} - {b}", ci_key[key])]
                     row["scene_ci95"] = f"[{k * float(c['ci95_low']):+.{2 if unit else 3}f}, {k * float(c['ci95_high']):+.{2 if unit else 3}f}]"
                     row["ci_excludes_0"] = "yes" if float(c["ci95_low"]) > 0 or float(c["ci95_high"]) < 0 else "no"
                 rows.append(row)
         return rows
 
-    t3, t4, t5, t6 = arm_rows(val, False), contrast_rows(val, False), arm_rows(test, True), contrast_rows(test, True)
+    t3, t4, t5, t6 = arm_rows(val, False), contrast_rows(val, val_ci), arm_rows(test, True), contrast_rows(test, test_ci)
     for name, rows, title in (("T3_validation_per_arm.csv", t3, "T3. Validation (1,827 images, 1,867 objects), per arm"),
-                              ("T4_validation_contrasts.csv", t4, "T4. Validation paired differences (same seed)"),
+                              ("T4_validation_contrasts.csv", t4, "T4. Validation paired differences and scene-level intervals (321 scenes, 2,000 draws)"),
                               ("T5_test_per_arm.csv", t5, "T5. Locked Test (1,325 images, 1,377 objects), per arm"),
                               ("T6_test_contrasts.csv", t6, "T6. Locked Test paired differences and scene-level intervals")):
         write(name, rows)

@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETED",
+  "started_at_utc": "2026-12-06T22:29:14.543335+00:00",
+  "protocol_sha256": "cccb114acdd3418ea285116d6181c569e778261c9b7dfd6833a1269c30b9c8fe",
+  "protocol_commit": "bdda5341a1897edab4b984e3cb014fc783243109",
+  "source_sha256": {
+    "src/drone_detection/test_overlap_sensitivity.py": "b2a620bf77b76e8babd1988565c629b707189dc08cdbf2f5cd1a035b5320bae0",
+    "src/drone_detection/test_scene_bootstrap.py": "1663986b511eb8517a0f4d4a6b13e1ea975e298a8ede6a5f81eaffe01476a6dc",
+    "src/drone_detection/scene_redundancy_analysis.py": "8d25a0c5531796725f8d3c03d81ee2108bd79b073d254790fd60b8a2670d32cb"
+  },
+  "register_sha256": "335fd342826cf99b01ccfa6fe014b43ee87098c644ba3c74992f6da12b54912d",
+  "draws": 10000,
+  "seed": 20261204,
+  "excluded_groups": {
+    "X1": [
+      "SCENE_00298",
+      "SCENE_00425"
+    ],
+    "X2": [
+      "SCENE_00071",
+      "SCENE_00112",
+      "SCENE_00147",
+      "SCENE_00298",
+      "SCENE_00301",
+      "SCENE_00337",
+      "SCENE_00425",
+      "SCENE_00465",
+      "SCENE_00577",
+      "SCENE_00692",
+      "SCENE_00779",
+      "SCENE_00927",
+      "SCENE_00995",
+      "SCENE_01045",
+      "SCENE_01147"
+    ]
+  },
+  "finished_at_utc": "2026-12-06T22:35:09.643201+00:00",
+  "outputs_sha256": {
+    "sensitivity_ci.csv": "cff544b6b3aef238a9af8097fa70fc1e0e055bf08c0e399e51cfaf1835c963d5",
+    "report.md": "9c5200305d95fca8b37cd26cd70145abe43287216812de32302ee4da47e24b24"
+  }
+}

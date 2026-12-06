@@ -1,0 +1,74 @@
+{
+  "status": "COMPLETED",
+  "created_at_utc": "2026-12-06T22:35:09.609513+00:00",
+  "classification": "OFFICIAL_TEST_THIRD_ACCESS_ANALYSIS_ONLY",
+  "protocol": "docs/DUT_CLEAN_V2_TEST_OVERLAP_SENSITIVITY_PROTOCOL.md",
+  "protocol_sha256": "cccb114acdd3418ea285116d6181c569e778261c9b7dfd6833a1269c30b9c8fe",
+  "protocol_commit": "bdda5341a1897edab4b984e3cb014fc783243109",
+  "register": "06_results/clean_v2_human_scene_review_20261204/analysis/final/boundary_case_register_PRIVATE.csv",
+  "register_sha256": "335fd342826cf99b01ccfa6fe014b43ee87098c644ba3c74992f6da12b54912d",
+  "excluded_groups": {
+    "X1": [
+      "SCENE_00298",
+      "SCENE_00425"
+    ],
+    "X2": [
+      "SCENE_00071",
+      "SCENE_00112",
+      "SCENE_00147",
+      "SCENE_00298",
+      "SCENE_00301",
+      "SCENE_00337",
+      "SCENE_00425",
+      "SCENE_00465",
+      "SCENE_00577",
+      "SCENE_00692",
+      "SCENE_00779",
+      "SCENE_00927",
+      "SCENE_00995",
+      "SCENE_01045",
+      "SCENE_01147"
+    ]
+  },
+  "dataset_release": {
+    "release_id": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "manifest_sha256": "ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "freeze_sha256": "9d26198e83d537b96734c48de3220fc0c46646e15d81525d8036d6eb57c6c058"
+  },
+  "inputs_sha256": {
+    "test_predictions/E0_960_seed_17/predictions.jsonl": "6ada0ba4a22dda3c3429a63cab66acc78013c3065da2fdd3bbfc5f12ce580677",
+    "test_predictions/E0_960_seed_17/summary.json": "98f5eb8aec05701564d979b30a5ba4cb44a2a2d25cfbce14f2b92ceaa677e912",
+    "test_predictions/E0_960_seed_42/predictions.jsonl": "31eb0c06125b0e7921c603172ab631fcedf4dfb0f0cd0cc96175902594f14ec9",
+    "test_predictions/E0_960_seed_42/summary.json": "1e259099f9d9bec84f4689a157f1559479b0a609624fc9326f4d37b79921af55",
+    "test_predictions/E0_960_seed_123/predictions.jsonl": "a573dcd2fcc5c8dc94066aaa0f9ca2a6477e5b7764cd12a8c0213b6d319e58c5",
+    "test_predictions/E0_960_seed_123/summary.json": "b35ecec8c68d0a56b125ef2a576a088cc49118e2b6c8eedd4b887cb95d710455",
+    "test_predictions/E1_P2_960_seed_17/predictions.jsonl": "34b47c2824d181ca0e02d1d0ec7baac23361ba5397b4d69745abf43cb0e4fd45",
+    "test_predictions/E1_P2_960_seed_17/summary.json": "77456b57d5fb5d7246784644be47f2242b2563fbde6ac948246fc2ca2bd80263",
+    "test_predictions/E1_P2_960_seed_42/predictions.jsonl": "c33228cbe86a970458da29e34fac0f1867e7361fd23743cf72ae248740b5e5d8",
+    "test_predictions/E1_P2_960_seed_42/summary.json": "91e6fe334dc520ab73978328ef9d4ae0e5bccc32cda4478761f4254a898570b6",
+    "test_predictions/E1_P2_960_seed_123/predictions.jsonl": "cc2664ac2a94a848854a7be729d480ae2bed2cddfe6be8a3e5cf924f204901a6",
+    "test_predictions/E1_P2_960_seed_123/summary.json": "75fcb59b2978ef14b6c98bdf247c720e736df9cba845d1cb5946e62cc7b93156",
+    "test_predictions/E0_1280_seed_17/predictions.jsonl": "8411cd6a80f389d83a6220e640bc38c4b31d39007405a507491744d88f687708",
+    "test_predictions/E0_1280_seed_17/summary.json": "d1a67a1a6a08ec55c00413a777aba2ab593df6676e31a8188fe28d38d5ecd654",
+    "test_predictions/E0_1280_seed_42/predictions.jsonl": "bfde7331790268b6434a062945b52d638495051269dd506110855a5c23d3707f",
+    "test_predictions/E0_1280_seed_42/summary.json": "5b88d1811c4478cac087503cd213fb53bd8d146ee0d28cf20560ac6c42d129b0",
+    "test_predictions/E0_1280_seed_123/predictions.jsonl": "a2a5381348c169589a6a993e65dea90d073dfe6c4f2242ec2b6b66684be0296f",
+    "test_predictions/E0_1280_seed_123/summary.json": "cc50162098ee906922c894357928dd67d2b1e5d5bd501a55969d21c9cfe364b2"
+  },
+  "evaluator_sha256": "9041288b53f7b7a2d2a54bfd7f6ac15ab9594f1b58833f06b6a721f7d0e08ca9",
+  "source_sha256": {
+    "src/drone_detection/test_overlap_sensitivity.py": "b2a620bf77b76e8babd1988565c629b707189dc08cdbf2f5cd1a035b5320bae0",
+    "src/drone_detection/test_scene_bootstrap.py": "1663986b511eb8517a0f4d4a6b13e1ea975e298a8ede6a5f81eaffe01476a6dc",
+    "src/drone_detection/scene_redundancy_analysis.py": "8d25a0c5531796725f8d3c03d81ee2108bd79b073d254790fd60b8a2670d32cb"
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 20261204
+  },
+  "outputs_sha256": {
+    "sensitivity_ci.csv": "cff544b6b3aef238a9af8097fa70fc1e0e055bf08c0e399e51cfaf1835c963d5",
+    "report.md": "9c5200305d95fca8b37cd26cd70145abe43287216812de32302ee4da47e24b24"
+  },
+  "inference_performed": false,
+  "images_opened": false
+}

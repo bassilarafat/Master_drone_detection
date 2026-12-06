@@ -1,0 +1,102 @@
+{
+  "method": "Upper confidence bounds for the boundary-wide same-scene rate of the blinded human audit.\n\nThe audit's point estimate weights each boundary stratum by its population units (B1 census, B3-B6\nsampled; B2 has no separate units and is not weighted), exactly as final_analysis.py does. This adds\na conservative simultaneous one-sided 95% upper bound: each sampled stratum gets an exact\nClopper-Pearson one-sided bound at level 0.05 / k (Bonferroni over the k sampled strata), the census\nstratum uses its observed rate, and the bounds are combined with the same unit weights. If every\nstratum bound holds (probability >= 95%), the weighted rate is below the combined bound.\nWrites analysis/final/weighted_bounds.{json,md} in the audit folder.",
+  "alpha_per_stratum": 0.0125,
+  "total_units": 62655,
+  "unit_share": {
+    "CENSUS_B1": 0.0002074854361184263,
+    "B3_low_texture": 0.26979490862660604,
+    "B4_cos_ge_0.80": 0.004979650466842231,
+    "B5_cos_0.70_0.80": 0.09114994812864097,
+    "B6_cos_lt_0.70": 0.6338680073417924
+  },
+  "primary": {
+    "point": 0.0001786819696031968,
+    "simultaneous_upper_95": 0.11264049558744174,
+    "sum_of_unadjusted_upper_95": 0.07863066842478984,
+    "per_stratum": {
+      "CENSUS_B1": {
+        "n": 21,
+        "k": 1,
+        "rate": 0.047619047619047616,
+        "upper": 0.047619047619047616,
+        "upper_unadjusted_95": 0.047619047619047616
+      },
+      "B3_low_texture": {
+        "n": 59,
+        "k": 0,
+        "rate": 0.0,
+        "upper": 0.07158053430605994,
+        "upper_unadjusted_95": 0.049507609888226924
+      },
+      "B4_cos_ge_0.80": {
+        "n": 59,
+        "k": 2,
+        "rate": 0.03389830508474576,
+        "upper": 0.1307122074855891,
+        "upper_unadjusted_95": 0.10288916270995396
+      },
+      "B5_cos_0.70_0.80": {
+        "n": 59,
+        "k": 0,
+        "rate": 0.0,
+        "upper": 0.07158053430605994,
+        "upper_unadjusted_95": 0.049507609888226924
+      },
+      "B6_cos_lt_0.70": {
+        "n": 30,
+        "k": 0,
+        "rate": 0.0,
+        "upper": 0.1359006725757287,
+        "upper_unadjusted_95": 0.09503385285530411
+      }
+    }
+  },
+  "conservative": {
+    "point": 0.05595392192495783,
+    "simultaneous_upper_95": 0.20224508054322035,
+    "sum_of_unadjusted_upper_95": 0.16098694710021838,
+    "per_stratum": {
+      "CENSUS_B1": {
+        "n": 21,
+        "k": 5,
+        "rate": 0.23809523809523808,
+        "upper": 0.23809523809523808,
+        "upper_unadjusted_95": 0.23809523809523808
+      },
+      "B3_low_texture": {
+        "n": 59,
+        "k": 5,
+        "rate": 0.0847457627118644,
+        "upper": 0.20246128539675834,
+        "upper_unadjusted_95": 0.16996255552575096
+      },
+      "B4_cos_ge_0.80": {
+        "n": 59,
+        "k": 13,
+        "rate": 0.22033898305084745,
+        "upper": 0.3653405040150542,
+        "upper_unadjusted_95": 0.32731603707673246
+      },
+      "B5_cos_0.70_0.80": {
+        "n": 59,
+        "k": 7,
+        "rate": 0.11864406779661017,
+        "upper": 0.24587057628381587,
+        "upper_unadjusted_95": 0.2113254112234342
+      },
+      "B6_cos_lt_0.70": {
+        "n": 30,
+        "k": 1,
+        "rate": 0.03333333333333333,
+        "upper": 0.19458672080029862,
+        "upper_unadjusted_95": 0.14859606865911315
+      }
+    }
+  },
+  "created_at_utc": "2026-12-06T22:27:54.751412+00:00",
+  "sources_sha256": {
+    "06_results/clean_v2_human_scene_review_20261204/analysis/final/per_stratum_final.csv": "e7d95355d715fd52cafb1353f6c7a357d66fcd1b603cce6a80a00d2dcb5d190c",
+    "06_results/clean_v2_human_scene_review_20261204/analysis/final/final_summary.json": "0f370c9580d8e938d0b6bc2006fba0e55ad8679360511288f9418fa0fd1f784e"
+  },
+  "generator_sha256": "310f8c8a7299fbb4693e36bd49f7104b97883ada274ee96a24af7829186f789b"
+}
