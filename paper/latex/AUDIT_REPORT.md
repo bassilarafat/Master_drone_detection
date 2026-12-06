@@ -1,6 +1,6 @@
 # Manuscript consistency audit
 
-Checks: 165 · passed: 165 · failed: 0
+Checks: 191 · passed: 191 · failed: 0
 
 | Result | Check | Detail |
 |---|---|---|
@@ -22,7 +22,7 @@ Checks: 165 · passed: 165 · failed: 0
 | PASS | Fig. 1 contains '282,293' |  |
 | PASS | Fig. 1 contains '334 pairs, 2 reviewers' |  |
 | PASS | Fig. 1 contains '3 confirmed, 30 unresolved' |  |
-| PASS | Fig. 1 contains 'rate 0.02\% (5.6\% cons.)' |  |
+| PASS | Fig. 1 contains 'rate 0.02\% (95\% UB 11.3\%)' |  |
 | PASS | Fig. 1 contains 'seeds 17, 42, 123' |  |
 | PASS | Fig. 1 contains '9 epoch-100 checkpoints' |  |
 | PASS | Table I Train row | 6,299 & 6,317 & 3,344 & 2,082 & 671 & 220 |
@@ -147,6 +147,32 @@ Checks: 165 · passed: 165 · failed: 0
 | PASS | sample 334 / 660 / 471 / splits |  |
 | PASS | 164 skipped units |  |
 | PASS | reviewer label counts 91/71, 133/170 |  |
+| PASS | weighted upper bound primary 11.3% |  |
+| PASS | weighted upper bound conservative 20.2% |  |
+| PASS | B6 unit share 63.4% |  |
+| PASS | sensitivity full E0@1280-E0 mAP50 | +3.35 [1.16, 5.56] |
+| PASS | sensitivity X1 E0@1280-E0 mAP50 | +3.35 [1.16, 5.57] |
+| PASS | sensitivity X2 E0@1280-E0 mAP50 | +3.83 [1.35, 6.26] |
+| PASS | sensitivity X2 P2 Tiny recall | +2.66 [-0.57, 5.62] |
+| PASS | headline robust E1_P2_960 - E0_960 mAP50 | {'full': (False, False), 'X1': (False, False), 'X2': (False, False)} |
+| PASS | headline robust E1_P2_960 - E0_960 mAP50_95 | {'full': (False, False), 'X1': (False, False), 'X2': (False, False)} |
+| PASS | headline robust E1_P2_960 - E0_960 recall | {'full': (True, False), 'X1': (True, False), 'X2': (True, False)} |
+| PASS | headline robust E1_P2_960 - E0_960 tiny_recall | {'full': (True, False), 'X1': (True, False), 'X2': (True, False)} |
+| PASS | headline robust E0_1280 - E0_960 mAP50 | {'full': (True, True), 'X1': (True, True), 'X2': (True, True)} |
+| PASS | headline robust E0_1280 - E0_960 mAP50_95 | {'full': (True, True), 'X1': (True, True), 'X2': (True, True)} |
+| PASS | headline robust E0_1280 - E0_960 recall | {'full': (True, True), 'X1': (True, True), 'X2': (True, True)} |
+| PASS | headline robust E0_1280 - E0_960 tiny_recall | {'full': (True, True), 'X1': (True, True), 'X2': (True, True)} |
+| PASS | headline robust E0_1280 - E1_P2_960 mAP50 | {'full': (True, True), 'X1': (True, True), 'X2': (True, True)} |
+| PASS | headline robust E0_1280 - E1_P2_960 mAP50_95 | {'full': (True, True), 'X1': (True, True), 'X2': (True, True)} |
+| PASS | headline robust E0_1280 - E1_P2_960 recall | {'full': (True, True), 'X1': (True, True), 'X2': (True, True)} |
+| PASS | headline robust E0_1280 - E1_P2_960 tiny_recall | {'full': (True, True), 'X1': (True, True), 'X2': (True, True)} |
+| PASS | status changes reported: precision and FP/image |  |
+| PASS | Validation interval P2 tiny_recall |  |
+| PASS | Validation interval P2 mAP50 |  |
+| PASS | FP16 model-only E0@960 16.90\,ms |  |
+| PASS | FP16 model-only E0@1280 16.36\,ms |  |
+| PASS | CUDA synchronization stated |  |
+| PASS | backbone-only initialization in abstract |  |
 | PASS | 2x2 value 0.720 |  |
 | PASS | 2x2 value 0.703 |  |
 | PASS | 2x2 value 0.724 |  |
@@ -166,6 +192,6 @@ Checks: 165 · passed: 165 · failed: 0
 | PASS | every bib entry is cited | uncited: [] |
 | PASS | every \ref has a \label | missing: [] |
 | PASS | every table and figure label is referenced | unreferenced: [] |
-| PASS | braces balanced | 309 vs 309 |
+| PASS | braces balanced | 325 vs 325 |
 | PASS | begin/end balanced |  |
-| PASS | abstract <= 250 words | 226 words |
+| PASS | abstract <= 250 words | 250 words |

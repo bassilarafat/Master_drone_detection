@@ -25,7 +25,7 @@
 \node[data]  (split) at (13.8,-3.3) {\textbf{Clean\_v2 splits}\\[2pt] Train 6,299 / Val 1,827 /\\ Test 1,325\\ gate PASS on 282,293\\ boundary pairs};
 \node[proc]  (train) at (9.2,-3.3)  {\textbf{Controlled training}\\[2pt] E0@960, E1-P2@960, E0@1280\\ $\times$ seeds 17, 42, 123\\ selection on Validation only};
 \node[eval]  (test)  at (4.6,-3.3)  {\textbf{Sealed Test}\\[2pt] one hash-verified campaign\\ 9 epoch-100 checkpoints\\ scene-bootstrap intervals};
-\node[audit] (human) at (0,-3.3)    {\textbf{Blinded human audit}\\[2pt] 334 pairs, 2 reviewers\\ 3 confirmed, 30 unresolved\\ rate 0.02\% (5.6\% cons.)};
+\node[audit] (human) at (0,-3.3)    {\textbf{Blinded human audit}\\[2pt] 334 pairs, 2 reviewers\\ 3 confirmed, 30 unresolved\\ rate 0.02\% (95\% UB 11.3\%)};
 
 % ---- Arrows ----
 \draw[arr] (dut) -- (v1);

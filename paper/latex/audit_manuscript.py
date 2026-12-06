@@ -25,7 +25,7 @@ check("main.tex inputs fig_pipeline", "\\input{fig_pipeline}" in MAIN and "\\use
 for s in ("9,999 images", "Train 5,199 / Val 2,600", "Test 2,200", "539 duplicates", "8 conflicting, 1 invalid", "9,451 images, 9,561 UAVs",
           "322 cross-split groups", "8,177 images", "158,285 confirmed pairs", "1,106,071 pairs", "1,571 groups", "313 blocks",
           "Train 6,299 / Val 1,827", "Test 1,325", "282,293", "334 pairs, 2 reviewers", "3 confirmed, 30 unresolved",
-          "rate 0.02\\% (5.6\\% cons.)", "seeds 17, 42, 123", "9 epoch-100 checkpoints"):
+          "rate 0.02\\% (95\\% UB 11.3\\%)", "seeds 17, 42, 123", "9 epoch-100 checkpoints"):
     check(f"Fig. 1 contains '{s}'", s in FIGFLAT)
 
 
@@ -181,6 +181,40 @@ B = rows("06_results/clean_v2_human_scene_review_20261204/returns/Reviewer_B/Rev
 ca = {k: sum(r["decision"] == k for r in A) for k in ("same_scene", "different_scene")}
 cb = {k: sum(r["decision"] == k for r in B) for k in ("same_scene", "different_scene")}
 check("reviewer label counts 91/71, 133/170", (ca["same_scene"], cb["same_scene"], ca["different_scene"], cb["different_scene"]) == (91, 71, 133, 170) and has("91 vs.\\ 71") and has("133 vs.\\ 170"))
+
+wb = json.load(open(ROOT / "06_results/clean_v2_human_scene_review_20261204/analysis/final/weighted_bounds.json"))
+for d, val in (("primary", "11.3"), ("conservative", "20.2")):
+    check(f"weighted upper bound {d} {val}%", f"{100*wb[d]['simultaneous_upper_95']:.1f}" == val and has(f"{val}\\%"))
+check("B6 unit share 63.4%", f"{100*wb['unit_share']['B6_cos_lt_0.70']:.1f}" == "63.4" and has("63.4\\%"))
+
+# ---- 6b. Test overlap sensitivity and Validation intervals ----
+sens = {(r["set"], r["quantity"], r["metric"]): r for r in rows("06_results/DUT_Clean_v2_Test_overlap_sensitivity_v1/sensitivity_ci.csv")}
+pp = lambda r: (f"{100*float(r['estimate']):+.2f}", f"{100*float(r['ci95_low']):.2f}", f"{100*float(r['ci95_high']):.2f}")
+for s in ("full", "X1", "X2"):
+    e, lo, hi = pp(sens[(s, "E0_1280 - E0_960", "mAP50")])
+    check(f"sensitivity {s} E0@1280-E0 mAP50", has(f"${e}$\\pp{{}} $[{lo}, {hi}]$"), f"{e} [{lo}, {hi}]")
+e, lo, hi = pp(sens[("X2", "E1_P2_960 - E0_960", "tiny_recall")])
+check("sensitivity X2 P2 Tiny recall", has(f"${e}$\\pp{{}} $[{lo}, {hi}]$"), f"{e} [{lo}, {hi}]")
+for q in ("E1_P2_960 - E0_960", "E0_1280 - E0_960", "E0_1280 - E1_P2_960"):
+    for m in ("mAP50", "mAP50_95", "recall", "tiny_recall"):
+        st_ = {s: (float(sens[(s, q, m)]["estimate"]) > 0, float(sens[(s, q, m)]["ci95_low"]) > 0 or float(sens[(s, q, m)]["ci95_high"]) < 0)
+               for s in ("full", "X1", "X2")}
+        check(f"headline robust {q} {m}", len(set(st_.values())) == 1, str(st_))
+changed = [(q, m) for q in ("E0_1280 - E0_960",) for m in ("precision", "fp_per_image")
+           if (float(sens[("X2", q, m)]["ci95_high"]) < 0 or float(sens[("X2", q, m)]["ci95_low"]) > 0)
+           != (float(sens[("full", q, m)]["ci95_high"]) < 0 or float(sens[("full", q, m)]["ci95_low"]) > 0)]
+check("status changes reported: precision and FP/image", len(changed) == 2 and has("precision and FP per image"))
+vci = {(r["quantity"], r["metric"]): r for r in rows("06_results/scene_redundancy_phase0_20261203/bootstrap_ci.csv") if r["subset"] == "all"}
+for m, txt in (("tiny_recall", "$[+0.80, +7.72]$"), ("mAP50", "$[+0.35, +3.07]$")):
+    r = vci[("E1_P2_960 - E0_960", m)]
+    check(f"Validation interval P2 {m}", f"$[{100*float(r['ci95_low']):+.2f}, {100*float(r['ci95_high']):+.2f}]$" == txt and has(txt))
+mo = {(r["arm"], r["precision"]): r for r in rows("04_experiments/controlled_yolo26_resolution_v1/latency_benchmark_20261126/latency_per_arm.csv") if r["mode"] == "model_only"}
+for lab in ("E0@960", "E0@1280"):
+    v = f"{float(mo[(lab, 'FP16')]['mean_ms_seed_mean']):.2f}\\,ms"
+    check(f"FP16 model-only {lab} {v}", has(v))
+check("CUDA synchronization stated", has("CUDA synchronization") and "torch.cuda.synchronize()" in
+      (ROOT / "04_experiments/controlled_yolo26_resolution_v1/latency_benchmark_20261126/benchmark.py").read_text(encoding="utf-8"))
+check("backbone-only initialization in abstract", "Only the backbone was initialized" in re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", TEX, re.S).group(1))
 
 # ---- 7. Historical matrix ----
 cmp_txt = (ROOT / "04_experiments/evaluation/COMPARISON.md").read_text(encoding="utf-8")
