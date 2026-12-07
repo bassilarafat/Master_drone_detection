@@ -9,7 +9,7 @@ Status on 2026-12-07. The automated consistency audit passes (191/191, `AUDIT_RE
 | 1 | Corresponding e-mail address and any further author fields (department, co-authors, ORCID) | `\thanks{...}` in the author block |
 | 2 | Public repository URL for split lists, code and audit files | Data and Code Availability |
 | 3 | Compile the manuscript. No LaTeX distribution is installed on this machine, so it has not been compiled yet. Use Overleaf or TeX Live with `IEEEtran.cls`, run `pdflatex → bibtex → pdflatex ×2`, and fix any overfull boxes | whole file |
-| 4 | Verify the Clopper–Pearson reference (Biometrika 26(4):404–413, 1934). Crossref rate-limited the online check | `references.bib` |
+| 4 | ~~Verify the Clopper–Pearson reference~~ Done 2026-12-07 on Crossref (canonical DOI 10.1093/biomet/26.4.404); Anti-UAV DOI added | `references.bib` |
 | 5 | Confirm both reviewers agree to be acknowledged (anonymously or by name) | Acknowledgment |
 | 6 | Funding statement, or "no funding" | Acknowledgment |
 | 7 | Target journal: add its template, page limits and any required sections (e.g., author biographies and photos for IEEE journals, conflict-of-interest statement) | — |

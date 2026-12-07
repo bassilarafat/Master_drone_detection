@@ -1,0 +1,94 @@
+# Word master manuscript: revision notes
+
+Date: 2026-12-07. File: `paper/word/MASTER_MANUSCRIPT.docx` (A4, 2.54 cm margins, Times New Roman 12 pt, 1.5 line spacing, single column, 20 pages).
+
+Source: `paper/latex/main.tex`. It is byte-identical in commits d7a4ebf0 and a87ec14d and in the working tree. Other inputs: `fig_pipeline.tex` (figure content and caption) and `references.bib`.
+
+How the file is built: `make_fig_pipeline.py` draws Fig. 1, then `build_master_docx.py` builds the document with python-docx. `audit_word_manuscript.py` writes `WORD_AUDIT_REPORT.md`; the result is 33/33 passed, including the LaTeX audit against the evidence files at 191/191.
+
+No experiment, training, human review or result file was touched. Clean_v2, the sealed Test artifacts, the checkpoints and the reviewer files are unchanged.
+
+## 1. Changes from the LaTeX source
+
+Each change is listed as `EDITS`/`INSERTS` in `build_master_docx.py`. No number changed.
+
+| # | Location (Word) | Change | Reason |
+|---|---|---|---|
+| 1 | Abstract | "upper bound 11.3% **under stratified random sampling of scene-group pairs**" | The bound depends on the sampling design |
+| 2 | §4.2 | Added Eq. (1), the zero-event exact bound 1 − α^(1/n_h). It reproduces the 5.0% and 9.5% already in the text | Makes the bound's derivation explicit |
+| 3 | §4.4 | Added Eqs. (2)–(5): weighted rate, Clopper–Pearson definition, simultaneous Bonferroni bound, Cohen's κ. Each restates a procedure the text already describes, in the form `tools/audit_weighted_bounds.py` implements | The requirement for editable equations; precise definitions |
+| 4 | §4.4 | New paragraph **"Sampling assumptions"**: (i) simple random sampling within strata, binomial model with no finite-population correction (conservative); (ii) approximate inclusion probabilities because of the 164 skips; (iii) the estimand is a rate over scene-group pairs, each represented by one image pair, not a rate over all 282,293 image pairs; (iv) labels taken as the outcome, with no reviewer-error model; (v) census strata treated as fixed; (vi) population limited to retrieved pairs | Qualify every bound by its actual sampling assumptions |
+| 5 | §5.4 | One sentence: the bootstrap treats the Test scene groups as independent, exchangeable units and does not model seed variation or dependence between groups | Same, for the bootstrap intervals |
+| 6 | §6.4 | "Under the sampling assumptions of Section 4, their simultaneous 95% upper bounds are …" | Same |
+| 7 | Table 7 caption | UB "assuming simple random sampling of units within the stratum" | Same |
+| 8 | §8 Limitations (audit design) | One sentence restating the assumptions | Same |
+| 9 | §9 Conclusion | "0.02% of boundary **scene-group** pairs" plus "These bounds hold under the sampling assumptions stated in Section 4." | The weighted estimate is per scene-group pair. Wording corrected; value unchanged |
+| 10 | Data and Code Availability | Reviewer decision files are released only if both reviewers consent. Review packages with dataset images are never released | Follows the release decision in commit a87ec14d ("hold reviewer data"). The LaTeX text promised to release the decision files |
+| 11 | Author block, Acknowledgment, Funding | Yellow-highlighted `[PLACEHOLDER: …]` fields for co-authors, department, e-mail, ORCID, repository URL, reviewer consent, further acknowledgments and funding. Added a Funding section | Unconfirmed details are not invented |
+| 12 | Author line | "Eng. Basel Mamdouh Morsi Arafat". The LaTeX omitted "Eng." for IEEE style | Author-approved form. Remove it if the chosen journal disallows honorifics |
+| 13 | References | Anti-UAV [13]: DOI 10.1109/TMM.2021.3128047 added (author-verified). Clopper–Pearson [20]: canonical DOI 10.1093/biomet/26.4.404, checked on Crossref on 2026-12-07 (10.2307/2331986 is an alias). Both also updated in `references.bib` | User request; verification |
+| 14 | Layout | IEEE roman section numbers became 1–9; tables became 1–7; Table 4's size-stratified recall became three rows (same values); Fig. 1 boxes are re-wrapped for the single-column width | Journal-neutral single-column format |
+
+**Divergence:** `main.tex` does not contain changes 1–12. If the LaTeX version is revived after journal selection, port these edits first.
+
+## 2. Title check
+
+"Leakage-Aware Re-Benchmarking of Small-UAV Detection: Scene-Grouped Dataset Reconstruction and Blinded Boundary Audit"
+
+- "Leakage-aware" matches the evidence. The paper measures residual overlap and does not claim to remove leakage.
+- "Scene-grouped" matches the permitted wording; the title does not say "scene-disjoint".
+- "Re-benchmarking" is supported by the controlled three-arm Test comparison.
+- The title does not name the P2-head vs. resolution comparison. That is accurate, not wrong. **Supervisor decision (optional):** whether the comparison should appear in the title.
+- Verdict: the title matches the evidence and makes no forbidden claim. It is unchanged.
+
+## 3. Internal-review comments: status
+
+The internal review was handled in commit d7a4ebf0. No standalone comment file exists in the repository, so this register is rebuilt from that commit's message and from `paper/latex/SUBMISSION_CHECKLIST.md`.
+
+| Comment (as recorded) | Status | Where |
+|---|---|---|
+| Report uncertainty for the weighted audit rates | Addressed: simultaneous 95% upper bounds 11.3% / 20.2%, now also qualified by their sampling assumptions | Abstract, §4.4, §6.4, §9 |
+| Effect of residual overlap on the Test conclusions | Addressed: pre-registered, analysis-only sensitivity analysis removing 2 or 15 linked Test groups | §5.4, §6.2, §7.3 |
+| Multiplicity and statistical language | Addressed: intervals described as unadjusted and descriptive; no significance language | §5.4, §8 |
+| Validation intervals for the P2 claim | Addressed: Validation scene-bootstrap intervals | §6.1 |
+| FP16 latency used for a speed conclusion | Addressed: no FP16 speed conclusion; model-only FP16 latency reported | §6.3, §7.1 |
+| CUDA synchronization in latency timing | Addressed | §5.5 |
+| Backbone-only initialization not visible enough | Addressed: stated in the abstract and §5.2 | Abstract, §5.2 |
+| Why the leakage effect size is not estimated | Addressed: explained; listed as a limitation | §1, §8 |
+| Related-work coverage | Addressed: 21 references (SAHI, TPH-YOLOv5, VisDrone, Anti-UAV, CIFAR near-duplicates, ImageNetV2 added) | §2 |
+| Anti-UAV DOI unverified | Addressed in this revision | Ref. [13] |
+| Clopper–Pearson reference unverified | Addressed in this revision (Crossref) | Ref. [20] |
+| Example image pairs from the audit (recommended) | **Documented, not done.** The image licence terms are not stated by the dataset source, so reproducing images needs a licence decision first | — |
+| Optional 140-image Test subset analysis | **Documented, not done**, as the author decided. Original Test metrics are preserved | — |
+| Grouped cross-validation, external test set, verified negatives | **Documented as limitations.** They need new experiments, which are out of scope | §8 |
+
+## 4. Open items for the author or supervisor
+
+1. Fill every yellow placeholder: co-authors, department, e-mail, ORCID, repository URL, reviewer consent, acknowledgments, funding.
+2. Decide whether the P2-vs-resolution comparison belongs in the title (optional).
+3. Choose the journal. Its template, word limits and required statements (for example conflict of interest, author contributions, abstract length) apply after that. The abstract has 261 words; some journals limit it to 250.
+4. Keep the "Eng." honorific or remove it, according to the journal.
+
+---
+
+## 5. Second review round (2026-12-07)
+
+The revision was first written to `MASTER_MANUSCRIPT_rev2.docx` while the original was open in Word. After the author closed it, the revision was rebuilt as `MASTER_MANUSCRIPT.docx` (identical content) and the rev2 copy was removed. The file is now saved in Word 2013+ format, so it no longer opens in "Compatibility Mode". Audit result: 35/35 (`WORD_AUDIT_REPORT.md`). New facts were derived from saved evidence only: `tools/summarize_manuscript_facts.py` writes `06_results/manuscript_facts_20261207/`.
+
+| Comment | Action | Where |
+|---|---|---|
+| 1. Sample 150–200 more pairs in the cos < 0.70 stratum | **Not done.** It would be a new human-review stage, which the author's standing instruction rules out unless the author decides otherwise. Planning arithmetic only, not a result: if 150 / 200 more pairs in that stratum contained no confirmed pair, the simultaneous bound would fall from 11.3% to 4.2% / 3.8%. Adding 100 more low-texture pairs on top would bring it to 2.6% | Author decision |
+| 2. "Re-Benchmarking" vs. evidence | **Not changed.** The title was approved by the author. The suggested alternative ("Leakage-Aware Reconstruction and Benchmarking of Small-UAV Detection") is offered for decision | Author decision |
+| 3. Native resolution not stated | Added: 1920×1080 for 7,397 images (78.3%), 1280×720 for 1,782 (18.9%), 272 others (197 sizes); long side ≥ 1,280 px for 97.6%. Downsampling factors at 960 / 1280 px. One sentence in the Discussion | §3.6, §7.1 |
+| 4. Reviewer independence | Added a "Reviewers" paragraph with the documented facts: Reviewer A is a friend of the author and worked on the author's computer; both reviewers got the same written guide, a 20–30 s per pair target and a no-discussion instruction. Undocumented facts are placeholders: Reviewer B's identity, training, payment, knowledge of the hypothesis, the author's absence during Reviewer A's session | §4.3 |
+| 5. Reviewer A dominates the unresolved cases | Added the per-reviewer weighted rates: A 5.6% (bound 20.2%), B 0.02% (bound 11.3%). They coincide with the conservative and primary definitions because all 30 unresolved pairs are A-only. Described as consistent with a threshold difference | §6.4 |
+| Minor: 2.48 vs 2.49, 2.84 vs 2.85 | **No error.** The unrounded differences are 2.4841 and 2.8438 pp; the reviewer subtracted rounded means. Added a sentence that differences are computed from unrounded values | §6 intro |
+| Minor: drop "Eng." | **Kept.** The manuscript is journal-neutral and the author approved "Eng.". Remove it when an IEEE venue is chosen | Open item 4 |
+| Minor: verify refs [6], [7] | Verified on arXiv on 2026-12-07: 2603.25218 (SDD-YOLO, submitted 26 Mar 2026) and 2607.12681 (MambaPSA, submitted 14 Jul 2026). Titles and author lists match | References |
+| Minor: qualitative figure | **Not done.** The image licence is not stated by the dataset source (documented earlier) | — |
+| Minor: placeholders | Still open. Now also covers reviewer background, training, payment and hypothesis awareness | Author |
+
+### Author decisions on the second round (2026-12-07)
+
+- **Title:** keep the approved title, "Leakage-Aware Re-Benchmarking of Small-UAV Detection: Scene-Grouped Dataset Reconstruction and Blinded Boundary Audit".
+- **Extra sampling of the cos < 0.70 stratum:** declined. There will be no further human review. The bounds stay at 11.3% (primary) and 20.2% (conservative), and the manuscript explains them as driven by the sparsely sampled low-risk stratum (§6.4, §8).
