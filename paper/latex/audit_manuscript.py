@@ -33,6 +33,10 @@ def check(name, ok, detail=""):
     results.append((name, bool(ok), detail))
 
 
+def abstract_text():
+    return re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", TEX, re.S).group(1)
+
+
 def has(s):
     return s in FLAT
 
@@ -268,6 +272,31 @@ check("unresolved candidate pairs 336 (90.3%) / 323", has(f"{n336} ({100 * n336 
 check("Val-only standardized recall valid draws", has(f"{int(con[('val_only_linked - unlinked', 'recall_size_standardised')]['valid_draws']):,} draws"))
 check("Fig. 1 contains '1,398 original-Test images'", "1,398 original-Test images" in FIGFLAT)
 check("10,000 draws, stratified", has("stratified by category (10,000 draws)"))
+
+# ---- 7c. Design coverage and unequal compute (2026-12-11) ----
+ratio = {arm: st.mean(r["gflops_fused"] for r in cx if r["arm"] == arm) / base for arm in arm_lab}
+r1280, rp2 = ratio["E0_1280"], ratio["E1_P2_960"]
+check("compute ratios in text match complexity.json",
+      has(f"1280\\,px input and the P2 head used {r1280:.2f}$\\times$ and {rp2:.2f}$\\times$")
+      and has(f"E0@1280 needs {r1280:.2f}$\\times$ and E1-P2@960 {rp2:.2f}$\\times$"), f"{r1280:.2f} / {rp2:.2f}")
+LIMIT = ("The experimental design is not fully factorial. The P2 variant was evaluated only at 960\\,px; therefore, "
+         "interactions between detection-head design and input resolution were not investigated. Furthermore, the evaluated "
+         "configurations differ in computational cost, preventing conclusions about their relative effectiveness under matched computational budgets.")
+check("factorial/compute limitation present (verbatim)", has(LIMIT))
+FUTURE = ("Future work should investigate a full factorial design combining standard and P2 detection heads at multiple input "
+          "resolutions, together with compute-matched comparisons, additional training seeds, and an independently defined evaluation protocol.")
+check("future-work direction present (verbatim)", has(FUTURE))
+QUAL = "Under the shared training recipe and the evaluated computational budgets, E0@1280"
+check("qualified E0@1280 wording in contribution and Discussion (2x)", FLAT.count(QUAL) == 2, str(FLAT.count(QUAL)))
+check("qualified wording in Conclusion", has("under the shared training recipe and the evaluated computational budgets, E0@1280 (YOLO26-s at 1280\\,px)"))
+check("abstract states differing compute", "whose computational costs differ" in abstract_text())
+for bad in ("helped more than an extra", "improved accuracy more than the P2", "more than adding a P2 head",
+            "Head or Pixels", "pixels beat", "instead of a P2", "no need for P2", "replaces the P2",
+            "at equal cost, the", "interaction between the P2 head and input resolution was measured"):
+    check(f"unqualified resolution-vs-P2 phrase absent: {bad}", bad.lower() not in FLAT.lower())
+
+n_ineff = FLAT.count("P2 head is ineffective")
+check("'P2 head is ineffective' only in negated context", n_ineff == FLAT.count("does not establish that the P2 head is ineffective"), str(n_ineff))
 
 # ---- 8. Terminology ----
 for bad in ("statistically significant", "significantly", "outperform", "real-time", "long-range", "proves", "state-of-the-art"):

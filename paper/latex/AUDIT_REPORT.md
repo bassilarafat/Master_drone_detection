@@ -1,6 +1,6 @@
 # Manuscript consistency audit
 
-Checks: 211 · passed: 211 · failed: 0
+Checks: 228 · passed: 228 · failed: 0
 
 | Result | Check | Detail |
 |---|---|---|
@@ -198,6 +198,23 @@ Checks: 211 · passed: 211 · failed: 0
 | PASS | Val-only standardized recall valid draws |  |
 | PASS | Fig. 1 contains '1,398 original-Test images' |  |
 | PASS | 10,000 draws, stratified |  |
+| PASS | compute ratios in text match complexity.json | 1.81 / 1.17 |
+| PASS | factorial/compute limitation present (verbatim) |  |
+| PASS | future-work direction present (verbatim) |  |
+| PASS | qualified E0@1280 wording in contribution and Discussion (2x) | 2 |
+| PASS | qualified wording in Conclusion |  |
+| PASS | abstract states differing compute |  |
+| PASS | unqualified resolution-vs-P2 phrase absent: helped more than an extra |  |
+| PASS | unqualified resolution-vs-P2 phrase absent: improved accuracy more than the P2 |  |
+| PASS | unqualified resolution-vs-P2 phrase absent: more than adding a P2 head |  |
+| PASS | unqualified resolution-vs-P2 phrase absent: Head or Pixels |  |
+| PASS | unqualified resolution-vs-P2 phrase absent: pixels beat |  |
+| PASS | unqualified resolution-vs-P2 phrase absent: instead of a P2 |  |
+| PASS | unqualified resolution-vs-P2 phrase absent: no need for P2 |  |
+| PASS | unqualified resolution-vs-P2 phrase absent: replaces the P2 |  |
+| PASS | unqualified resolution-vs-P2 phrase absent: at equal cost, the |  |
+| PASS | unqualified resolution-vs-P2 phrase absent: interaction between the P2 head and input resolution was measured |  |
+| PASS | 'P2 head is ineffective' only in negated context | 1 |
 | PASS | forbidden phrase absent: statistically significant |  |
 | PASS | forbidden phrase absent: significantly |  |
 | PASS | forbidden phrase absent: outperform |  |
@@ -212,6 +229,6 @@ Checks: 211 · passed: 211 · failed: 0
 | PASS | every bib entry is cited | uncited: [] |
 | PASS | every \ref has a \label | missing: [] |
 | PASS | every table and figure label is referenced | unreferenced: [] |
-| PASS | braces balanced | 402 vs 402 |
+| PASS | braces balanced | 403 vs 403 |
 | PASS | begin/end balanced |  |
-| PASS | abstract <= 250 words | 244 words |
+| PASS | abstract <= 250 words | 248 words |

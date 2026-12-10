@@ -1,6 +1,6 @@
 # Evidence map for `main.tex`
 
-Every number in the manuscript comes from the files below. `audit_manuscript.py` re-derives the values from these files and checks that they appear in `main.tex` (211 checks; results in `AUDIT_REPORT.md`).
+Every number in the manuscript comes from the files below. `audit_manuscript.py` re-derives the values from these files and checks that they appear in `main.tex` (228 checks; results in `AUDIT_REPORT.md`).
 
 | Manuscript part | Values | Source (repo-relative) |
 |---|---|---|
@@ -21,5 +21,6 @@ Every number in the manuscript comes from the files below. `audit_manuscript.py`
 | VI-C FP16 model-only latency | 16.90 / 16.36 ms; CUDA synchronization | `04_experiments/controlled_yolo26_resolution_v1/latency_benchmark_20261126/{latency_per_arm.csv, benchmark.py}` |
 | VI-D Weighted upper bounds | 11.3% primary, 20.2% conservative; B6 share 63.4% | `06_results/clean_v2_human_scene_review_20261204/analysis/final/weighted_bounds.json`; `tools/audit_weighted_bounds.py` |
 | 6.5.1 Historical-overlap diagnostic, Table 8, Fig. 1 diagnostic branch | 1,398 = 988 + 372 + 38 images; 598/210/357/31 scene groups; per-stratum mAP50, mAP50-95, recall, size-standardized recall; contrasts and 95% intervals (10,000 draws, seed 20261210; 5,576 valid draws for Val-only standardized recall); size mix (Tiny 41.7% vs 4.8%); 336/323 unresolved candidate pairs | `06_results/leakage_stratified_eval_20261210/{per_stratum_metrics.csv, contrasts.csv, comparability.csv, overlap_counts.json, manifest.json}`; verification `06_results/leakage_stratified_eval_verification_20261210/{verification.json, INTERPRETATION_ADDENDUM.md}`; protocol `docs/LEAKAGE_STRATIFIED_EVAL_PROTOCOL_20261210.md`; tools `tools/leakage_stratified_eval.py`, `tools/verify_leakage_stratified_eval.py` |
+| Intro, Contribution 2, §7.1, Limitations, Conclusion: design coverage and compute | Operation ratios 1.17× (E1-P2@960) and 1.81× (E0@1280) relative to E0@960; P2 evaluated only at 960 px (no P2@1280 arm); verbatim limitation and future-work sentences | `06_results/model_complexity_20261204/complexity.json` (ratios re-derived by `audit_manuscript.py` §7c); arm list in `configs/paper/E0_1280_RESOLUTION_CONTROL_V2.json` and Table 2; optional designs in `docs/OPTIONAL_FUTURE_EXPERIMENTS.md` |
 | VI-E Historical matrix | 0.720 / 0.703 / 0.724 / 0.598; 709; 1,032 | `04_experiments/evaluation/COMPARISON.md` |
 | References | 15 entries checked on Crossref/arXiv on 2026-12-06 (Clopper–Pearson not checked online); 6 added 2026-12-07 from IEEE Xplore/MDPI/PMLR/CVF/DBLP records (Anti-UAV DOI not verified) | `references.bib` |

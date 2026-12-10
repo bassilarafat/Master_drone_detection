@@ -130,3 +130,31 @@ Not changed: the title (author-approved) and `main.tex`.
 | Evidence | `06_results/leakage_stratified_eval_20261210/` (run) and `06_results/leakage_stratified_eval_verification_20261210/` (17/17 read-only checks, `INTERPRETATION_ADDENDUM.md`). The addendum withdraws the "bias toward zero" sentence in the protocol and run README, and discloses that the protocol was hash-recorded at execution start but not committed before the run |
 | Audits | LaTeX 211/211; Word 35/35 (8 tables); Arabic numeric parity holds, 13 table elements, 5 equations, 1 figure, 16 placeholders |
 | Test lock | The diagnostic read no Clean_v2 Test image or prediction. Verified from pool membership, execution-state flags and unchanged git history of the protected folders |
+
+## 9. Major-revision response matrix (as of 2026-12-11)
+
+This matrix collects the major concerns from the mock review (2026-12-09) and the concern about the missing factorial arm and unequal compute raised on 2026-12-11. "Addressed" means the manuscript's claims now match the evidence. It does not mean that new data were collected, unless the row says so.
+
+| # | Concern | Response | Status | Where |
+|---|---|---|---|---|
+| M1 | The paper does not show that leakage matters; inflation is not measured | Reframed: the motivation rests on the documented overlap and on the Validation–Test non-transfer (2026-12-09). Supporting within-model diagnostic added (2026-12-10). Its negative and inconclusive results are reported as found. No inflation estimate is claimed | Addressed by framing and a supporting diagnostic. **The effect size is still unmeasured** and is listed as a limitation | §1, §6.5.1, §7.4, §8 |
+| M2 | The human audit is weak but is listed as a headline contribution | The audit is merged into contribution 1 as the measurement of residual overlap. κ, speed, no adjudication and the bounds are disclosed. Extra sampling was declined by the author (2026-12-07) | Addressed by disclosure. Not strengthened by new review | §4, §6.4, §8 |
+| M3 | Limited scope: one dataset, one detector family, backbone-only initialization | Limitations stated; no transfer claim | Documented as a limitation. Not addressed experimentally | §7.1, §8 |
+| M4 | n = 3 seeds | Seed SDs and scene-bootstrap intervals; no significance language | Documented as a limitation | §5.4, §8 |
+| M5 | Missing factorial arm (P2@1280) and unequal computational budgets: "more pixels beat P2" is not supported at equal cost | **Addressed through claim restriction and explicit limitation reporting, not through completion of the missing experiment.** P2@1280 was not trained (author decision, 2026-12-11) and is recorded as optional future work, with a compute-matched E0@1024 control, in `docs/OPTIONAL_FUTURE_EXPERIMENTS.md`. Superiority wording was replaced by budget-qualified wording in the Abstract, Introduction, Contribution 2, §7.1 and the Conclusion. A verbatim limitation and a future-work sentence were added. Six claims are explicitly forbidden in `docs/SCIENTIFIC_CLAIMS_STATUS.md` | Addressed (claims and limitations). **The interaction and equal-cost questions remain unanswered** | Abstract, §1, §7.1, §8, §9 |
+
+## 10. Fifth round: design coverage and unequal compute (2026-12-11)
+
+No training, inference or Test access took place. Clean_v2, the sealed protocols and all nine-run results are unchanged. All edits are in `main.tex`, and the Word builder takes them from there. The Arabic builder has matching hand-written edits.
+
+| Section | Change |
+|---|---|
+| Abstract | "Among the three tested configurations, whose computational costs differ, the 1280 px input gave the highest mean mAP50 (84.39%) and Tiny recall (71.87%) …". To stay within 250 words, "We re-examine both on DUT-Anti-UAV." was folded into the next sentence ("the original DUT-Anti-UAV splits"), and "that included" became "including". The abstract now has 249 words. No number changed |
+| Introduction | Added: the comparison is neither fully factorial nor compute-matched. P2 was evaluated only at 960 px. Cost is 1.81× (1280 px input) and 1.17× (P2) the operations of the 960 px baseline |
+| Contribution 2 | "the larger input improved accuracy more than the P2 head" was replaced by the evidence-aligned sentence ("Under the shared training recipe and the evaluated computational budgets, E0@1280 … achieved the highest observed mean mAP50 and Tiny-object recall among the three tested configurations"), followed by the not-factorial and not-compute-matched clause |
+| §7.1 | Renamed from "Head or Pixels" to "Detection Head and Input Resolution". It opens with the evidence-aligned sentence. It adds that an interval including zero does not establish that P2 is ineffective or equivalent, and it adds two structural limits (unequal cost; P2 only at 960 px, so interaction or complementarity was not tested) |
+| §8 Limitations | New bullet, "Design coverage and computational cost", containing the author-supplied limitation verbatim |
+| §9 Conclusion | The superiority sentence was replaced by the budget-qualified wording plus "this does not rank a larger input against the P2 head at equal cost". The future-work direction was added verbatim as a second paragraph |
+| Registers | `SCIENTIFIC_CLAIMS_STATUS.md`: a new row with the six forbidden claims, and the E0@1280 row extended. `OPTIONAL_FUTURE_EXPERIMENTS.md` is new. `EVIDENCE_MAP.md` has a new row and now records 228 checks |
+| Audits | `audit_manuscript.py` §7c (17 new checks) re-derives the 1.81/1.17 ratios from `complexity.json`, requires the verbatim limitation and future-work sentences, requires the qualified wording in the Contribution, Discussion and Conclusion and the compute clause in the abstract, and rejects 10 unqualified superiority phrases. LaTeX audit 228/228, Word audit 35/35. Arabic parity: the multiset of the 595 decimal and thousands-separated numbers is identical, with 13/13 table elements, 5/5 equations, 1/1 figure and 16 placeholders |
+| Arabic builder | `build_master_docx_ar.py` now accepts an optional output path, as the English builder does. The repository copy of `MASTER_MANUSCRIPT_AR.docx` could not be overwritten because the file is open in Word. The preview PDF was made from the identical scratch build |
