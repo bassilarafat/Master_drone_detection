@@ -1,6 +1,6 @@
 # Manuscript consistency audit
 
-Checks: 191 · passed: 191 · failed: 0
+Checks: 211 · passed: 211 · failed: 0
 
 | Result | Check | Detail |
 |---|---|---|
@@ -178,6 +178,26 @@ Checks: 191 · passed: 191 · failed: 0
 | PASS | 2x2 value 0.724 |  |
 | PASS | 2x2 value 0.598 |  |
 | PASS | 709 / 1,032 / 53.5% |  |
+| PASS | diagnostic verification all passed | 17/17 |
+| PASS | Table 8 row Train-linked | Train-linked & 988 & 210 & 97.79 & 71.57 & 97.30 & 97.52 & 41.7 & 0.00070 |
+| PASS | Table 8 row No known overlap | No known overlap & 372 & 357 & 97.59 & 78.86 & 97.88 & 98.18 & 4.8 & 0.01628 |
+| PASS | Table 8 row Validation-only linked | Validation-only linked & 38 & 31 & 92.72 & 74.83 & 94.74 & 93.88 & 7.9 & 0.01375 |
+| PASS | Table 8 row All evaluated | All evaluated & 1,398 & 598 & 97.58 & 73.44 & 97.39 & 97.37 & 30.9 & 0.00216 |
+| PASS | Table 8 contrast Train-linked $-$ no known | +0.21 [$-$1.41, +1.73] / $-$7.29 [$-$10.99, $-$3.88] / $-$0.58 [$-$2.25, +1.28] / $-$0.67 [$-$2.21, +1.00] |
+| PASS | Table 8 contrast Validation-only $-$ no known | $-$4.87 [$-$15.74, +2.63] / $-$4.03 [$-$13.80, +4.48] / $-$3.14 [$-$11.63, +2.67] / $-$4.30 [$-$14.23, +2.38] |
+| PASS | text contrast recall_Small | +0.12\pp{} [$-$3.42, +4.09] |
+| PASS | text contrast recall_Medium | +0.07\pp{} [$-$2.11, +2.31] |
+| PASS | text contrast tiny_recall | $-$2.64\pp{} [$-$4.27, $-$1.19] |
+| PASS | text pool-level mAP50 contrast |  |
+| PASS | Tiny objects in no-known-overlap category (18) |  |
+| PASS | Tiny shares 41.7% vs 4.8% |  |
+| PASS | median area ratios |  |
+| PASS | pool split 1,032 / 366 and 263 excluded |  |
+| PASS | category counts reconcile to 1,398 |  |
+| PASS | unresolved candidate pairs 336 (90.3%) / 323 |  |
+| PASS | Val-only standardized recall valid draws |  |
+| PASS | Fig. 1 contains '1,398 original-Test images' |  |
+| PASS | 10,000 draws, stratified |  |
 | PASS | forbidden phrase absent: statistically significant |  |
 | PASS | forbidden phrase absent: significantly |  |
 | PASS | forbidden phrase absent: outperform |  |
@@ -192,6 +212,6 @@ Checks: 191 · passed: 191 · failed: 0
 | PASS | every bib entry is cited | uncited: [] |
 | PASS | every \ref has a \label | missing: [] |
 | PASS | every table and figure label is referenced | unreferenced: [] |
-| PASS | braces balanced | 325 vs 325 |
+| PASS | braces balanced | 402 vs 402 |
 | PASS | begin/end balanced |  |
-| PASS | abstract <= 250 words | 250 words |
+| PASS | abstract <= 250 words | 244 words |

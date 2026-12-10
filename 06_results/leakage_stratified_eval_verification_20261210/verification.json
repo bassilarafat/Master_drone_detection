@@ -1,0 +1,476 @@
+{
+  "created_at_utc": "2026-12-10T21:20:05.136954+00:00",
+  "run": "06_results/leakage_stratified_eval_20261210",
+  "passed": 17,
+  "total": 17,
+  "checks": [
+    {
+      "check": "run outputs match manifest hashes",
+      "passed": true,
+      "detail": "35 files; mismatches []"
+    },
+    {
+      "check": "protocol unchanged since execution start",
+      "passed": true,
+      "detail": "34f37b3c5e2b70937043ee0ed72ff1348a474e7ddebcce3dc2e15c7a75cb83ed"
+    },
+    {
+      "check": "checkpoint SHA-256 matches",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "run completed, single execution",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "predictions cover the pool exactly once",
+      "passed": true,
+      "detail": "1398"
+    },
+    {
+      "check": "stratum counts reconcile 988 + 372 + 38 = 1,398",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "per-stratum metrics recomputed from predictions.jsonl",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "contrasts.csv deltas equal unrounded recomputed differences",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "comparability.csv recomputed from saved targets",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "three-category definition is in the protocol executed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no confirmed cross-split pair involves an unlinked image",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "no CONFIRMED candidate pair links an unlinked image to original Train/Val",
+      "passed": true,
+      "detail": "{'train:UNCERTAIN_COLOCATE': 2584, 'val:UNCERTAIN_COLOCATE': 1330, 'train:ALLOCATION_PATH': 24693, 'val:ALLOCATION_PATH': 13201, 'val:NO_CONFIRMED_LINK': 8745, 'train:NO_CONFIRMED_LINK': 17455}"
+    },
+    {
+      "check": "pool contains no Clean_v2 Test image",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "saved records carry only Clean_v2 Train/Val membership",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "execution_state declares no Test access and no retraining",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "protected Test evidence folders unchanged in git",
+      "passed": true,
+      "detail": "clean"
+    },
+    {
+      "check": "evaluation source references no protected Test folder",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "info": {
+    "predictions_sha256": "a9eb2055e8b2051e6246cc67905eecf4551ae701d2834cf6b3984f9451e95ee6",
+    "counts": {
+      "unlinked": 372,
+      "val_only_linked": 38,
+      "train_linked": 988
+    },
+    "recomputed_metrics": {
+      "pool": {
+        "mAP50": 0.9757784426489367,
+        "mAP50_95": 0.7344477155508244,
+        "recall": 0.9738700564971752,
+        "precision": 0.9670406732117812,
+        "tiny_recall": 0.9748858447488584,
+        "recall_Tiny": 0.9748858447488584,
+        "recall_Small": 0.9594594594594594,
+        "recall_Medium": 0.9894459102902374,
+        "recall_Large": 0.9876543209876543,
+        "images": 1398,
+        "GT": 1416,
+        "TP": 1379,
+        "FP": 47,
+        "FN": 37
+      },
+      "train_linked": {
+        "mAP50": 0.9779402866733107,
+        "mAP50_95": 0.715699668919506,
+        "recall": 0.973026973026973,
+        "precision": 0.9701195219123506,
+        "tiny_recall": 0.973621103117506,
+        "recall_Tiny": 0.973621103117506,
+        "recall_Small": 0.9627659574468085,
+        "recall_Medium": 0.9891304347826086,
+        "recall_Large": 1.0,
+        "images": 988,
+        "GT": 1001,
+        "TP": 974,
+        "FP": 30,
+        "FN": 27
+      },
+      "unlinked": {
+        "mAP50": 0.9758807120992831,
+        "mAP50_95": 0.7886474300209262,
+        "recall": 0.9787798408488063,
+        "precision": 0.9634464751958225,
+        "tiny_recall": 1.0,
+        "recall_Tiny": 1.0,
+        "recall_Small": 0.9615384615384616,
+        "recall_Medium": 0.9884393063583815,
+        "recall_Large": 0.9821428571428571,
+        "images": 372,
+        "GT": 377,
+        "TP": 369,
+        "FP": 14,
+        "FN": 8
+      },
+      "val_only_linked": {
+        "mAP50": 0.9272143430559263,
+        "mAP50_95": 0.7483180151180615,
+        "recall": 0.9473684210526315,
+        "precision": 0.9230769230769231,
+        "tiny_recall": 1.0,
+        "recall_Tiny": 1.0,
+        "recall_Small": 0.8333333333333334,
+        "recall_Medium": 1.0,
+        "recall_Large": 1.0,
+        "images": 38,
+        "GT": 38,
+        "TP": 36,
+        "FP": 3,
+        "FN": 2
+      }
+    },
+    "contrasts_unrounded": {
+      "train_linked - unlinked|recall": {
+        "a": 0.973026973026973,
+        "b": 0.9787798408488063,
+        "delta": -0.005752867821833263,
+        "lo": -0.022454673260603936,
+        "hi": 0.01277722682692692,
+        "valid_draws": 10000
+      },
+      "train_linked - unlinked|precision": {
+        "a": 0.9701195219123506,
+        "b": 0.9634464751958225,
+        "delta": 0.00667304671652813,
+        "lo": -0.01529866563422546,
+        "hi": 0.030489156177738445,
+        "valid_draws": 10000
+      },
+      "train_linked - unlinked|tiny_recall": {
+        "a": 0.973621103117506,
+        "b": 1.0,
+        "delta": -0.026378896882493952,
+        "lo": -0.04266741573033704,
+        "hi": -0.011932463916354165,
+        "valid_draws": 10000
+      },
+      "train_linked - unlinked|fp_per_image": {
+        "a": 0.030364372469635626,
+        "b": 0.03763440860215054,
+        "delta": -0.007270036132514913,
+        "lo": -0.03260570155854649,
+        "hi": 0.015740903580366828,
+        "valid_draws": 10000
+      },
+      "train_linked - unlinked|bg_fp_per_image": {
+        "a": 0.016194331983805668,
+        "b": 0.008064516129032258,
+        "delta": 0.00812981585477341,
+        "lo": -0.005214500094878741,
+        "hi": 0.021000143759161122,
+        "valid_draws": 10000
+      },
+      "train_linked - unlinked|mAP50": {
+        "a": 0.9779402866733105,
+        "b": 0.9758807120992831,
+        "delta": 0.0020595745740273896,
+        "lo": -0.014067881343240779,
+        "hi": 0.017323117919984428,
+        "valid_draws": 10000
+      },
+      "train_linked - unlinked|mAP50_95": {
+        "a": 0.7156996689195061,
+        "b": 0.7886474300209263,
+        "delta": -0.0729477611014202,
+        "lo": -0.1098787247444549,
+        "hi": -0.03884983059227456,
+        "valid_draws": 10000
+      },
+      "train_linked - unlinked|recall_Tiny": {
+        "a": 0.973621103117506,
+        "b": 1.0,
+        "delta": -0.026378896882493952,
+        "lo": -0.04266741573033704,
+        "hi": -0.011932463916354165,
+        "valid_draws": 10000
+      },
+      "train_linked - unlinked|recall_Small": {
+        "a": 0.9627659574468085,
+        "b": 0.9615384615384616,
+        "delta": 0.0012274959083469206,
+        "lo": -0.03416749020263566,
+        "hi": 0.04085912103122043,
+        "valid_draws": 10000
+      },
+      "train_linked - unlinked|recall_Medium": {
+        "a": 0.9891304347826086,
+        "b": 0.9884393063583815,
+        "delta": 0.0006911284242271387,
+        "lo": -0.021113643322384874,
+        "hi": 0.023121387283236983,
+        "valid_draws": 10000
+      },
+      "train_linked - unlinked|recall_Large": {
+        "a": 1.0,
+        "b": 0.9821428571428571,
+        "delta": 0.017857142857142905,
+        "lo": 0.0,
+        "hi": 0.061224489795918324,
+        "valid_draws": 10000
+      },
+      "train_linked - unlinked|recall_size_standardised": {
+        "a": 0.9751845569968007,
+        "b": 0.9818452267633035,
+        "delta": -0.006660669766502814,
+        "lo": -0.022131547621264368,
+        "hi": 0.010001104721743845,
+        "valid_draws": 10000
+      },
+      "pool - unlinked|recall": {
+        "a": 0.9738700564971752,
+        "b": 0.9787798408488063,
+        "delta": -0.004909784351631141,
+        "lo": -0.01740750849505307,
+        "hi": 0.008588748877177367,
+        "valid_draws": 10000
+      },
+      "pool - unlinked|precision": {
+        "a": 0.9670406732117812,
+        "b": 0.9634464751958225,
+        "delta": 0.0035941980159587272,
+        "lo": -0.01257113631351726,
+        "hi": 0.020783074422688296,
+        "valid_draws": 10000
+      },
+      "pool - unlinked|tiny_recall": {
+        "a": 0.9748858447488584,
+        "b": 1.0,
+        "delta": -0.02511415525114158,
+        "lo": -0.04054134683609627,
+        "hi": -0.011363636363636354,
+        "valid_draws": 10000
+      },
+      "pool - unlinked|fp_per_image": {
+        "a": 0.033619456366237484,
+        "b": 0.03763440860215054,
+        "delta": -0.004014952235913055,
+        "lo": -0.022575161531247463,
+        "hi": 0.012845294697537554,
+        "valid_draws": 10000
+      },
+      "pool - unlinked|bg_fp_per_image": {
+        "a": 0.015021459227467811,
+        "b": 0.008064516129032258,
+        "delta": 0.006956943098435553,
+        "lo": -0.002808636435993899,
+        "hi": 0.016416848354408514,
+        "valid_draws": 10000
+      },
+      "pool - unlinked|mAP50": {
+        "a": 0.975778442648936,
+        "b": 0.9758807120992831,
+        "delta": -0.00010226945034708113,
+        "lo": -0.01239712132373394,
+        "hi": 0.010897989704558414,
+        "valid_draws": 10000
+      },
+      "pool - unlinked|mAP50_95": {
+        "a": 0.7344477155508244,
+        "b": 0.7886474300209263,
+        "delta": -0.054199714470101856,
+        "lo": -0.07994360841944098,
+        "hi": -0.030170187227837857,
+        "valid_draws": 10000
+      },
+      "pool - unlinked|recall_Tiny": {
+        "a": 0.9748858447488584,
+        "b": 1.0,
+        "delta": -0.02511415525114158,
+        "lo": -0.04054134683609627,
+        "hi": -0.011363636363636354,
+        "valid_draws": 10000
+      },
+      "pool - unlinked|recall_Small": {
+        "a": 0.9594594594594594,
+        "b": 0.9615384615384616,
+        "delta": -0.0020790020790021346,
+        "lo": -0.029130535941876694,
+        "hi": 0.027929602735403118,
+        "valid_draws": 10000
+      },
+      "pool - unlinked|recall_Medium": {
+        "a": 0.9894459102902374,
+        "b": 0.9884393063583815,
+        "delta": 0.0010066039318559206,
+        "lo": -0.009983547399703854,
+        "hi": 0.01278099785839533,
+        "valid_draws": 10000
+      },
+      "pool - unlinked|recall_Large": {
+        "a": 0.9876543209876543,
+        "b": 0.9821428571428571,
+        "delta": 0.005511463844797171,
+        "lo": 0.0,
+        "hi": 0.019664545980335513,
+        "valid_draws": 10000
+      },
+      "pool - unlinked|recall_size_standardised": {
+        "a": 0.9737346622676829,
+        "b": 0.9818452267633035,
+        "delta": -0.008110564495620642,
+        "lo": -0.019473453660913655,
+        "hi": 0.0041926232591157474,
+        "valid_draws": 10000
+      },
+      "val_only_linked - unlinked|recall": {
+        "a": 0.9473684210526315,
+        "b": 0.9787798408488063,
+        "delta": -0.03141141979617479,
+        "lo": -0.11631318466212968,
+        "hi": 0.02673976000344078,
+        "valid_draws": 10000
+      },
+      "val_only_linked - unlinked|precision": {
+        "a": 0.9230769230769231,
+        "b": 0.9634464751958225,
+        "delta": -0.040369552118899366,
+        "lo": -0.12323220977345792,
+        "hi": 0.03494859142683238,
+        "valid_draws": 10000
+      },
+      "val_only_linked - unlinked|tiny_recall": {
+        "a": 1.0,
+        "b": 1.0,
+        "delta": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "valid_draws": 8798
+      },
+      "val_only_linked - unlinked|fp_per_image": {
+        "a": 0.07894736842105263,
+        "b": 0.03763440860215054,
+        "delta": 0.04131295981890209,
+        "lo": -0.03655352480417755,
+        "hi": 0.1319936645551318,
+        "valid_draws": 10000
+      },
+      "val_only_linked - unlinked|bg_fp_per_image": {
+        "a": 0.05263157894736842,
+        "b": 0.008064516129032258,
+        "delta": 0.04456706281833616,
+        "lo": -0.011020044746815214,
+        "hi": 0.11702593948604581,
+        "valid_draws": 10000
+      },
+      "val_only_linked - unlinked|mAP50": {
+        "a": 0.9272143430559274,
+        "b": 0.9758807120992831,
+        "delta": -0.04866636904335564,
+        "lo": -0.1573801750296203,
+        "hi": 0.026326813319724206,
+        "valid_draws": 10000
+      },
+      "val_only_linked - unlinked|mAP50_95": {
+        "a": 0.7483180151180622,
+        "b": 0.7886474300209263,
+        "delta": -0.040329414902864125,
+        "lo": -0.1380343712529588,
+        "hi": 0.04481587485981107,
+        "valid_draws": 10000
+      },
+      "val_only_linked - unlinked|recall_Tiny": {
+        "a": 1.0,
+        "b": 1.0,
+        "delta": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "valid_draws": 8798
+      },
+      "val_only_linked - unlinked|recall_Small": {
+        "a": 0.8333333333333334,
+        "b": 0.9615384615384616,
+        "delta": -0.1282051282051282,
+        "lo": -0.40091982388071057,
+        "hi": 0.051476926977687576,
+        "valid_draws": 10000
+      },
+      "val_only_linked - unlinked|recall_Medium": {
+        "a": 1.0,
+        "b": 0.9884393063583815,
+        "delta": 0.011560693641618491,
+        "lo": 0.0,
+        "hi": 0.02941176470588236,
+        "valid_draws": 10000
+      },
+      "val_only_linked - unlinked|recall_Large": {
+        "a": 1.0,
+        "b": 0.9821428571428571,
+        "delta": 0.017857142857142905,
+        "lo": 0.0,
+        "hi": 0.06089981447124266,
+        "valid_draws": 6382
+      },
+      "val_only_linked - unlinked|recall_size_standardised": {
+        "a": 0.9388001935171746,
+        "b": 0.9818452267633035,
+        "delta": -0.04304503324612896,
+        "lo": -0.14233821451548648,
+        "hi": 0.02381002016358763,
+        "valid_draws": 5576
+      }
+    },
+    "protocol_commits_before_verification": "none (protocol not committed before execution)",
+    "unlinked_candidate_pairs_to_original_train_val": {
+      "train:ALLOCATION_PATH": 24693,
+      "train:NO_CONFIRMED_LINK": 17455,
+      "train:UNCERTAIN_COLOCATE": 2584,
+      "val:ALLOCATION_PATH": 13201,
+      "val:NO_CONFIRMED_LINK": 8745,
+      "val:UNCERTAIN_COLOCATE": 1330
+    },
+    "unlinked_images_with_uncertain_colocate_pair_to_train_val": 336,
+    "unlinked_images_with_uncertain_colocate_pair_to_train": 323,
+    "note_on_ledger_classes": "UNCERTAIN_COLOCATE: candidate same-scene pair left unresolved by the pipeline; ALLOCATION_PATH: allocation constraint, not same-scene evidence; NO_CONFIRMED_LINK: retrieved but rejected.",
+    "protected_folders_last_commit": {
+      "06_results/DUT_Clean_v2_Test_20261128": "a90f70bb 2026-12-03T02:32:38+02:00",
+      "06_results/DUT_Clean_v2_Test_redundancy_v1": "dd21cfd8 2026-12-04T01:38:07+02:00",
+      "06_results/DUT_Clean_v2_Test_overlap_sensitivity_v1": "5e1a5285 2026-12-07T00:35:28+02:00"
+    }
+  },
+  "inference_performed": false,
+  "protected_test_files_opened": false
+}

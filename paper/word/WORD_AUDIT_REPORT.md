@@ -6,19 +6,19 @@ Checks: 35 · passed: 35 · failed: 0
 
 | Result | Check | Detail |
 |---|---|---|
-| PASS | A. LaTeX source matches evidence files (audit_manuscript.py) | 191/191 passed |
-| PASS | B1. Every numeric token of main.tex occurs at least as often in the Word text | 814 tokens, 362 distinct |
+| PASS | A. LaTeX source matches evidence files (audit_manuscript.py) | 211/211 passed |
+| PASS | B1. Every numeric token of main.tex occurs at least as often in the Word text | 981 tokens, 443 distinct |
 | PASS | B2. Fig. 1 caption numbers present | none missing |
-| PASS | B3. Every number in the TikZ figure is drawn in the Word figure | 31 tokens |
-| PASS | B4. Every source paragraph, heading and list item is present verbatim (after documented edits) | 102 units |
-| PASS | B5. Every table caption, cell and table note is present | 234 items |
+| PASS | B3. Every number in the TikZ figure is drawn in the Word figure | 33 tokens |
+| PASS | B4. Every source paragraph, heading and list item is present verbatim (after documented edits) | 107 units |
+| PASS | B5. Every table caption, cell and table note is present | 298 items |
 | PASS | B6. Fig. 1 caption present verbatim |  |
-| PASS | C1. Seven numbered data tables (Table 1-7) | 7 captions |
-| PASS | C2. Seven editable Word tables (plus equation layout tables) | 12 tables in total, 5 hold equations |
+| PASS | C1. Eight numbered data tables (Table 1-8) | 8 captions |
+| PASS | C2. Eight editable Word tables (plus equation layout tables) | 13 tables in total, 5 hold equations |
 | PASS | C3. Five editable OMML equations | 5 found |
 | PASS | C4. Equations numbered (1)-(5) in order | ['1', '2', '3', '4', '5'] |
 | PASS | C5. Figure caption 'Fig. 1.' present once |  |
-| PASS | C6. Figure embedded at publication resolution | 2965x1125 px at 15.92 cm = 473 dpi |
+| PASS | C6. Figure embedded at publication resolution | 3038x1513 px at 15.92 cm = 485 dpi |
 | PASS | C7. 21 numbered references | 21 found |
 | PASS | C8. Every reference is cited and every citation resolves | cited 21 distinct |
 | PASS | C9. References numbered in order of first citation |  |

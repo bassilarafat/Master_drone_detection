@@ -1,0 +1,41 @@
+{
+  "status": "COMPLETED",
+  "started_at_utc": "2026-12-10T20:47:36.941566+00:00",
+  "protocol": "docs/LEAKAGE_STRATIFIED_EVAL_PROTOCOL_20261210.md",
+  "protocol_sha256": "34f37b3c5e2b70937043ee0ed72ff1348a474e7ddebcce3dc2e15c7a75cb83ed",
+  "git_head": "d0d383e80a90a1cb39f78ca874db8b502dfa4c0e",
+  "checkpoint": "04_experiments/YOLO26s_baseline-5/weights/best.pt",
+  "checkpoint_sha256": "13360cdd96314739c8b22ae56161d065bf03387ad2676094e321a02643ccaf67",
+  "imgsz": 960,
+  "settings": {
+    "prediction_conf": 0.001,
+    "operating_conf": 0.25,
+    "matching_iou": 0.5,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "batch": 1,
+    "rect": false,
+    "augment": false,
+    "agnostic_nms": false,
+    "nms": true,
+    "quantize": 32,
+    "device": "0"
+  },
+  "draws": 10000,
+  "seed": 20261210,
+  "source_sha256": {
+    "tools/leakage_stratified_eval.py": "6e30a16030e850b4ecfd910ec977122950eb09b976ff27f494c66c3916663975",
+    "src/drone_detection/paper_metrics.py": "9041288b53f7b7a2d2a54bfd7f6ac15ab9594f1b58833f06b6a721f7d0e08ca9",
+    "src/drone_detection/scene_redundancy_analysis.py": "8d25a0c5531796725f8d3c03d81ee2108bd79b073d254790fd60b8a2670d32cb",
+    "src/drone_detection/clean_v2_test.py": "a0a338b9955de505adf1dfb7904f87ea13ff944bf9a63cd2093453622e586815"
+  },
+  "environment": {
+    "ultralytics": "8.4.157",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.4.6"
+  },
+  "command": "python tools/leakage_stratified_eval.py",
+  "clean_v2_test_opened": false,
+  "retraining": false,
+  "finished_at_utc": "2026-12-10T20:50:27.345127+00:00"
+}

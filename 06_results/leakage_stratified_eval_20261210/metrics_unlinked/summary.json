@@ -1,0 +1,105 @@
+{
+  "images": 372,
+  "GT": 377,
+  "TP": 369,
+  "FP": 14,
+  "FN": 8,
+  "precision": 0.9634464751958225,
+  "recall": 0.9787798408488063,
+  "F1": 0.9710526315789474,
+  "mAP50": 0.9758807120992831,
+  "mAP50_95": 0.7886474300209262,
+  "AP_by_iou": {
+    "0.50": 0.9758807120992831,
+    "0.55": 0.9743581012150007,
+    "0.60": 0.9741250500716719,
+    "0.65": 0.9709507638011101,
+    "0.70": 0.9346257867733271,
+    "0.75": 0.8804327594330139,
+    "0.80": 0.8210757981310395,
+    "0.85": 0.7187568529202002,
+    "0.90": 0.49040219533886925,
+    "0.95": 0.14586628042574623
+  },
+  "AP_by_class_and_iou": {
+    "0.50": {
+      "0": 0.9758807120992831
+    },
+    "0.55": {
+      "0": 0.9743581012150007
+    },
+    "0.60": {
+      "0": 0.9741250500716719
+    },
+    "0.65": {
+      "0": 0.9709507638011101
+    },
+    "0.70": {
+      "0": 0.9346257867733271
+    },
+    "0.75": {
+      "0": 0.8804327594330139
+    },
+    "0.80": {
+      "0": 0.8210757981310395
+    },
+    "0.85": {
+      "0": 0.7187568529202002
+    },
+    "0.90": {
+      "0": 0.49040219533886925
+    },
+    "0.95": {
+      "0": 0.14586628042574623
+    }
+  },
+  "fp_subtype_counts": {
+    "Background": 3,
+    "Localization": 10,
+    "Duplicate": 1,
+    "ClassConfusion": 0,
+    "InvalidBox": 0
+  },
+  "FP_per_image": 0.03763440860215054,
+  "recall_by_size": {
+    "Tiny": {
+      "GT": 18,
+      "TP": 18,
+      "FN": 0,
+      "recall": 1.0
+    },
+    "Small": {
+      "GT": 130,
+      "TP": 125,
+      "FN": 5,
+      "recall": 0.9615384615384616
+    },
+    "Medium": {
+      "GT": 173,
+      "TP": 171,
+      "FN": 2,
+      "recall": 0.9884393063583815
+    },
+    "Large": {
+      "GT": 56,
+      "TP": 55,
+      "FN": 1,
+      "recall": 0.9821428571428571
+    }
+  },
+  "background_only": {
+    "annotation_empty_images": 0,
+    "verified_negative_images": 0,
+    "verified_negative_images_with_fp": 0,
+    "false_positive_rate": null,
+    "annotation_empty_fp_image_rate": null,
+    "reason": "No independently verified background-only images in this evaluation set"
+  },
+  "operating_confidence": 0.25,
+  "matching_iou": 0.5,
+  "AP_prediction_floor": 0.001,
+  "AP_definition": "101-recall-point precision-envelope mean; IoU .50:.05:.95; score-ordered one-to-one matching; maxDet=300 post-NMS; not full COCO crowd/area evaluation",
+  "semantic_fp_counts": {
+    "unreviewed": 14
+  }
+}

@@ -1,0 +1,5 @@
+size,GT,TP,FN,recall
+Tiny,3,3,0,1.0
+Small,12,10,2,0.8333333333333334
+Medium,22,22,0,1.0
+Large,1,1,0,1.0

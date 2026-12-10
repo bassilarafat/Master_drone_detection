@@ -1,0 +1,4 @@
+fp_id,image,pred_id,geometric_subtype,semantic_subtype,reviewer,verified,notes
+test/00091.jpg::1,test/00091.jpg,1,Background,UNREVIEWED,,,
+test/00262.jpg::1,test/00262.jpg,1,Background,UNREVIEWED,,,
+test/01314.jpg::0,test/01314.jpg,0,Localization,UNREVIEWED,,,

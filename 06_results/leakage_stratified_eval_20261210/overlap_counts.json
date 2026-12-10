@@ -1,0 +1,35 @@
+{
+  "retained_original_test": {
+    "scene_linked_to_original_train": {
+      "n": 1201,
+      "of": 1661,
+      "pct": 72.30583985550874
+    },
+    "byte_identical_image_in_original_train": {
+      "n": 0,
+      "of": 1661,
+      "pct": 0.0
+    }
+  },
+  "pool": {
+    "scene_linked_to_original_train": {
+      "n": 988,
+      "of": 1398,
+      "pct": 70.67238912732475
+    },
+    "byte_identical_image_in_original_train": {
+      "n": 0,
+      "of": 1398,
+      "pct": 0.0
+    }
+  },
+  "context_clean_v2_test_from_provenance_only": {
+    "original_train_images_in_clean_v2_test": {
+      "n": 709,
+      "of": 1325,
+      "pct": 53.509433962264154
+    },
+    "note": "Counted from split_assignment.csv; no Clean_v2 Test image, label or prediction was opened."
+  },
+  "definition": "Scene-linked: the image's confirmed scene group (declared audit) holds an original-Train image."
+}
