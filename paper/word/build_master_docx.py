@@ -84,6 +84,39 @@ EDITS = [
     # 18. Discussion: resolution adds native detail.
     ("whereas a larger input gives every stride more pixels per object.",
      "whereas a larger input gives every stride more pixels per object. Because 97.6\\% of the images have a long side of at least 1,280\\,px, these are native pixels rather than interpolated ones."),
+    # 19. Introduction (third round, 2026-12-09): separate the leakage argument
+    # from the selection argument; the Val->Test non-transfer is within Clean_v2.
+    ("Second, when a design change is judged from a single training run, seed variation can be mistaken for an effect.",
+     "Second, a design change is usually selected on one held-out split from a single training run. Seed variation can then be mistaken for an effect, and a gain seen on the selection split may not hold on another split, even one built without leakage. The two issues call for different remedies: the first for a split that keeps scenes together, the second for several seeds and a separate split on which a selected design is confirmed."),
+    ("controlled, three-seed protocol with a single test evaluation. Fig.~\\ref{fig:pipeline} summarizes the study.",
+     "controlled, three-seed protocol with a single test evaluation. Fig.~\\ref{fig:pipeline} summarizes the study. The comparison illustrates the second issue. The P2 head's Validation gain in mAP50 was positive for all three seeds, with a scene-bootstrap interval that excluded zero, yet on the sealed Test split its mean mAP50 was lower than the baseline's and the interval included zero. The 1280\\,px input improved mAP50 and Tiny-object recall over the 960\\,px baseline on both splits, with intervals that excluded zero."),
+    ("so any cross-split comparison mixes leakage with population change (Section~\\ref{sec:hist}). Our claims concern",
+     "so any cross-split comparison mixes leakage with population change (Section~\\ref{sec:hist}). The reconstruction does not depend on such an estimate. Once training and test images are known to share scenes, test accuracy can no longer be read as accuracy in unseen scenes, whatever the size of the inflation. The Validation--Test non-transfer described above occurred within \\cleanv{}, so it is evidence about design selection, not about leakage. Our claims concern"),
+    # 20. Contributions (third round): the audit supports the split; the
+    # non-transfer finding and the recommendations become contribution 3.
+    ("The construction, its failed intermediate gates and its final gate are documented.\n\\item \\textbf{A blinded two-reviewer audit of the final split boundaries.} The audit uses stratified sampling, positive controls, exact binomial bounds and inter-reviewer agreement. It is reported without forced consensus, with a primary estimate and a conservative sensitivity analysis.",
+     "The construction, its failed intermediate gates and its final gate are documented. A blinded two-reviewer audit of the final boundaries estimates the residual overlap, using stratified sampling, positive controls, exact binomial bounds and inter-reviewer agreement. It is reported without forced consensus, with a primary estimate and a conservative sensitivity analysis."),
+    ("and accuracy is reported together with operation counts and measured latency.\n\\end{enumerate}",
+     "and accuracy is reported together with operation counts and measured latency. On this benchmark, the larger input improved accuracy more than the P2 head.\n"
+     "\\item \\textbf{A documented case of Validation--Test non-transfer, with practice recommendations.} A design gain selected on Validation did not hold on a sealed Test split built by the same protocol. We describe this case and give recommendations for building and auditing splits of video-derived detection datasets (Section~\\ref{sec:practice}).\n\\end{enumerate}"),
+    ("\\subsection{Practice Recommendations}\n",
+     "\\subsection{Practice Recommendations}\n\\label{sec:practice}\n"),
+    # 21. Abstract (third round, 2026-12-09): same framing as EDITS 19-20.
+    ("and design changes are often judged from one training run. We re-examine both practices on DUT-Anti-UAV.",
+     "and design changes are often selected on one held-out split from one training run. We re-examine both practices on DUT-Anti-UAV."),
+    ("539 exact duplicates in the original test set. We reconstruct",
+     "539 exact duplicates in the original test set, so accuracy on that test set cannot be read as accuracy in unseen scenes. We reconstruct"),
+    ("Two blinded reviewers audited 245 sampled boundary pairs and 89 positive controls, jointly confirmed 3 boundary pairs as the same scene, and disagreed on 30 more.",
+     "A blinded two-reviewer audit of 245 sampled boundary pairs, with 89 positive controls, measured the residual overlap: the reviewers jointly confirmed 3 pairs as the same scene and disagreed on 30 more."),
+    ("The P2 head raised mean Tiny-object recall from 66.90\\% to 69.38\\% but not mAP50 (81.04\\% vs.\\ 80.30\\%).",
+     "The P2 head's mAP50 gain on Validation, positive for all three seeds, did not transfer to the sealed Test split (baseline 81.04\\%, P2 80.30\\%); its mean Tiny-object recall on Test rose from 66.90\\% to 69.38\\%, but that interval included zero."),
+    ("for both gains over 960\\,px excluded zero. Both conclusions held after removing the Test scene groups linked by audited pairs.",
+     "for both gains over 960\\,px excluded zero on Validation and Test. Both Test conclusions held after removing the Test scene groups linked by audited pairs. As this case shows, a design gain selected on one split can fail on another even without leakage, so a selected design should be confirmed on a separate split."),
+    # 22. Abstract cut to 248 words (2026-12-09). Applies after EDITS 1 and 21;
+    # drops the 282,293-pair gate count and the 3/30
+    # pair counts (all still in the body). No number changed.
+    ("Small-UAV detectors are often compared on public splits whose training and test images share scenes, and design changes are often selected on one held-out split from one training run. We re-examine both practices on DUT-Anti-UAV. An audit of the original splits found 322 scene groups crossing split boundaries (8,177 images) and 539 exact duplicates in the original test set, so accuracy on that test set cannot be read as accuracy in unseen scenes. We reconstruct the dataset as \\cleanv{}, a scene-grouped split built from self-supervised retrieval and background-masked geometric verification; its automatic boundary gate passed on 282,293 cross-split pairs. A blinded two-reviewer audit of 245 sampled boundary pairs, with 89 positive controls, measured the residual overlap: the reviewers jointly confirmed 3 pairs as the same scene and disagreed on 30 more. The estimated boundary-wide same-scene rate is 0.02\\% when both reviewers must agree (simultaneous 95\\% upper bound 11.3\\% under stratified random sampling of scene-group pairs) and 5.6\\% when any single same-scene judgement counts (upper bound 20.2\\%). On \\cleanv{} we compare YOLO26-s at 960\\,px, the same model with a stride-4 (P2) head, and the unmodified model at 1280\\,px, with identical settings, three seeds and one hash-verified test evaluation. Only the backbone was initialized from COCO weights, so absolute accuracy is not comparable with fully pretrained detectors. The P2 head's mAP50 gain on Validation, positive for all three seeds, did not transfer to the sealed Test split (baseline 81.04\\%, P2 80.30\\%); its mean Tiny-object recall on Test rose from 66.90\\% to 69.38\\%, but that interval included zero. Increasing the input to 1280\\,px gave the highest mAP50 (84.39\\%) and Tiny recall (71.87\\%), and the 95\\% scene-bootstrap intervals for both gains over 960\\,px excluded zero on Validation and Test. Both Test conclusions held after removing the Test scene groups linked by audited pairs. As this case shows, a design gain selected on one split can fail on another even without leakage, so a selected design should be confirmed on a separate split. We release split lists, code and the full audit trail.",
+     "Small-UAV detectors are often compared on public splits whose training and test images share scenes, and design changes are often selected on one held-out split from one training run. We re-examine both on DUT-Anti-UAV. An audit of the original splits found 322 scene groups crossing split boundaries (8,177 images) and 539 exact test-set duplicates, so original test accuracy does not measure unseen scenes. We reconstruct the dataset as \\cleanv{}, a scene-grouped split built from self-supervised retrieval and background-masked geometric verification. A blinded two-reviewer audit of 245 sampled boundary pairs, with 89 positive controls, measured the residual overlap: an estimated 0.02\\% of boundary scene-group pairs when both reviewers must agree (simultaneous 95\\% upper bound 11.3\\% under stratified sampling) and 5.6\\% when either reviewer's judgement counts (upper bound 20.2\\%). On \\cleanv{} we compare YOLO26-s at 960\\,px, with an added stride-4 (P2) head, and at 1280\\,px, with identical settings, backbone-only COCO initialization, three seeds and one sealed Test evaluation. The P2 head's mAP50 gain on Validation, positive in all seeds, did not transfer to Test (baseline 81.04\\%, P2 80.30\\%), and its Tiny-recall gain (66.90\\% to 69.38\\%) had an interval that included zero. The 1280\\,px input gave the highest mAP50 (84.39\\%) and Tiny recall (71.87\\%); the 95\\% scene-bootstrap intervals for both gains over 960\\,px excluded zero on Validation and Test. Both Test conclusions held after removing audit-linked scene groups. A Validation-selected gain can thus fail on Test even without leakage. We release splits, code and the audit trail."),
     # 10. Table 4: size-stratified recall as three rows (same values, single-column layout).
     ("\\multicolumn{8}{l}{\\quad E0@960: 83.27 $\\pm$ 0.66 / 85.42 $\\pm$ 1.38 / 85.42 $\\pm$ 3.25;\\quad E1-P2@960: 83.76 $\\pm$ 1.53 / 82.99 $\\pm$ 2.87 / 83.85 $\\pm$ 3.25;\\quad E0@1280: 85.78 $\\pm$ 1.67 / 83.16 $\\pm$ 3.39 / 82.81 $\\pm$ 4.69} \\\\",
      "E0@960 & \\multicolumn{7}{l}{83.27 $\\pm$ 0.66 / 85.42 $\\pm$ 1.38 / 85.42 $\\pm$ 3.25} \\\\\n"
@@ -414,6 +447,42 @@ def equation(doc, n: int):
     right.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     right.add_run(f"({n})")
     return t
+
+
+_ORDER = {
+    "pPr": "pStyle keepNext keepLines pageBreakBefore framePr widowControl numPr suppressLineNumbers pBdr shd tabs "
+           "suppressAutoHyphens kinsoku wordWrap overflowPunct topLinePunct autoSpaceDE autoSpaceDN bidi adjustRightInd "
+           "snapToGrid spacing ind contextualSpacing mirrorIndents suppressOverlap jc textDirection textAlignment "
+           "textboxTightWrap outlineLvl divId cnfStyle rPr sectPr pPrChange",
+    "rPr": "rStyle rFonts b bCs i iCs caps smallCaps strike dstrike outline shadow emboss imprint noProof snapToGrid "
+           "vanish webHidden color spacing w kern position sz szCs highlight u effect bdr shd fitText vertAlign rtl cs "
+           "em lang eastAsianLayout specVanish oMath",
+    "tblPr": "tblStyle tblpPr tblOverlap bidiVisual tblStyleRowBandSize tblStyleColBandSize tblW jc tblCellSpacing "
+             "tblInd tblBorders shd tblLayout tblCellMar tblLook tblCaption tblDescription",
+    "tcPr": "cnfStyle tcW gridSpan hMerge vMerge tcBorders shd noWrap tcMar textDirection tcFitText vAlign hideMark",
+    "sectPr": "headerReference footerReference footnotePr endnotePr type pgSz pgMar paperSrc pgBorders lnNumType "
+              "pgNumType cols formProt vAlign noEndnote titlePg textDirection bidi rtlGutter docGrid printerSettings "
+              "sectPrChange",
+}
+
+
+def normalize_order(root) -> None:
+    """Sort the children of property elements into the order the OOXML schema requires."""
+    for tag, seq in _ORDER.items():
+        rank = {qn("w:" + n): i for i, n in enumerate(seq.split())}
+        for el in root.iter(qn("w:" + tag)):
+            kids = list(el)
+            # property children are singletons (except header/footer references): keep the last one
+            last = {}
+            for k in kids:
+                key = k.tag if k.tag not in (qn("w:headerReference"), qn("w:footerReference")) else id(k)
+                last[key] = k
+            keep = [k for k in kids if last.get(k.tag, k) is k or k.tag in (qn("w:headerReference"), qn("w:footerReference"))]
+            keep.sort(key=lambda k: rank.get(k.tag, len(rank)))
+            for k in kids:
+                el.remove(k)
+            for k in keep:
+                el.append(k)
 
 
 def cell_border(cell, **edges):
@@ -830,6 +899,8 @@ def main():
     for k, val in (("w:name", "compatibilityMode"), ("w:uri", "http://schemas.microsoft.com/office/word"), ("w:val", "15")):
         cs.set(qn(k), val)
     compat.append(cs)
+    for part in (doc.element, doc.styles.element, doc.sections[0].header._element, doc.sections[0].footer._element):
+        normalize_order(part)
     doc.save(OUT)
     (HERE / "citation_order.txt").write_text("\n".join(f"[{n}] {k}" for n, k in enumerate(refs.order, 1)) + "\n",
                                              encoding="utf-8")

@@ -92,3 +92,27 @@ The revision was first written to `MASTER_MANUSCRIPT_rev2.docx` while the origin
 
 - **Title:** keep the approved title, "Leakage-Aware Re-Benchmarking of Small-UAV Detection: Scene-Grouped Dataset Reconstruction and Blinded Boundary Audit".
 - **Extra sampling of the cos < 0.70 stratum:** declined. There will be no further human review. The bounds stay at 11.3% (primary) and 20.2% (conservative), and the manuscript explains them as driven by the sparsely sampled low-risk stratum (§6.4, §8).
+
+## 6. Arabic version (2026-12-07)
+
+`MASTER_MANUSCRIPT_AR.docx` (built by `build_master_docx_ar.py`, preview `MASTER_MANUSCRIPT_AR_preview.pdf`) is a faithful Arabic translation of `MASTER_MANUSCRIPT.docx` for the author and supervisor. It is not a submission file.
+
+- The text is right to left. Technical names, metric names, the figure labels and the reference list stay in English. The 5 equations, the 7 data tables and the figure are reused unchanged.
+- Numeric parity with the English docx: the same 608 decimal or thousands-separated numbers, as an identical multiset. The table, equation and figure counts are also identical.
+- The same 16 author-detail placeholders remain, marked "[يُستكمل: …]" ("to be completed") and highlighted.
+- No new analysis, data or evidence was used.
+
+## 7. Third round: Introduction and contributions (2026-12-09)
+
+Reason: a mock review flagged that the paper motivates the reconstruction by leakage but does not measure its effect (Major 1). The response is framing only. No new experiment, analysis, number or Test access was involved. The changes are `EDITS` 19–20 in `build_master_docx.py`; `main.tex` is unchanged. Audit: 35/35.
+
+| Where | Change |
+|---|---|
+| §1, paragraph 2 | The two benchmark issues are separated. Leakage calls for a scene-grouped split. Single-split, single-run selection calls for several seeds and a separate confirmation split |
+| §1, paragraph 3 | Results preview: the P2 head's Validation mAP50 gain (3/3 seeds, interval excludes 0) did not hold on Test (mean lower, interval includes 0); 1280 px improved mAP50 and Tiny recall over 960 px on both splits (intervals exclude 0). Values as in Tables T4 and T6 |
+| §1, paragraph 4 | The reconstruction does not depend on an inflation estimate: shared scenes alone stop test accuracy from being read as accuracy in unseen scenes. The Validation–Test non-transfer happened within Clean_v2, so it is stated as evidence about design selection, **not** about leakage |
+| Contributions | The audit is merged into contribution 1 as the estimate of residual overlap. Contribution 2 states the head-vs-pixels result. New contribution 3: the documented Validation–Test non-transfer, with the practice recommendations (§7.4, new label `sec:practice`) |
+| Abstract (`EDITS` 21) | Same framing. Design changes are "selected on one held-out split"; the original test set "cannot be read as accuracy in unseen scenes"; the audit "measured the residual overlap"; the P2 Validation mAP50 gain "did not transfer" to Test (baseline 81.04%, P2 80.30%), and its Tiny-recall interval included zero; the 1280 px gains excluded zero "on Validation and Test"; closing sentence: a selected design should be confirmed on a separate split. No new number. Then cut to **248 words** (`EDITS` 22, whole-abstract replacement after EDITS 1 and 21). Dropped from the abstract only (still in the body): the 282,293-pair gate count and the 3 confirmed / 30 disputed pair counts. The 89 positive controls stay, because the audit requires every `main.tex` number in the Word text. "Under stratified random sampling of scene-group pairs" is shortened to "under stratified sampling". No number changed. Audit 35/35 |
+| Arabic version | `build_master_docx_ar.py` updated with the same Introduction, contributions and the 248-word abstract, and `MASTER_MANUSCRIPT_AR.docx` rebuilt. Numeric parity with the English docx holds (same multiset, counted per paragraph). Tables 12/12 elements, equations 5/5, figure 1/1, placeholders 16. `MASTER_MANUSCRIPT_AR_preview.pdf` was not regenerated |
+
+Not changed: the title (author-approved) and `main.tex`.
