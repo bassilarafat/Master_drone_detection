@@ -231,4 +231,4 @@ Checks: 228 · passed: 228 · failed: 0
 | PASS | every table and figure label is referenced | unreferenced: [] |
 | PASS | braces balanced | 403 vs 403 |
 | PASS | begin/end balanced |  |
-| PASS | abstract <= 250 words | 248 words |
+| PASS | abstract <= 250 words | 250 words |

@@ -7,7 +7,7 @@ Checks: 35 · passed: 35 · failed: 0
 | Result | Check | Detail |
 |---|---|---|
 | PASS | A. LaTeX source matches evidence files (audit_manuscript.py) | 228/228 passed |
-| PASS | B1. Every numeric token of main.tex occurs at least as often in the Word text | 1010 tokens, 443 distinct |
+| PASS | B1. Every numeric token of main.tex occurs at least as often in the Word text | 1014 tokens, 443 distinct |
 | PASS | B2. Fig. 1 caption numbers present | none missing |
 | PASS | B3. Every number in the TikZ figure is drawn in the Word figure | 33 tokens |
 | PASS | B4. Every source paragraph, heading and list item is present verbatim (after documented edits) | 109 units |
