@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "experiment_id": "followup_p2t_leakage_20261215",
+  "status": "APPROVED_BY_AUTHOR_2026-12-15_SEALED_BY_LOCK",
+  "protocol": "docs/FOLLOWUP_P2T_LEAKAGE_INJECTION_PROTOCOL_20261215.md",
+  "seeds": [
+    17,
+    42,
+    123
+  ],
+  "partition_seed": 20261215,
+  "bootstrap": {
+    "seed": 20261204,
+    "draws": 2000,
+    "unit": "Validation scene_group_id of E; paired across runs; seeds averaged within draw",
+    "seed_note": "20261204 is the bootstrap seed of the original study (src/drone_detection/test_scene_bootstrap.py)"
+  },
+  "levels": [
+    0,
+    20,
+    40,
+    60,
+    80
+  ],
+  "arms": {
+    "E0_960": {
+      "base_arm": "E0",
+      "architecture": "E0",
+      "model": {
+        "path": "configs/paper/yolo26s-paper.yaml",
+        "sha256": "24b6925090d73b76224ae873b6511417e5b04ad80b5ead0bbef9babb04c888f5"
+      },
+      "imgsz": 960,
+      "level0_source": "04_experiments/controlled_yolo26_v3/E0_Y26"
+    },
+    "E1_P2_960": {
+      "base_arm": "E1",
+      "architecture": "E1",
+      "model": {
+        "path": "configs/paper/yolo26s-p2-paper.yaml",
+        "sha256": "6ebc72da238348a5a6dfd1702b42e93deea9c2970bd28c292ec72d09dbe2671d"
+      },
+      "imgsz": 960,
+      "level0_source": "04_experiments/controlled_yolo26_v3/E1_Y26_P2"
+    },
+    "E4_P2T_960": {
+      "base_arm": "E0",
+      "architecture": "E4",
+      "model": {
+        "path": "configs/paper/yolo26s-p2tconv-paper.yaml",
+        "sha256": "ffaea8537dbca4f5352c232624985af5cccc1e93ad39a40b2302ded7528d8c37"
+      },
+      "imgsz": 960,
+      "level0_source": "new (part A)"
+    },
+    "E0_1024": {
+      "base_arm": "E0",
+      "architecture": "E0",
+      "model": {
+        "path": "configs/paper/yolo26s-paper.yaml",
+        "sha256": "24b6925090d73b76224ae873b6511417e5b04ad80b5ead0bbef9babb04c888f5"
+      },
+      "imgsz": 1024,
+      "level0_source": "new (part A)"
+    },
+    "E0_1280": {
+      "base_arm": "E0",
+      "architecture": "E0",
+      "model": {
+        "path": "configs/paper/yolo26s-paper.yaml",
+        "sha256": "24b6925090d73b76224ae873b6511417e5b04ad80b5ead0bbef9babb04c888f5"
+      },
+      "imgsz": 1280,
+      "level0_source": "04_experiments/controlled_yolo26_resolution_v1/E0_Y26_1280"
+    }
+  },
+  "plan": [
+    [
+      "E4_P2T_960",
+      0
+    ],
+    [
+      "E0_1024",
+      0
+    ],
+    [
+      "E0_960",
+      40
+    ],
+    [
+      "E1_P2_960",
+      40
+    ],
+    [
+      "E4_P2T_960",
+      40
+    ],
+    [
+      "E0_1280",
+      40
+    ],
+    [
+      "E0_960",
+      80
+    ],
+    [
+      "E1_P2_960",
+      80
+    ],
+    [
+      "E4_P2T_960",
+      80
+    ],
+    [
+      "E0_1280",
+      80
+    ],
+    [
+      "E0_960",
+      20
+    ],
+    [
+      "E0_960",
+      60
+    ]
+  ],
+  "plan_note": "Execution order: cells in the listed order, seeds 17, 42, 123 within each cell. 12 cells x 3 seeds = 36 runs (33-run recommended plan + E0@1024 at level 0). Level 0 of E0_960, E1_P2_960 and E0_1280 reuses the existing laptop runs and is not re-run.",
+  "training_images": 6299,
+  "validation_images": 1827,
+  "output_root": "04_experiments/followup_20261215",
+  "source_lock": "configs/paper/YOLO26_LAPTOP_V3_LOCK.json",
+  "source_lock_sha256": "4f9fa682607670bf3d4412ceda53b8532c3462b2e88f2aac713652182515a42d",
+  "dataset_release": {
+    "path": "02_datasets/DUT_Anti_UAV_Clean_v2",
+    "release_id": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "manifest_sha256": "ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5",
+    "freeze_sha256": "9d26198e83d537b96734c48de3220fc0c46646e15d81525d8036d6eb57c6c058",
+    "release_record": "configs/datasets/DUT_Anti_UAV_Clean_v2.release.json",
+    "release_record_sha256": "4b923ae230a4dd80b62f51b9cf2e4bc98bcb2b430392a84eaaa5513e484755a5"
+  },
+  "reference_hardware": {
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "source": "configs/paper/YOLO26_LAPTOP_V3_LOCK.json environment.gpu"
+  },
+  "hardware_parity": {
+    "applies_only_if": "any run executes on hardware other than the reference GPU",
+    "run": "E0_960 level 0 seed 17 on the new hardware",
+    "tolerance_abs_mAP50_points": 1.0,
+    "tolerance_abs_tiny_recall_points": 1.5,
+    "on_exceed": "retrain level 0 of every arm on the new hardware"
+  },
+  "memory_headroom_min_mib": 512,
+  "storage_policy": "After a run is COMPLETED and its Validation evaluation is COMPLETED, epoch checkpoints epoch0..epoch98 may be deleted by the explicit 'prune' mode, which first records their SHA-256 in pruned_checkpoints.json. last.pt, epoch99.pt and best.pt are kept. Never automatic.",
+  "evaluation_split": "val",
+  "test_inference_allowed": false,
+  "negative_mode": "none"
+}
