@@ -1,0 +1,17 @@
+{
+  "status": "SEALED",
+  "sealed_at_utc": "2026-12-15T19:04:51.205248+00:00",
+  "purpose": "Analysis addendum to the sealed follow-up protocol; fixed before any follow-up run started",
+  "follow_up_runs_existing_at_seal": 0,
+  "sha256": {
+    "docs/FOLLOWUP_P2T_LEAKAGE_ANALYSIS_ADDENDUM_20261215.md": "5432612a5d058316814573b7dbe54f98214d5c2f20165c723839a25aa5adb8b5",
+    "src/drone_detection/followup_did.py": "6d9cf0bad17cbfda1e36b7f4ac18e295b39e87df1c3d087a22661ac069bf2a71",
+    "tools/analyze_followup_did.py": "7cbece422757c8879d209d12ba65e3ca2ff023a262a791e5fa626ea93a421e9b",
+    "tests/test_followup_did.py": "c7a08956a008eba1d7cb2450dae6f6a937c7402b38ae6ca65b5104aae6a20601",
+    "src/drone_detection/scene_redundancy_analysis.py": "8d25a0c5531796725f8d3c03d81ee2108bd79b073d254790fd60b8a2670d32cb",
+    "src/drone_detection/paper_metrics.py": "9041288b53f7b7a2d2a54bfd7f6ac15ab9594f1b58833f06b6a721f7d0e08ca9",
+    "src/drone_detection/leakage_injection.py": "206a47898fd83728c3e6f8ae44abedded1152c5c18e9f2413290e5b1bb2fe4bc",
+    "configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215_LOCK.json": "ae8520760069d965448d5c8589e12ca474f7870c1c89721b78e23bd12584aff9"
+  },
+  "test_locked": true
+}
