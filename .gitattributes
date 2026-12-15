@@ -54,3 +54,13 @@
 "tools/preflight_controlled.py" -text whitespace=cr-at-eol,-blank-at-eof
 "tools/run_controlled.py" -text whitespace=cr-at-eol,-blank-at-eof
 "06_results/clean_v2_human_scene_review_20261204/**" -text whitespace=cr-at-eol,-blank-at-eof
+# Follow-up study 2026-12-15: hash-bound by configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215_LOCK.json.
+"configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215.json" -text whitespace=cr-at-eol,-blank-at-eof
+"configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215_LOCK.json" -text whitespace=cr-at-eol,-blank-at-eof
+"configs/paper/yolo26s-p2tconv-paper.yaml" -text whitespace=cr-at-eol,-blank-at-eof
+"configs/paper/followup_20261215/**" -text whitespace=cr-at-eol,-blank-at-eof
+"docs/FOLLOWUP_P2T_LEAKAGE_INJECTION_PROTOCOL_20261215.md" -text whitespace=cr-at-eol,-blank-at-eof
+"src/drone_detection/leakage_injection.py" -text whitespace=cr-at-eol,-blank-at-eof
+"tools/build_leakage_injection_sets.py" -text whitespace=cr-at-eol,-blank-at-eof
+"tools/run_followup_p2t_leakage.py" -text whitespace=cr-at-eol,-blank-at-eof
+"tests/test_followup_p2t_leakage.py" -text whitespace=cr-at-eol,-blank-at-eof
