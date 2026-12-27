@@ -56,9 +56,14 @@ def now() -> str:
 
 
 def planned_cells(config: dict, part: str = "all") -> list[tuple[str, int, int]]:
-    """Sealed order; part 'A' keeps only level-0 cells (deviation 1, 2026-12-20: Part B deferred)."""
+    """Sealed order; part 'A' keeps only level-0 cells (deviation 1, 2026-12-20: Part B deferred);
+    part 'L40' keeps only E0_960 at level 40 (deviation 2, 2026-12-27: reduced Part B)."""
     cells = [(arm, level, seed) for arm, level in config["plan"] for seed in SEEDS]
-    return [c for c in cells if c[1] == 0] if part == "A" else cells
+    if part == "A":
+        return [c for c in cells if c[1] == 0]
+    if part == "L40":
+        return [c for c in cells if (c[0], c[1]) == ("E0_960", 40)]
+    return cells
 
 
 def cell_dir(config: dict, arm: str, level: int, seed: int) -> Path:
@@ -236,8 +241,9 @@ def main() -> int:
     parser.add_argument("--rest-every-hours", type=float, default=0.0,
                         help="pause training at an epoch boundary after this many hours (0 = never)")
     parser.add_argument("--rest-minutes", type=float, default=30.0, help="length of each rest pause")
-    parser.add_argument("--part", choices=["all", "A"], default="all",
-                        help="A: level-0 cells only (Part B deferred, docs/FOLLOWUP_P2T_LEAKAGE_DEVIATION_20261220.md)")
+    parser.add_argument("--part", choices=["all", "A", "L40"], default="all",
+                        help="A: level-0 cells only (Part B deferred, docs/FOLLOWUP_P2T_LEAKAGE_DEVIATION_20261220.md); "
+                             "L40: E0_960 at level 40 only (reduced Part B, docs/FOLLOWUP_P2T_LEAKAGE_DEVIATION2_20261227.md)")
     args = parser.parse_args()
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     if args.status:

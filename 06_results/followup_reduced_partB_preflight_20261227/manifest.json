@@ -1,0 +1,34 @@
+{
+  "created_at_utc": "2026-12-27T11:22:26.075289+00:00",
+  "mode": "preflight",
+  "performance_metrics_reported": false,
+  "parent_locks": {
+    "FOLLOWUP_P2T_LEAKAGE_20261215_LOCK.json": {
+      "sha256": "ae8520760069d965448d5c8589e12ca474f7870c1c89721b78e23bd12584aff9",
+      "files_verified": 11
+    },
+    "FOLLOWUP_P2T_LEAKAGE_20261215_ANALYSIS_LOCK.json": {
+      "sha256": "5add8da0d51cb008ced7b5c63bd26e5cd55bde8df2015fa95b56b2930f883de9",
+      "files_verified": 8
+    }
+  },
+  "reduced_config_sha256": "d7452eec7cd9c0c1ec2c665d6af118d590c7c815b4271258b3b1d33bf4a910ed",
+  "injection_manifest_sha256": "def9bdfeaeef36163d07dc82bc0314cc831b981a2a75dca36d17609414c8028b",
+  "level0_runs_compatible": true,
+  "level40_runs_existing": {
+    "17": false,
+    "42": false,
+    "123": false
+  },
+  "test_read": false,
+  "split": "train/val only",
+  "outputs_sha256": {
+    "exposed_scene_groups_L40.csv": "2f1b2219ec6feaa165d5091d4e7ae198753487e45d5fa5f6167d05c9526e8f78",
+    "level0_compatibility.json": "e4311406b59f31f82e9e356051dc1b881ca96dee3c37d4ce218b5646a11e438a",
+    "overlap_report.json": "bff8cdf8304c0114a8e54c0a84193353fb4772ff2e549ca3f5286f11b360b4cf"
+  },
+  "sources": {
+    "src/drone_detection/followup_reduced.py": "00b56d99a51aef524f447264e812a323db65134ab2aa370ea223abf07a0fb61c",
+    "tools/analyze_followup_reduced.py": "a22ba24a801411563978922bd3f9e199f5a946651b6950a88cd2c0784b1a1061"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "created_at_utc": "2026-12-27T11:38:30.455358+00:00",
+  "mode": "preflight",
+  "performance_metrics_reported": false,
+  "parent_locks": {
+    "FOLLOWUP_P2T_LEAKAGE_20261215_LOCK.json": {
+      "sha256": "ae8520760069d965448d5c8589e12ca474f7870c1c89721b78e23bd12584aff9",
+      "files_verified": 11
+    },
+    "FOLLOWUP_P2T_LEAKAGE_20261215_ANALYSIS_LOCK.json": {
+      "sha256": "5add8da0d51cb008ced7b5c63bd26e5cd55bde8df2015fa95b56b2930f883de9",
+      "files_verified": 8
+    }
+  },
+  "reduced_config_sha256": "dab0814ff8e620e951eca2916f58b1d0b9e66dd71f3b7c231c7b9ac0ebf2b818",
+  "injection_manifest_sha256": "def9bdfeaeef36163d07dc82bc0314cc831b981a2a75dca36d17609414c8028b",
+  "level0_runs_compatible": true,
+  "level40_runs_existing": {
+    "17": false,
+    "42": false,
+    "123": false
+  },
+  "test_read": false,
+  "split": "train/val only",
+  "outputs_sha256": {
+    "bootstrap_pairing_self_test.json": "fa68a43f09268c5cfd5390fb3ec4c198801092e24f83a9d927cb39e4de53c52c",
+    "design_support.json": "974bd4908ba5d779a45f11b91a8c0d7f434b9939a7547cf6e54dcd3eb4f828bb",
+    "exposed_scene_groups_L40.csv": "2f1b2219ec6feaa165d5091d4e7ae198753487e45d5fa5f6167d05c9526e8f78",
+    "level0_compatibility.json": "e4311406b59f31f82e9e356051dc1b881ca96dee3c37d4ce218b5646a11e438a",
+    "overlap_report.json": "bff8cdf8304c0114a8e54c0a84193353fb4772ff2e549ca3f5286f11b360b4cf"
+  },
+  "sources": {
+    "src/drone_detection/followup_reduced.py": "d7bc324161b78e7b447c98d2e70fb8fb101617ba5b8d06bd322e79841576878d",
+    "tools/analyze_followup_reduced.py": "5676d7b7068bf6558de3bcf84a5bffca47282242b071a00ecc28d6f97f3970b0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "draws": 20,
+  "schemes": [
+    "sealed (321 groups)",
+    "stratified"
+  ],
+  "max_abs_paired_difference": 0.0,
+  "contrasts_checked": 70,
+  "seconds": 1.7,
+  "projected_seconds_for_2000_draws": 171,
+  "metric_values_recorded": false
+}

@@ -41,6 +41,12 @@ class DecideTests(unittest.TestCase):
         cells = queue.planned_cells(config, "A")
         self.assertEqual([c[:2] for c in cells], [("A", 0)] * 3 + [("B", 0)] * 3)
 
+    def test_part_l40_keeps_only_reduced_cell(self):
+        import json
+        config = json.loads((ROOT / "configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215.json").read_text(encoding="utf-8"))
+        cells = queue.planned_cells(config, "L40")
+        self.assertEqual(cells, [("E0_960", 40, 17), ("E0_960", 40, 42), ("E0_960", 40, 123)])
+
     def test_sealed_plan_part_a_has_6_runs(self):
         import json
         config = json.loads((ROOT / "configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215.json").read_text(encoding="utf-8"))

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "experiment_id": "followup_p2t_leakage_20261215_reduced_partB_20261227",
+  "status": "DRAFT_FOR_AUTHOR_REVIEW",
+  "deviation": "docs/FOLLOWUP_P2T_LEAKAGE_DEVIATION2_20261227.md",
+  "analysis_addendum": "docs/FOLLOWUP_P2T_LEAKAGE_REDUCED_ANALYSIS_ADDENDUM_20261227.md",
+  "parent": {
+    "config": "configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215.json",
+    "config_sha256": "2a99629312e6e3678fa0a628f1c92b07d25201db2f14739fa7882b285530ff5c",
+    "lock": "configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215_LOCK.json",
+    "analysis_lock": "configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215_ANALYSIS_LOCK.json",
+    "parent_files_edited": false
+  },
+  "cell": {
+    "arm": "E0_960",
+    "level": 40,
+    "sealed_plan_cell": true
+  },
+  "seeds": [
+    17,
+    42,
+    123
+  ],
+  "new_training_runs": 3,
+  "level0_source": "04_experiments/controlled_yolo26_v3/E0_Y26",
+  "level40_output": "04_experiments/followup_20261215/E0_960/L40",
+  "runner": "tools/run_followup_p2t_leakage.py (sealed, unchanged)",
+  "recipe": "sealed v3 at imgsz 960: 100 epochs, fixed epoch-100 last.pt, patience 0, batch 4 / nbs 16, AMP, MuSGD, pinned backbone transfer 0..10",
+  "subsets": [
+    "E",
+    "E_exp_40",
+    "E_unexp_40",
+    "E_unexp_multi_40"
+  ],
+  "metrics": {
+    "primary_DiD": [
+      "tiny_recall",
+      "mAP50"
+    ],
+    "secondary": [
+      "mAP50_95",
+      "precision",
+      "recall",
+      "fppi",
+      "bg_fppi",
+      "bg_fp"
+    ],
+    "no_DiD": [
+      "bg_fp"
+    ],
+    "definitions": "paper_metrics: Tiny = GT area < 1024 original pixels; operating confidence 0.25; matching IoU 0.5 one-to-one score-ordered; Background FP = unmatched prediction (conf >= 0.25) with IoU 0 to every GT; fppi = all FP per image; bg_fppi = Background FP per image; mAP 101-point, prediction floor 0.001, NMS IoU 0.7, max_det 300",
+    "sensitivity": {
+      "1_size_stratified_recall": [
+        "recall_tiny",
+        "recall_small",
+        "recall_medium",
+        "recall_large"
+      ],
+      "2_multi_image_DiD": "E_exp_40 vs E_unexp_multi_40, every metric except bg_fp; interpreted only if both strata have >= 10 groups and >= 30 Tiny GT",
+      "sparse_rule": "recall row flagged sparse if a subset it uses has < 30 GT of that size"
+    }
+  },
+  "bootstrap": {
+    "seed": 20261204,
+    "draws": 2000
+  },
+  "bootstrap_unit": "Clean_v2 Validation scene_group_id (all 321, as in the sealed analysis); the same draw for every run and subset; seeds averaged within draw; 95% percentile intervals",
+  "excluded_from_sealed_analysis": [
+    "ranking stability (B-secondary-2 gaps, rank reversals, Kendall tau): one arm only",
+    "levels 20/60/80 and arms E1_P2_960/E4_P2T_960/E0_1280"
+  ],
+  "evaluation_split": "val",
+  "test_inference_allowed": false,
+  "claim_scope": "reduced, exploratory, Validation-only; outside the current manuscript",
+  "bootstrap_schemes": {
+    "a_primary": "sealed: all 321 Validation scene groups resampled together",
+    "b_check": "stratified by exposed / unexposed multi-image / unexposed single-image groups (29 / 65 / 227)",
+    "pairing": "one weight vector per draw for every run and subset"
+  }
+}
