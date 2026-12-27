@@ -185,6 +185,7 @@ class ThermalQueue:
         if self.writer is not None:
             self.writer.writerow(dict(r.row(), phase=phase, action=action,
                                       wall_utc=datetime.now(timezone.utc).isoformat(timespec="seconds")))
+            self.handle.flush()  # every sample on disk at once: readable live, nothing lost on a hard kill
         return r
 
     def open_log(self, cell):
@@ -192,7 +193,7 @@ class ThermalQueue:
             return None
         self.log_dir.mkdir(parents=True, exist_ok=True)
         name = f"{cell[0]}_L{cell[1]}_seed{cell[2]}__{self.session}"
-        handle = (self.log_dir / f"{name}.csv").open("a", newline="", encoding="utf-8")
+        handle = self.handle = (self.log_dir / f"{name}.csv").open("a", newline="", encoding="utf-8")
         fields = list(Reading(t=0, gpu_c=None).row()) + ["phase", "action", "wall_utc"]
         self.writer = csv.DictWriter(handle, fieldnames=fields)
         if handle.tell() == 0:
