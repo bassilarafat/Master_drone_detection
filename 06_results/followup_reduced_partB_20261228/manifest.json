@@ -1,0 +1,24 @@
+{
+  "created_at_utc": "2026-12-28T16:34:08.543392+00:00",
+  "mode": "analyze",
+  "draws": 2000,
+  "bootstrap_seed": 20261204,
+  "bootstrap_unit": "Clean_v2 Validation scene_group_id (321); paired; seeds averaged within draw",
+  "bootstrap_schemes": {
+    "ci95_*": "sealed: all 321 groups resampled together",
+    "ci95_*_stratified": "within strata exposed/unexposed_multi_image/unexposed_single_image"
+  },
+  "seconds": 61.0,
+  "reduced_lock_sha256": "925a70e6d46371a36f55f1baba82e8332d93f2929cfc4922123af03fd8e0a9f5",
+  "reduced_lock_sealed_at_utc": "2026-12-27T11:41:20.061685+00:00",
+  "outputs_sha256": {
+    "design_support.json": "7cf1b897fdad72f542cadd60eb4a79f611e68719116066ff6cfb1eb205726b94",
+    "estimates.csv": "d7ab52da814872cb564db478d63b5c9f35cb534b058210e1ca2757c43ca00629",
+    "per_run_metrics.csv": "34f3c25efefe1435b5dc0446d43c08a121e91a21f7a92c1be487e38ba71c2c49",
+    "per_seed_paired.csv": "906366883045c75beabd22f2fdc530f09448a9f001ca0b278747b9d9107d513b",
+    "run_audit.json": "98a4ad07ebfe526c4818ebd92847078fda7cd2d16a6dc02ffc8903ee7f5f69b2"
+  },
+  "test_read": false,
+  "split": "val",
+  "wording": "Reduced, exploratory, Validation-only. Descriptive 95% percentile intervals; no significance language."
+}
