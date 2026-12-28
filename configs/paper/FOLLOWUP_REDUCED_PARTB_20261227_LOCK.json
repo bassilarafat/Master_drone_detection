@@ -1,0 +1,28 @@
+{
+  "status": "SEALED",
+  "sealed_at_utc": "2026-12-27T11:41:20.061685+00:00",
+  "purpose": "Reduced Part B (Deviation 2): E0_960 @ L40, seeds 17/42/123; pre-registered reduced analysis",
+  "level40_runs_existing_at_seal": 0,
+  "parent_locks": {
+    "FOLLOWUP_P2T_LEAKAGE_20261215_LOCK.json": {
+      "sha256": "ae8520760069d965448d5c8589e12ca474f7870c1c89721b78e23bd12584aff9",
+      "files_verified": 11
+    },
+    "FOLLOWUP_P2T_LEAKAGE_20261215_ANALYSIS_LOCK.json": {
+      "sha256": "5add8da0d51cb008ced7b5c63bd26e5cd55bde8df2015fa95b56b2930f883de9",
+      "files_verified": 8
+    }
+  },
+  "sha256": {
+    "configs/paper/FOLLOWUP_REDUCED_PARTB_20261227.json": "dab0814ff8e620e951eca2916f58b1d0b9e66dd71f3b7c231c7b9ac0ebf2b818",
+    "docs/FOLLOWUP_P2T_LEAKAGE_DEVIATION2_20261227.md": "ea52404500388bfb0132d8577724e35e81eb78c9cf3533b896f6c832f34c31df",
+    "docs/FOLLOWUP_P2T_LEAKAGE_REDUCED_ANALYSIS_ADDENDUM_20261227.md": "308b7eb943a4e9afce11cad27a91e8f686bfb378fa9ee336f01a97e0d6faf7df",
+    "src/drone_detection/followup_reduced.py": "d7bc324161b78e7b447c98d2e70fb8fb101617ba5b8d06bd322e79841576878d",
+    "tools/analyze_followup_reduced.py": "5676d7b7068bf6558de3bcf84a5bffca47282242b071a00ecc28d6f97f3970b0",
+    "tests/test_followup_reduced.py": "4ff0b7a048b4741271d95ce7797d9b5fe5bee2003ba3abd8606d8b2a65ce8e04",
+    "tools/verify_sealed_bytes.py": "18b373e1249c18680e40f7e6c463a983a2b09c77d6623911e89bb72d889d9eb9",
+    "configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215_LOCK.json": "ae8520760069d965448d5c8589e12ca474f7870c1c89721b78e23bd12584aff9",
+    "configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215_ANALYSIS_LOCK.json": "5add8da0d51cb008ced7b5c63bd26e5cd55bde8df2015fa95b56b2930f883de9"
+  },
+  "test_locked": true
+}

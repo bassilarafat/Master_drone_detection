@@ -10,6 +10,7 @@
   proc/.style={box, fill=blue!7},
   audit/.style={box, fill=orange!12},
   eval/.style={box, fill=green!8},
+  diag/.style={box, fill=violet!8, dashed},
   arr/.style={-{Stealth[length=2.2mm]}, thick},
   darr/.style={-{Stealth[length=2.2mm]}, thick, dashed},
   lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt}
@@ -27,6 +28,9 @@
 \node[eval]  (test)  at (4.6,-3.3)  {\textbf{Sealed Test}\\[2pt] one hash-verified campaign\\ 9 epoch-100 checkpoints\\ scene-bootstrap intervals};
 \node[audit] (human) at (0,-3.3)    {\textbf{Blinded human audit}\\[2pt] 334 pairs, 2 reviewers\\ 3 confirmed, 30 unresolved\\ rate 0.02\% (95\% UB 11.3\%)};
 
+% ---- Row 3: separate diagnostic branch (never touches the sealed Test split) ----
+\node[diag]  (diag)  at (13.8,-6.9) {\textbf{Historical diagnostic}\\[2pt] original-split model, seed 0\\ 1,398 original-Test images\\ in Clean\_v2 Train/Val\\ no Test access};
+
 % ---- Arrows ----
 \draw[arr] (dut) -- (v1);
 \draw[arr] (v1) -- (scene);
@@ -35,7 +39,8 @@
 \draw[arr] (split) -- (train);
 \draw[arr] (train) -- (test);
 \draw[darr] (split.south) -- ++(0,-0.5) -| node[lab, pos=0.25, below=1pt] {audits boundaries} (human.south);
+\draw[darr] ([xshift=1.1cm]split.south) -- node[lab, right=1pt] {selects pool} ([xshift=1.1cm]diag.north);
 \end{tikzpicture}}
-\caption{Study pipeline. The original release was de-duplicated (Clean\_v1) and audited for cross-split scene sharing, which motivated the scene-grouped reconstruction (Clean\_v2). The bottom row reads from right to left: the controlled arms were trained on Clean\_v2 Train, compared on Validation, and evaluated once on the sealed Test split. Independently, the Clean\_v2 boundaries were audited by two blinded human reviewers (dashed arrow). The audit rate is the estimated boundary-wide same-scene rate under the primary (both reviewers) and conservative (either reviewer) definitions.}
+\caption{Study pipeline. The original release was de-duplicated (Clean\_v1) and audited for cross-split scene sharing, which motivated the scene-grouped reconstruction (Clean\_v2). The bottom row reads from right to left: the controlled arms were trained on Clean\_v2 Train, compared on Validation, and evaluated once on the sealed Test split. Independently, the Clean\_v2 boundaries were audited by two blinded human reviewers (dashed arrow). The audit rate is the estimated boundary-wide same-scene rate under the primary (both reviewers) and conservative (either reviewer) definitions. A separate diagnostic branch (bottom right) evaluates the historical original-split checkpoint on original-Test images that Clean\_v2 places in Train or Validation; it never accesses the sealed Test split.}
 \label{fig:pipeline}
 \end{figure*}

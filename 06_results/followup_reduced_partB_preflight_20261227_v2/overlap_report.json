@@ -1,0 +1,187 @@
+{
+  "level": 40,
+  "arm": "E0_960",
+  "train_images": {
+    "L0": 6299,
+    "L40": 6299
+  },
+  "evaluation_images": {
+    "E": 1046,
+    "E_exp": 343,
+    "E_unexp": 703,
+    "E_exp_share": 0.3279158699808795
+  },
+  "scene_groups": {
+    "validation": 321,
+    "multi_image_validation": 94,
+    "exposed": 29,
+    "exposed_share_of_validation": 0.09034267912772585,
+    "exposed_share_of_multi_image": 0.30851063829787234,
+    "E_groups_exposed": 29,
+    "E_groups_unexposed": 292
+  },
+  "injected": {
+    "donor_images": 330,
+    "removed_train_images": 330,
+    "donor_share_of_training": 0.05238926813779965
+  },
+  "evaluation_objects": {
+    "E": {
+      "tiny": 355,
+      "small": 442,
+      "medium": 194,
+      "large": 84,
+      "objects": 1075,
+      "images": 1046,
+      "images_with_tiny": 355,
+      "negative_images": 0
+    },
+    "E_exp": {
+      "tiny": 146,
+      "small": 169,
+      "medium": 27,
+      "large": 6,
+      "objects": 348,
+      "images": 343,
+      "images_with_tiny": 146,
+      "negative_images": 0
+    },
+    "E_unexp": {
+      "tiny": 209,
+      "small": 273,
+      "medium": 167,
+      "large": 78,
+      "objects": 727,
+      "images": 703,
+      "images_with_tiny": 209,
+      "negative_images": 0
+    }
+  },
+  "donor_vs_removed": {
+    "donors": {
+      "tiny": 146,
+      "small": 155,
+      "medium": 28,
+      "large": 4,
+      "objects": 333,
+      "images": 330,
+      "images_with_tiny": 146,
+      "negative_images": 0
+    },
+    "removed": {
+      "tiny": 175,
+      "small": 99,
+      "medium": 46,
+      "large": 11,
+      "objects": 331,
+      "images": 330,
+      "images_with_tiny": 175,
+      "negative_images": 0
+    },
+    "net_change_in_training": {
+      "tiny": -29,
+      "small": 56,
+      "medium": -18,
+      "large": -7,
+      "objects": 2,
+      "images_with_tiny": -29,
+      "negative_images": 0
+    }
+  },
+  "training_objects": {
+    "L0": {
+      "tiny": 3344,
+      "small": 2082,
+      "medium": 671,
+      "large": 220,
+      "objects": 6317,
+      "images": 6299,
+      "images_with_tiny": 3341,
+      "negative_images": 1
+    },
+    "L40": {
+      "tiny": 3315,
+      "small": 2138,
+      "medium": 653,
+      "large": 213,
+      "objects": 6319,
+      "images": 6299,
+      "images_with_tiny": 3312,
+      "negative_images": 1
+    },
+    "relative_change": {
+      "tiny": -0.008672248803827751,
+      "small": 0.026897214217098942,
+      "medium": -0.026825633383010434,
+      "large": -0.031818181818181815,
+      "objects": 0.00031660598385309483
+    }
+  },
+  "exact_duplicates": {
+    "E_in_training_L0": 0,
+    "E_in_training_Lp": 0,
+    "E_in_donor_pool": 0
+  },
+  "near_duplicates_cls": {
+    "descriptor": "DINOv2 ViT-B/14 CLS, L2-normalized (Clean_v2 release embeddings)",
+    "rows_read": 7675,
+    "test_rows_read": 0,
+    "E_exp": {
+      "clean_L0": {
+        "median": 0.5661059021949768,
+        "p90": 0.7280189990997314,
+        "max": 0.7523239850997925,
+        "share_ge_0.85": 0.0,
+        "share_ge_0.94": 0.0,
+        "share_ge_0.97": 0.0
+      },
+      "leaky_L40": {
+        "median": 0.9915579557418823,
+        "p90": 0.9984526634216309,
+        "max": 0.9999984502792358,
+        "share_ge_0.85": 0.9300291545189504,
+        "share_ge_0.94": 0.8629737609329446,
+        "share_ge_0.97": 0.7725947521865889
+      },
+      "images_whose_max_cosine_increased": 343
+    },
+    "E_unexp": {
+      "clean_L0": {
+        "median": 0.6112496852874756,
+        "p90": 0.7311862111091614,
+        "max": 0.8492133021354675,
+        "share_ge_0.85": 0.0,
+        "share_ge_0.94": 0.0,
+        "share_ge_0.97": 0.0
+      },
+      "leaky_L40": {
+        "median": 0.6298251152038574,
+        "p90": 0.7649269104003906,
+        "max": 0.8718649744987488,
+        "share_ge_0.85": 0.002844950213371266,
+        "share_ge_0.94": 0.0,
+        "share_ge_0.97": 0.0
+      },
+      "images_whose_max_cosine_increased": 156
+    },
+    "E": {
+      "clean_L0": {
+        "median": 0.6068308353424072,
+        "p90": 0.7301665544509888,
+        "max": 0.8492133021354675,
+        "share_ge_0.85": 0.0,
+        "share_ge_0.94": 0.0,
+        "share_ge_0.97": 0.0
+      },
+      "leaky_L40": {
+        "median": 0.687444269657135,
+        "p90": 0.9964994192123413,
+        "max": 0.9999984502792358,
+        "share_ge_0.85": 0.3068833652007648,
+        "share_ge_0.94": 0.2829827915869981,
+        "share_ge_0.97": 0.25334608030592737
+      },
+      "images_whose_max_cosine_increased": 499
+    }
+  }
+}

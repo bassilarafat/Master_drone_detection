@@ -1,0 +1,50 @@
+[
+  {
+    "run": "D:\\master\\Master_Drone_Detection\\04_experiments\\controlled_yolo26_v3\\E0_Y26\\seed_17",
+    "level": 0,
+    "seed": 17,
+    "train_images": 6299,
+    "epochs": 100,
+    "last_pt_sha256": "731439097963251e71df1c5d326fd0ff169d7c3741902556713fbf2e8267a798",
+    "predictions_sha256": "baa7ccc306d425d4452d053e9660fe58fd05479b2c5a403aa8350ce7a6d0974b",
+    "compatible": true,
+    "problems": [],
+    "predictions_rederived_match_summary": true,
+    "validation_records": 1827,
+    "model_architecture_sha256": "24b6925090d73b76224ae873b6511417e5b04ad80b5ead0bbef9babb04c888f5",
+    "initialization_donor_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+    "dataset_release": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5"
+  },
+  {
+    "run": "D:\\master\\Master_Drone_Detection\\04_experiments\\controlled_yolo26_v3\\E0_Y26\\seed_42",
+    "level": 0,
+    "seed": 42,
+    "train_images": 6299,
+    "epochs": 100,
+    "last_pt_sha256": "6ec091fc66b0edd4fe9327aa21e86a86f391b02bc858920e68d17bfa938c4313",
+    "predictions_sha256": "62a45a118e934cfd6f225e6e0a907a2717600f1ef4d94f04180125b0ce675c9a",
+    "compatible": true,
+    "problems": [],
+    "predictions_rederived_match_summary": true,
+    "validation_records": 1827,
+    "model_architecture_sha256": "24b6925090d73b76224ae873b6511417e5b04ad80b5ead0bbef9babb04c888f5",
+    "initialization_donor_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+    "dataset_release": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5"
+  },
+  {
+    "run": "D:\\master\\Master_Drone_Detection\\04_experiments\\controlled_yolo26_v3\\E0_Y26\\seed_123",
+    "level": 0,
+    "seed": 123,
+    "train_images": 6299,
+    "epochs": 100,
+    "last_pt_sha256": "1290dde2bb1871eba30f133d3d4500af08fac5cbd169aa7dfd6c6b833257d3b7",
+    "predictions_sha256": "aa6ec5bc600fcf45da84023b76e10347ecb5f995d086e13f95740651c8e76f26",
+    "compatible": true,
+    "problems": [],
+    "predictions_rederived_match_summary": true,
+    "validation_records": 1827,
+    "model_architecture_sha256": "24b6925090d73b76224ae873b6511417e5b04ad80b5ead0bbef9babb04c888f5",
+    "initialization_donor_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+    "dataset_release": "DUT_Anti_UAV_Clean_v2@ad46c518a7953ca3bafeeaa6d475cebe8fb196706cc078aa70b10d7e67a1a1d5"
+  }
+]

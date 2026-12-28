@@ -1,0 +1,111 @@
+{
+  "created_utc": "2026-12-07T01:09:34+00:00",
+  "script": "tools/inventory_external_antiuav.py",
+  "source": "02_datasets/antiuav_rgpt",
+  "channel": "visible",
+  "size_bins": "Tiny<1024, Small<9216, Medium<65536, Large>=65536 px^2 (box area)",
+  "python": "3.11.0",
+  "opencv": "5.0.0",
+  "splits": {
+    "train": {
+      "sequences": 160,
+      "prefix_groups_first_two_tokens": 27,
+      "resolutions": {
+        "1920x1080": 160
+      },
+      "fps": {
+        "20.0": 160
+      },
+      "json_frames": 149528,
+      "video_frames_header": 149528,
+      "sequences_frame_count_mismatch": 0,
+      "exist_frames": 142192,
+      "absent_frames": 7336,
+      "exist_but_missing_box": 0,
+      "nonpositive_box": 86,
+      "boxes_by_size": {
+        "Tiny": 2309,
+        "Small": 97580,
+        "Medium": 42204,
+        "Large": 13
+      },
+      "missing_video": 0,
+      "missing_json": 0
+    },
+    "val": {
+      "sequences": 67,
+      "prefix_groups_first_two_tokens": 26,
+      "resolutions": {
+        "1920x1080": 67
+      },
+      "fps": {
+        "20.0": 67
+      },
+      "json_frames": 61999,
+      "video_frames_header": 61999,
+      "sequences_frame_count_mismatch": 0,
+      "exist_frames": 58302,
+      "absent_frames": 3697,
+      "exist_but_missing_box": 0,
+      "nonpositive_box": 40,
+      "boxes_by_size": {
+        "Tiny": 173,
+        "Small": 38028,
+        "Medium": 20061,
+        "Large": 0
+      },
+      "missing_video": 0,
+      "missing_json": 0
+    },
+    "test": {
+      "sequences": 91,
+      "prefix_groups_first_two_tokens": 10,
+      "resolutions": {
+        "1920x1080": 91
+      },
+      "fps": {
+        "20.0": 91
+      },
+      "json_frames": 85374,
+      "video_frames_header": 85374,
+      "sequences_frame_count_mismatch": 0,
+      "exist_frames": 79724,
+      "absent_frames": 5650,
+      "exist_but_missing_box": 0,
+      "nonpositive_box": 25,
+      "boxes_by_size": {
+        "Tiny": 837,
+        "Small": 45135,
+        "Medium": 33727,
+        "Large": 0
+      },
+      "missing_video": 0,
+      "missing_json": 0
+    },
+    "all": {
+      "sequences": 318,
+      "prefix_groups_first_two_tokens": 37,
+      "resolutions": {
+        "1920x1080": 318
+      },
+      "fps": {
+        "20.0": 318
+      },
+      "json_frames": 296901,
+      "video_frames_header": 296901,
+      "sequences_frame_count_mismatch": 0,
+      "exist_frames": 280218,
+      "absent_frames": 16683,
+      "exist_but_missing_box": 0,
+      "nonpositive_box": 151,
+      "boxes_by_size": {
+        "Tiny": 3319,
+        "Small": 180743,
+        "Medium": 95992,
+        "Large": 13
+      },
+      "missing_video": 0,
+      "missing_json": 0
+    }
+  }
+}

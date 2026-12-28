@@ -19,7 +19,7 @@ W, H = 4.6, 3.0  # box size (layout units)
 DX = 6.2  # column pitch
 DY = 4.3  # row pitch
 LS = 0.44  # line step inside a box
-COL = {"data": "#efefef", "proc": "#e6eefb", "audit": "#fdeedb", "eval": "#e3f3e3"}
+COL = {"data": "#efefef", "proc": "#e6eefb", "audit": "#fdeedb", "eval": "#e3f3e3", "diag": "#f1eaf8"}
 
 boxes = {
     "dut": (0.0, 0.0, "data", ["Original DUT-Anti-UAV"],
@@ -41,18 +41,21 @@ boxes = {
     "human": (0.0, -DY, "audit", ["Blinded human audit"],
               ["334 pairs, 2 reviewers", "3 confirmed,", "30 unresolved", "rate 0.02%",
                "(95% UB 11.3%)"]),
+    "diag": (3 * DX, -2 * DY, "diag", ["Historical diagnostic"],
+             ["original-split model, seed 0", "1,398 original-Test images", "in Clean_v2 Train/Val",
+              "no Test access"]),
 }
 
-fig, ax = plt.subplots(figsize=(6.3, 3.0))
+fig, ax = plt.subplots(figsize=(6.3, 4.3))
 ax.set_xlim(-W / 2 - 0.1, 3 * DX + W / 2 + 0.1)
-ax.set_ylim(-DY - H / 2 - 1.3, H / 2 + 0.1)
+ax.set_ylim(-2 * DY - H / 2 - 0.1, H / 2 + 0.1)
 ax.set_aspect("equal")
 ax.axis("off")
 
 for x, y, kind, title, lines in boxes.values():
     ax.add_patch(FancyBboxPatch((x - W / 2, y - H / 2), W, H,
                                 boxstyle="round,pad=0,rounding_size=0.12",
-                                fc=COL[kind], ec="black", lw=0.7))
+                                fc=COL[kind], ec="black", lw=0.7, ls="--" if kind == "diag" else "-"))
     rows = [(t, True) for t in title] + [(t, False) for t in lines]
     yy = y + (LS * (len(rows) - 1) + 0.1) / 2
     for i, (t, bold) in enumerate(rows):
@@ -89,6 +92,10 @@ yb = -DY - H / 2 - 0.55
 ax.plot([3 * DX, 3 * DX, 0.0], [-DY - H / 2, yb, yb], ls="--", lw=0.8, color="black")
 arrow((0.0, yb), (0.0, -DY - H / 2), dashed=True)
 ax.text(1.5 * DX, yb - 0.1, "audits boundaries", ha="center", va="top", fontsize=5.2, style="italic")
+
+# separate diagnostic branch: right of the dashed audit path, so the two never cross
+arrow((3 * DX + 1.2, -DY - H / 2), (3 * DX + 1.2, -2 * DY + H / 2), dashed=True)
+ax.text(3 * DX + 1.35, -1.5 * DY, "selects pool", ha="left", va="center", fontsize=5.2, style="italic")
 
 fig.savefig(OUT, dpi=600, bbox_inches="tight", pad_inches=0.03)
 print(OUT)

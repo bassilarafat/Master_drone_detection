@@ -1,0 +1,68 @@
+[
+  {
+    "run": "D:\\master\\Master_Drone_Detection\\04_experiments\\controlled_yolo26_v3\\E0_Y26\\seed_17",
+    "level": 0,
+    "seed": 17,
+    "train_images": 6299,
+    "epochs": 100,
+    "last_pt_sha256": "731439097963251e71df1c5d326fd0ff169d7c3741902556713fbf2e8267a798",
+    "predictions_sha256": "baa7ccc306d425d4452d053e9660fe58fd05479b2c5a403aa8350ce7a6d0974b",
+    "compatible": true,
+    "problems": []
+  },
+  {
+    "run": "D:\\master\\Master_Drone_Detection\\04_experiments\\controlled_yolo26_v3\\E0_Y26\\seed_42",
+    "level": 0,
+    "seed": 42,
+    "train_images": 6299,
+    "epochs": 100,
+    "last_pt_sha256": "6ec091fc66b0edd4fe9327aa21e86a86f391b02bc858920e68d17bfa938c4313",
+    "predictions_sha256": "62a45a118e934cfd6f225e6e0a907a2717600f1ef4d94f04180125b0ce675c9a",
+    "compatible": true,
+    "problems": []
+  },
+  {
+    "run": "D:\\master\\Master_Drone_Detection\\04_experiments\\controlled_yolo26_v3\\E0_Y26\\seed_123",
+    "level": 0,
+    "seed": 123,
+    "train_images": 6299,
+    "epochs": 100,
+    "last_pt_sha256": "1290dde2bb1871eba30f133d3d4500af08fac5cbd169aa7dfd6c6b833257d3b7",
+    "predictions_sha256": "aa6ec5bc600fcf45da84023b76e10347ecb5f995d086e13f95740651c8e76f26",
+    "compatible": true,
+    "problems": []
+  },
+  {
+    "run": "D:\\master\\Master_Drone_Detection\\04_experiments\\followup_20261215\\E0_960\\L40\\seed_17",
+    "level": 40,
+    "seed": 17,
+    "train_images": 6299,
+    "epochs": 100,
+    "last_pt_sha256": "f1ad6f97b58dc50f30281ad07f36c3fc72d26abe55bfe79de9cbcd29ec28356c",
+    "predictions_sha256": "3ea4c4f71b26ff87ced20372d4d4b5024d4de8ef964e05737f0e159eb4faf581",
+    "compatible": true,
+    "problems": []
+  },
+  {
+    "run": "D:\\master\\Master_Drone_Detection\\04_experiments\\followup_20261215\\E0_960\\L40\\seed_42",
+    "level": 40,
+    "seed": 42,
+    "train_images": 6299,
+    "epochs": 100,
+    "last_pt_sha256": "f3b6d100b835d923d6b0fb83480c473ded781185c459374448c2c89dfbbf81de",
+    "predictions_sha256": "5b8fb67a426641061d8b0b70bbf8e2ecd8d6be44c5c2e91e03023b0dc588f044",
+    "compatible": true,
+    "problems": []
+  },
+  {
+    "run": "D:\\master\\Master_Drone_Detection\\04_experiments\\followup_20261215\\E0_960\\L40\\seed_123",
+    "level": 40,
+    "seed": 123,
+    "train_images": 6299,
+    "epochs": 100,
+    "last_pt_sha256": "d4d2d5f00f5b84890b8c9876dcc327405880a23b1c522e8471b3b0462c24baa5",
+    "predictions_sha256": "920ad66527e0ef05217a25c7c2d7a3462020c91667ce7f661c69fd6f5e742f26",
+    "compatible": true,
+    "problems": []
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "E": {
+    "groups": 321,
+    "images": 1046,
+    "gt_tiny": 355,
+    "gt_small": 442,
+    "gt_medium": 194,
+    "gt_large": 84
+  },
+  "E_exp_40": {
+    "groups": 29,
+    "images": 343,
+    "gt_tiny": 146,
+    "gt_small": 169,
+    "gt_medium": 27,
+    "gt_large": 6
+  },
+  "E_unexp_40": {
+    "groups": 292,
+    "images": 703,
+    "gt_tiny": 209,
+    "gt_small": 273,
+    "gt_medium": 167,
+    "gt_large": 78
+  },
+  "E_unexp_multi_40": {
+    "groups": 65,
+    "images": 476,
+    "gt_tiny": 208,
+    "gt_small": 192,
+    "gt_medium": 74,
+    "gt_large": 10
+  },
+  "multi_image_DiD_sufficient": true,
+  "strata_groups": {
+    "exposed": 29,
+    "unexposed_multi_image": 65,
+    "unexposed_single_image": 227
+  }
+}

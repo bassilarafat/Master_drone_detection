@@ -41,82 +41,12 @@ LINEBREAK = "\x0b"
 NB = "\u00a0"
 
 # ---------------------------------------------------------------------------
-# Editorial changes applied to the LaTeX source text before conversion.
-# Each old string must occur exactly once.  PH{...} marks a placeholder.
+# Word-only edits applied to main.tex before conversion. Since 2026-12-10 every content edit
+# (former EDITS 1-9 and 15-22, listed in REVISION_NOTES.md) lives in main.tex itself;
+# placeholders are written there as "[PLACEHOLDER: ...]" and highlighted here.
+# Each old string must occur exactly once.
 # ---------------------------------------------------------------------------
 EDITS = [
-    # 1. Abstract: qualify the audit bound by its sampling design.
-    ("when both reviewers must agree (simultaneous 95\\% upper bound 11.3\\%)",
-     "when both reviewers must agree (simultaneous 95\\% upper bound 11.3\\% under stratified random sampling of scene-group pairs)"),
-    # 2. Single Test evaluation: state the bootstrap's resampling assumption.
-    ("and seed variation is reported separately as a standard deviation.",
-     "and seed variation is reported separately as a standard deviation. The bootstrap treats the Test scene groups as independent, exchangeable resampling units; it does not model seed variation or dependence between scene groups, including the audit-linked groups analysed next."),
-    # 3. Results: point to the sampling assumptions.
-    ("Their simultaneous 95\\% upper bounds are 11.3\\% and 20.2\\%.",
-     "Under the sampling assumptions of Section~\\ref{sec:audit}, their simultaneous 95\\% upper bounds are 11.3\\% and 20.2\\%."),
-    # 4. Table 7 caption.
-    ("UB: one-sided 95\\% exact upper bound on the confirmed rate.",
-     "UB: one-sided 95\\% exact upper bound on the confirmed rate, assuming simple random sampling of units within the stratum."),
-    # 5. Limitations, audit design.
-    ("Inclusion probabilities are approximate because 164 units were skipped to avoid image reuse.",
-     "Inclusion probabilities are approximate because 164 units were skipped to avoid image reuse. All sampling bounds assume simple random sampling of units within strata and treat the reviewers' labels as the outcome without modelling reviewer error (Section~\\ref{sec:audit})."),
-    # 6. Conclusion: estimand and assumptions.
-    ("(an estimated 0.02\\% of boundary pairs, simultaneous 95\\% upper bound 11.3\\%), and 5.6\\% (upper bound 20.2\\%) when unresolved judgements are counted.",
-     "(an estimated 0.02\\% of boundary scene-group pairs, simultaneous 95\\% upper bound 11.3\\%), and 5.6\\% (upper bound 20.2\\%) when unresolved judgements are counted. These bounds hold under the sampling assumptions stated in Section~\\ref{sec:audit}."),
-    # 7. Author block: placeholders.
-    ("\\thanks{Corresponding author: B.~M.~M.~Arafat. [Contact e-mail and further author fields pending confirmation.]}",
-     "\\thanks{Corresponding author: B.~M.~M.~Arafat. PH{corresponding e-mail address}}"),
-    # 8. Data availability: follows the release decision of commit a87ec14d.
-    ("Split file lists, construction code, gate reports, the human-audit protocol, reviewer decision files and analysis scripts will be released with the paper. [Repository URL pending.]",
-     "Split file lists, construction code, gate reports, the human-audit protocol, the sampling and analysis scripts, the review tool and the aggregate audit results will be released with the paper at PH{repository URL}. Individual reviewer decision files will be released only if both reviewers consent PH{consent status}. Review packages containing dataset images are not released."),
-    # 9. Acknowledgment: placeholders.
-    ("The author thanks the two independent reviewers who performed the blinded scene audit. [Further acknowledgments and funding information pending.]",
-     "The author thanks the two independent reviewers who performed the blinded scene audit. PH{confirm that both reviewers agree to be acknowledged, anonymously or by name} PH{further acknowledgments}"),
-    # 15. Native image resolution (06_results/manuscript_facts_20261207/facts.json).
-    ("Image and annotation bytes are unchanged from Clean\\_v1.",
-     "Image and annotation bytes are unchanged from Clean\\_v1. Native resolution is 1920$\\times$1080 for 7,397 images (78.3\\%) and 1280$\\times$720 for 1,782 (18.9\\%); the other 272 images (2.9\\%) have 197 different sizes. The long side is at least 1,280\\,px for 97.6\\% of the images. At an input size of 960\\,px the dominant 1920$\\times$1080 frames are therefore downsampled by a factor of 2, and at 1280\\,px by a factor of 1.5, while 1280$\\times$720 frames are used at native size."),
-    # 16. Rounding of paired differences.
-    ("Paired differences are computed within seed.",
-     "Paired differences are computed within seed from unrounded values, so they can differ by 0.01\\pp{} from differences of the rounded means in the tables."),
-    # 17. Per-reviewer rates (06_results/manuscript_facts_20261207/facts.json).
-    ("so this bound overstates leakage.",
-     "so this bound overstates leakage. Because Reviewer~A labelled every unresolved pair as the same scene, each reviewer's own weighted rate coincides with one definition: 5.6\\% for Reviewer~A (simultaneous upper bound 20.2\\%) and 0.02\\% for Reviewer~B (11.3\\%), under the same sampling assumptions. This pattern is consistent with a systematic difference in the reviewers' thresholds for \\emph{same scene} rather than random disagreement, and the two single-reviewer rates bracket the estimate."),
-    # 18. Discussion: resolution adds native detail.
-    ("whereas a larger input gives every stride more pixels per object.",
-     "whereas a larger input gives every stride more pixels per object. Because 97.6\\% of the images have a long side of at least 1,280\\,px, these are native pixels rather than interpolated ones."),
-    # 19. Introduction (third round, 2026-12-09): separate the leakage argument
-    # from the selection argument; the Val->Test non-transfer is within Clean_v2.
-    ("Second, when a design change is judged from a single training run, seed variation can be mistaken for an effect.",
-     "Second, a design change is usually selected on one held-out split from a single training run. Seed variation can then be mistaken for an effect, and a gain seen on the selection split may not hold on another split, even one built without leakage. The two issues call for different remedies: the first for a split that keeps scenes together, the second for several seeds and a separate split on which a selected design is confirmed."),
-    ("controlled, three-seed protocol with a single test evaluation. Fig.~\\ref{fig:pipeline} summarizes the study.",
-     "controlled, three-seed protocol with a single test evaluation. Fig.~\\ref{fig:pipeline} summarizes the study. The comparison illustrates the second issue. The P2 head's Validation gain in mAP50 was positive for all three seeds, with a scene-bootstrap interval that excluded zero, yet on the sealed Test split its mean mAP50 was lower than the baseline's and the interval included zero. The 1280\\,px input improved mAP50 and Tiny-object recall over the 960\\,px baseline on both splits, with intervals that excluded zero."),
-    ("so any cross-split comparison mixes leakage with population change (Section~\\ref{sec:hist}). Our claims concern",
-     "so any cross-split comparison mixes leakage with population change (Section~\\ref{sec:hist}). The reconstruction does not depend on such an estimate. Once training and test images are known to share scenes, test accuracy can no longer be read as accuracy in unseen scenes, whatever the size of the inflation. The Validation--Test non-transfer described above occurred within \\cleanv{}, so it is evidence about design selection, not about leakage. Our claims concern"),
-    # 20. Contributions (third round): the audit supports the split; the
-    # non-transfer finding and the recommendations become contribution 3.
-    ("The construction, its failed intermediate gates and its final gate are documented.\n\\item \\textbf{A blinded two-reviewer audit of the final split boundaries.} The audit uses stratified sampling, positive controls, exact binomial bounds and inter-reviewer agreement. It is reported without forced consensus, with a primary estimate and a conservative sensitivity analysis.",
-     "The construction, its failed intermediate gates and its final gate are documented. A blinded two-reviewer audit of the final boundaries estimates the residual overlap, using stratified sampling, positive controls, exact binomial bounds and inter-reviewer agreement. It is reported without forced consensus, with a primary estimate and a conservative sensitivity analysis."),
-    ("and accuracy is reported together with operation counts and measured latency.\n\\end{enumerate}",
-     "and accuracy is reported together with operation counts and measured latency. On this benchmark, the larger input improved accuracy more than the P2 head.\n"
-     "\\item \\textbf{A documented case of Validation--Test non-transfer, with practice recommendations.} A design gain selected on Validation did not hold on a sealed Test split built by the same protocol. We describe this case and give recommendations for building and auditing splits of video-derived detection datasets (Section~\\ref{sec:practice}).\n\\end{enumerate}"),
-    ("\\subsection{Practice Recommendations}\n",
-     "\\subsection{Practice Recommendations}\n\\label{sec:practice}\n"),
-    # 21. Abstract (third round, 2026-12-09): same framing as EDITS 19-20.
-    ("and design changes are often judged from one training run. We re-examine both practices on DUT-Anti-UAV.",
-     "and design changes are often selected on one held-out split from one training run. We re-examine both practices on DUT-Anti-UAV."),
-    ("539 exact duplicates in the original test set. We reconstruct",
-     "539 exact duplicates in the original test set, so accuracy on that test set cannot be read as accuracy in unseen scenes. We reconstruct"),
-    ("Two blinded reviewers audited 245 sampled boundary pairs and 89 positive controls, jointly confirmed 3 boundary pairs as the same scene, and disagreed on 30 more.",
-     "A blinded two-reviewer audit of 245 sampled boundary pairs, with 89 positive controls, measured the residual overlap: the reviewers jointly confirmed 3 pairs as the same scene and disagreed on 30 more."),
-    ("The P2 head raised mean Tiny-object recall from 66.90\\% to 69.38\\% but not mAP50 (81.04\\% vs.\\ 80.30\\%).",
-     "The P2 head's mAP50 gain on Validation, positive for all three seeds, did not transfer to the sealed Test split (baseline 81.04\\%, P2 80.30\\%); its mean Tiny-object recall on Test rose from 66.90\\% to 69.38\\%, but that interval included zero."),
-    ("for both gains over 960\\,px excluded zero. Both conclusions held after removing the Test scene groups linked by audited pairs.",
-     "for both gains over 960\\,px excluded zero on Validation and Test. Both Test conclusions held after removing the Test scene groups linked by audited pairs. As this case shows, a design gain selected on one split can fail on another even without leakage, so a selected design should be confirmed on a separate split."),
-    # 22. Abstract cut to 248 words (2026-12-09). Applies after EDITS 1 and 21;
-    # drops the 282,293-pair gate count and the 3/30
-    # pair counts (all still in the body). No number changed.
-    ("Small-UAV detectors are often compared on public splits whose training and test images share scenes, and design changes are often selected on one held-out split from one training run. We re-examine both practices on DUT-Anti-UAV. An audit of the original splits found 322 scene groups crossing split boundaries (8,177 images) and 539 exact duplicates in the original test set, so accuracy on that test set cannot be read as accuracy in unseen scenes. We reconstruct the dataset as \\cleanv{}, a scene-grouped split built from self-supervised retrieval and background-masked geometric verification; its automatic boundary gate passed on 282,293 cross-split pairs. A blinded two-reviewer audit of 245 sampled boundary pairs, with 89 positive controls, measured the residual overlap: the reviewers jointly confirmed 3 pairs as the same scene and disagreed on 30 more. The estimated boundary-wide same-scene rate is 0.02\\% when both reviewers must agree (simultaneous 95\\% upper bound 11.3\\% under stratified random sampling of scene-group pairs) and 5.6\\% when any single same-scene judgement counts (upper bound 20.2\\%). On \\cleanv{} we compare YOLO26-s at 960\\,px, the same model with a stride-4 (P2) head, and the unmodified model at 1280\\,px, with identical settings, three seeds and one hash-verified test evaluation. Only the backbone was initialized from COCO weights, so absolute accuracy is not comparable with fully pretrained detectors. The P2 head's mAP50 gain on Validation, positive for all three seeds, did not transfer to the sealed Test split (baseline 81.04\\%, P2 80.30\\%); its mean Tiny-object recall on Test rose from 66.90\\% to 69.38\\%, but that interval included zero. Increasing the input to 1280\\,px gave the highest mAP50 (84.39\\%) and Tiny recall (71.87\\%), and the 95\\% scene-bootstrap intervals for both gains over 960\\,px excluded zero on Validation and Test. Both Test conclusions held after removing the Test scene groups linked by audited pairs. As this case shows, a design gain selected on one split can fail on another even without leakage, so a selected design should be confirmed on a separate split. We release split lists, code and the full audit trail.",
-     "Small-UAV detectors are often compared on public splits whose training and test images share scenes, and design changes are often selected on one held-out split from one training run. We re-examine both on DUT-Anti-UAV. An audit of the original splits found 322 scene groups crossing split boundaries (8,177 images) and 539 exact test-set duplicates, so original test accuracy does not measure unseen scenes. We reconstruct the dataset as \\cleanv{}, a scene-grouped split built from self-supervised retrieval and background-masked geometric verification. A blinded two-reviewer audit of 245 sampled boundary pairs, with 89 positive controls, measured the residual overlap: an estimated 0.02\\% of boundary scene-group pairs when both reviewers must agree (simultaneous 95\\% upper bound 11.3\\% under stratified sampling) and 5.6\\% when either reviewer's judgement counts (upper bound 20.2\\%). On \\cleanv{} we compare YOLO26-s at 960\\,px, with an added stride-4 (P2) head, and at 1280\\,px, with identical settings, backbone-only COCO initialization, three seeds and one sealed Test evaluation. The P2 head's mAP50 gain on Validation, positive in all seeds, did not transfer to Test (baseline 81.04\\%, P2 80.30\\%), and its Tiny-recall gain (66.90\\% to 69.38\\%) had an interval that included zero. The 1280\\,px input gave the highest mAP50 (84.39\\%) and Tiny recall (71.87\\%); the 95\\% scene-bootstrap intervals for both gains over 960\\,px excluded zero on Validation and Test. Both Test conclusions held after removing audit-linked scene groups. A Validation-selected gain can thus fail on Test even without leakage. We release splits, code and the audit trail."),
     # 10. Table 4: size-stratified recall as three rows (same values, single-column layout).
     ("\\multicolumn{8}{l}{\\quad E0@960: 83.27 $\\pm$ 0.66 / 85.42 $\\pm$ 1.38 / 85.42 $\\pm$ 3.25;\\quad E1-P2@960: 83.76 $\\pm$ 1.53 / 82.99 $\\pm$ 2.87 / 83.85 $\\pm$ 3.25;\\quad E0@1280: 85.78 $\\pm$ 1.67 / 83.16 $\\pm$ 3.39 / 82.81 $\\pm$ 4.69} \\\\",
      "E0@960 & \\multicolumn{7}{l}{83.27 $\\pm$ 0.66 / 85.42 $\\pm$ 1.38 / 85.42 $\\pm$ 3.25} \\\\\n"
@@ -253,6 +183,19 @@ INSERTS = {
 # ---------------------------------------------------------------------------
 # LaTeX inline conversion
 # ---------------------------------------------------------------------------
+WORD_SKIP = re.compile(r"^%<word-skip>.*?^%</word-skip>[^\n]*\n", re.S | re.M)
+
+
+def prepare_source(src: str) -> str:
+    """main.tex -> Word source: drop LaTeX-only blocks (Word builds them from INSERTS), apply the
+    Word-only EDITS and turn "[PLACEHOLDER: ...]" into highlighted placeholders."""
+    src = WORD_SKIP.sub("", src)
+    for old, new in EDITS:
+        assert src.count(old) == 1, f"edit target not unique/found: {old[:60]}"
+        src = src.replace(old, new)
+    return re.sub(r"\[PLACEHOLDER: ([^\]]*)\]", r"PH{\1}", src)
+
+
 def strip_comments(s: str) -> str:
     return "\n".join(re.sub(r"(?<!\\)%.*$", "", line) for line in s.splitlines())
 
@@ -345,7 +288,7 @@ def conv_inline(s: str, labels: dict, refs: Refs) -> str:
     s = replace_cmd(s, "texttt", lambda a: a)
     s = replace_cmd(s, "multicolumn", lambda a, b, c: c, 3)
     s = s.replace("\\footnotesize", "").replace("\\quad", " ")
-    s = s.replace("vs.\\ ", "vs. ").replace("al.\\ ", "al. ")
+    s = s.replace(".\\ ", ". ")  # inter-word space after an abbreviation (vs.\ , al.\ , Std.\ )
     s = s.replace("\\%", "%").replace("\\_", "_").replace("\\&", "&").replace("\\,", NB)
     s = s.replace("~", NB).replace("---", "\u2014").replace("--", "\u2013")
     s = re.sub(r"[ \t\n]+", " ", s)
@@ -680,9 +623,10 @@ def setup_document() -> Document:
     set_font(normal, 12)
     normal.paragraph_format.line_spacing = 1.5
     normal.paragraph_format.space_after = Pt(6)
-    for name, size, before, after in (("Heading 1", 14, 18, 6), ("Heading 2", 12, 12, 4), ("Title", 16, 0, 12)):
+    for name, size, before, after in (("Heading 1", 14, 18, 6), ("Heading 2", 12, 12, 4), ("Heading 3", 12, 10, 4),
+                                      ("Title", 16, 0, 12)):
         s = st[name]
-        set_font(s, size, bold=True, italic=False)
+        set_font(s, size, bold=name != "Heading 3", italic=name == "Heading 3")
         s.font.color.rgb = RGBColor(0, 0, 0)
         pf = s.paragraph_format
         pf.space_before, pf.space_after = Pt(before), Pt(after)
@@ -725,14 +669,17 @@ def setup_document() -> Document:
 
 
 def scan_labels(body: str) -> dict:
-    labels, s1, s2, last, tabn = {}, 0, 0, None, 0
+    labels, s1, s2, s3, last, tabn = {}, 0, 0, 0, None, 0
     for line in body.splitlines():
         line = line.strip()
         if line.startswith("\\section{"):
             s1, s2, last = s1 + 1, 0, str(s1 + 1)
         elif line.startswith("\\subsection{"):
-            s2 += 1
+            s2, s3 = s2 + 1, 0
             last = f"{s1}.{s2}"
+        elif line.startswith("\\subsubsection{"):
+            s3 += 1
+            last = f"{s1}.{s2}.{s3}"
         elif line.startswith("\\begin{table"):
             tabn += 1
             last = str(tabn)
@@ -743,10 +690,7 @@ def scan_labels(body: str) -> dict:
 
 
 def main():
-    src = (LATEX / "main.tex").read_text(encoding="utf-8")
-    for old, new in EDITS:
-        assert src.count(old) == 1, f"edit target not unique/found: {old[:60]}"
-        src = src.replace(old, new)
+    src = prepare_source((LATEX / "main.tex").read_text(encoding="utf-8"))
     src = strip_comments(src)
     figcap = re.search(r"\\caption\{(.*?)\}\n\\label\{fig:pipeline\}",
                        (LATEX / "fig_pipeline.tex").read_text(encoding="utf-8"), re.S).group(1)
@@ -780,7 +724,7 @@ def main():
     add_runs(p, f"{B}Keywords:{B} " + conv_inline(keywords, labels, refs))
 
     # ---- body ----
-    s1 = s2 = 0
+    s1 = s2 = s3 = 0
     tabn = 0
     lines = body.splitlines()
     i = 0
@@ -815,8 +759,12 @@ def main():
             doc.add_paragraph(f"{s1}.  " + conv_inline(line[9:-1], labels, refs), style="Heading 1")
         elif line.startswith("\\subsection{"):
             flush_para()
-            s2 += 1
+            s2, s3 = s2 + 1, 0
             doc.add_paragraph(f"{s1}.{s2}  " + conv_inline(line[12:-1], labels, refs), style="Heading 2")
+        elif line.startswith("\\subsubsection{"):
+            flush_para()
+            s3 += 1
+            doc.add_paragraph(f"{s1}.{s2}.{s3}  " + conv_inline(line[15:-1], labels, refs), style="Heading 3")
         elif line.startswith("\\label{"):
             pass
         elif line.startswith("\\input{fig_pipeline}"):
@@ -857,8 +805,8 @@ def main():
             tabn += 1
             label = re.search(r"\\label\{(.*?)\}", env).group(1)
             build_table(doc, env, tabn, labels, refs,
-                        font_size=8.5 if label == "tab:test" else 10,
-                        split_brackets=(label == "tab:test"),
+                        font_size=8.5 if label in ("tab:test", "tab:histstrat") else 10,
+                        split_brackets=(label in ("tab:test", "tab:histstrat")),
                         col_cm=[1.75, 2.15, 2.15, 2.0, 2.0, 2.15, 1.85, 1.85] if label == "tab:test" else None)
         elif line.startswith("\\begin{") or line.startswith("\\end{"):
             pass

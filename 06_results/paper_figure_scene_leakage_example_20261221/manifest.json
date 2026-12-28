@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-12-21T04:15:06.308700+00:00",
+  "purpose": "Illustrative paper figure: same scene across the original DUT Anti-UAV train/test split",
+  "source_split": "original DUT Anti-UAV release (not Clean_v2; locked Clean_v2 Test not accessed)",
+  "pairs": [
+    {
+      "review_scene_id": "review_scene_002",
+      "train": "01025.jpg",
+      "test": "01502.jpg",
+      "ssim": 0.9943222227801674
+    },
+    {
+      "review_scene_id": "review_scene_004",
+      "train": "01230.jpg",
+      "test": "00440.jpg",
+      "ssim": 0.9932997326885622
+    }
+  ],
+  "inputs": {
+    "06_results/Gate2_scene_sequence_audit_v1_20261109/confirmed_cross_split_scene_images.csv": "633980e5e7f26aee2449312411c6585a840b2e2cb123eb5c6410ccb2304b83d1",
+    "02_datasets/DUT_Anti_UAV/images/train/01025.jpg": "c7ad8ccd3d0c0b6adb81bc2297c8fc9735b5ce737f4a477e495655ef1b35e816",
+    "02_datasets/DUT_Anti_UAV/labels/train/01025.txt": "7348afb2e3737ace7bfa3cf7eb3498dc542b326efa535e7ce05e4e5ea1d90dc0",
+    "02_datasets/DUT_Anti_UAV/images/test/01502.jpg": "8f4ac995a4c030afb10441a1fafbbe417230ebbd04d67c5591f69d4a9ca0df3b",
+    "02_datasets/DUT_Anti_UAV/labels/test/01502.txt": "9de40862d628b36686ca5cb32c199574f8f0b6955d92a9caeddb9d75746333ab",
+    "02_datasets/DUT_Anti_UAV/images/train/01230.jpg": "fe208311e9e7d7b11b81865da5eb02596d4664fcb04b7193b471a6ec7f0758bb",
+    "02_datasets/DUT_Anti_UAV/labels/train/01230.txt": "6dbad4b0f8021439622e13fab9134b0620c40e069339ec46f407a73de0a92929",
+    "02_datasets/DUT_Anti_UAV/images/test/00440.jpg": "7249bd56ccd287623a6e1293b7cfe89022d0ad9625127881b219a51030ee88e1",
+    "02_datasets/DUT_Anti_UAV/labels/test/00440.txt": "bdca7e04d4384babc927dc20398648e3100e78ca2d66d3d24efea3933799d6d6"
+  },
+  "outputs": {
+    "scene_leakage_example.png": "f8dabca4bfcebdc1261bca0b570a0936de7d9d529797dd0081871e78ab9426c1",
+    "scene_leakage_example.pdf": "d58c8db35d8c3c7a026fe608dfbda617bce08386360c364b02c30ba48aed0ed3"
+  },
+  "script_sha256": "f9ee55b3e55abd5219d37a933e4f313b8555aaf4860a71609b26dec4d8a130fa"
+}

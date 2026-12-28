@@ -88,7 +88,7 @@ check(proc.returncode == 0 and m and m.group(3) == "0",
 
 # ---------------------------------------------------------------- B. numbers
 src_raw = (LATEX / "main.tex").read_text(encoding="utf-8")
-src = bm.strip_comments(src_raw)
+src = bm.strip_comments(bm.prepare_source(src_raw))
 src_body = src.split("\\begin{document}", 1)[1].split("\\bibliographystyle", 1)[0]
 src_body = re.sub(r"\\setlength\{[^}]*\}\{[^}]*\}", " ", src_body)
 src_body = re.sub(r"\^(\{[^}]*\}|\w)", " ", src_body)  # exponents are checked as superscripts in B4/B5
@@ -124,9 +124,7 @@ check(not miss_fig, "B3. Every number in the TikZ figure is drawn in the Word fi
       f"{len(fig_tokens)} tokens; missing: {miss_fig}" if miss_fig else f"{len(fig_tokens)} tokens")
 
 # Paragraph-level presence, using the build's own conversion and edits.
-edited = src_raw
-for old, new in bm.EDITS:
-    edited = edited.replace(old, new)
+edited = bm.prepare_source(src_raw)
 edited = bm.strip_comments(edited)
 ebody = edited.split("\\end{IEEEkeywords}", 1)[1].split("\\bibliographystyle", 1)[0]
 labels = bm.scan_labels(ebody)
@@ -144,11 +142,11 @@ for line in ebody.splitlines():
         if t.startswith("\\end{table"):
             in_table = False
         continue
-    if not t or t.startswith(("\\section", "\\subsection", "\\label", "\\input", "\\begin", "\\end")):
+    if not t or t.startswith(("\\section", "\\subsection", "\\subsubsection", "\\label", "\\input", "\\begin", "\\end")):
         if cur:
             units.append(" ".join(cur))
             cur = []
-        if t.startswith(("\\section", "\\subsection")):
+        if t.startswith(("\\section", "\\subsection", "\\subsubsection")):
             units.append(t[t.index("{") + 1:-1])
         continue
     if t.startswith("\\item"):
@@ -190,10 +188,10 @@ check(norm(bm.conv_inline(fig_cap, labels, refs)) in word_norm, "B6. Fig. 1 capt
 
 # ---------------------------------------------------------------- C. structure
 captions = [p for p in word_pars if re.match(r"Table \d+\. ", p)]
-check([int(re.match(r"Table (\d+)", c).group(1)) for c in captions] == list(range(1, 8)),
-      "C1. Seven numbered data tables (Table 1-7)", f"{len(captions)} captions")
+check([int(re.match(r"Table (\d+)", c).group(1)) for c in captions] == list(range(1, 9)),
+      "C1. Eight numbered data tables (Table 1-8)", f"{len(captions)} captions")
 eq_tables = [t for t in doc.tables if list(t._tbl.iter(qn("m:oMath")))]
-check(len(doc.tables) - len(eq_tables) == 7, "C2. Seven editable Word tables (plus equation layout tables)",
+check(len(doc.tables) - len(eq_tables) == 8, "C2. Eight editable Word tables (plus equation layout tables)",
       f"{len(doc.tables)} tables in total, {len(eq_tables)} hold equations")
 check(len(math_xml) == 5, "C3. Five editable OMML equations", f"{len(math_xml)} found")
 eq_nums = re.findall(r"^\((\d)\)$", word_text, re.M)

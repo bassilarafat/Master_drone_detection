@@ -1,0 +1,22 @@
+{
+  "status": "SEALED",
+  "sealed_at_utc": "2026-12-15T18:31:02.518691+00:00",
+  "configuration_sha256": "2a99629312e6e3678fa0a628f1c92b07d25201db2f14739fa7882b285530ff5c",
+  "purpose": "Follow-up study: E4-P2T and E0@1024 at level 0; scene-group leakage injection 20/40/60/80%",
+  "sha256": {
+    "configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215.json": "2a99629312e6e3678fa0a628f1c92b07d25201db2f14739fa7882b285530ff5c",
+    "docs/FOLLOWUP_P2T_LEAKAGE_INJECTION_PROTOCOL_20261215.md": "bb78d1b47ff28cade338665b615174d7130ed678f923f533c866888d532de0db",
+    "configs/paper/yolo26s-p2tconv-paper.yaml": "ffaea8537dbca4f5352c232624985af5cccc1e93ad39a40b2302ded7528d8c37",
+    "configs/paper/followup_20261215/injection_manifest.csv": "def9bdfeaeef36163d07dc82bc0314cc831b981a2a75dca36d17609414c8028b",
+    "configs/paper/followup_20261215/injection_plan.json": "8def0073ed323ae768eab22238ef277ac54e3b8d5924b0a86e2ace14f9229cb8",
+    "src/drone_detection/leakage_injection.py": "206a47898fd83728c3e6f8ae44abedded1152c5c18e9f2413290e5b1bb2fe4bc",
+    "tools/build_leakage_injection_sets.py": "e2c958db934cabae43d7c7d9ccde8cc15c1b8ed2c0354e5e22f4da2eb55990a3",
+    "tools/run_followup_p2t_leakage.py": "16e5ccc6a892926aa55647d390d629212eeefeebb95ae802c588b361e53297d1",
+    "tests/test_followup_p2t_leakage.py": "0e73cd4ce75910b9b3ce3f8f9eb96441b82f692339997455c32de55aa720aab0",
+    "configs/paper/YOLO26_LAPTOP_V3_LOCK.json": "4f9fa682607670bf3d4412ceda53b8532c3462b2e88f2aac713652182515a42d",
+    "configs/paper/E0_1280_RESOLUTION_CONTROL_V2.json": "d982b6d01b3db65f65369de933512a736d08ee5ebbb0af5e2e7342fa65cfa1da"
+  },
+  "runs_started_before_seal": false,
+  "test_locked": true,
+  "test_inference_allowed": false
+}

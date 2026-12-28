@@ -54,3 +54,32 @@
 "tools/preflight_controlled.py" -text whitespace=cr-at-eol,-blank-at-eof
 "tools/run_controlled.py" -text whitespace=cr-at-eol,-blank-at-eof
 "06_results/clean_v2_human_scene_review_20261204/**" -text whitespace=cr-at-eol,-blank-at-eof
+# Follow-up study 2026-12-15: hash-bound by configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215_LOCK.json.
+"configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215.json" -text whitespace=cr-at-eol,-blank-at-eof
+"configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215_LOCK.json" -text whitespace=cr-at-eol,-blank-at-eof
+"configs/paper/yolo26s-p2tconv-paper.yaml" -text whitespace=cr-at-eol,-blank-at-eof
+"configs/paper/followup_20261215/**" -text whitespace=cr-at-eol,-blank-at-eof
+"docs/FOLLOWUP_P2T_LEAKAGE_INJECTION_PROTOCOL_20261215.md" -text whitespace=cr-at-eol,-blank-at-eof
+"src/drone_detection/leakage_injection.py" -text whitespace=cr-at-eol,-blank-at-eof
+"tools/build_leakage_injection_sets.py" -text whitespace=cr-at-eol,-blank-at-eof
+"tools/run_followup_p2t_leakage.py" -text whitespace=cr-at-eol,-blank-at-eof
+"tests/test_followup_p2t_leakage.py" -text whitespace=cr-at-eol,-blank-at-eof
+"configs/paper/FOLLOWUP_P2T_LEAKAGE_20261215_ANALYSIS_LOCK.json" -text whitespace=cr-at-eol,-blank-at-eof
+"docs/FOLLOWUP_P2T_LEAKAGE_ANALYSIS_ADDENDUM_20261215.md" -text whitespace=cr-at-eol,-blank-at-eof
+"src/drone_detection/followup_did.py" -text whitespace=cr-at-eol,-blank-at-eof
+"tools/analyze_followup_did.py" -text whitespace=cr-at-eol,-blank-at-eof
+"tests/test_followup_did.py" -text whitespace=cr-at-eol,-blank-at-eof
+# Reduced Part B (Deviation 2, 2026-12-27): hash-bound by configs/paper/FOLLOWUP_REDUCED_PARTB_20261227_LOCK.json.
+"configs/paper/FOLLOWUP_REDUCED_PARTB_20261227.json" -text whitespace=cr-at-eol,-blank-at-eof
+"configs/paper/FOLLOWUP_REDUCED_PARTB_20261227_LOCK.json" -text whitespace=cr-at-eol,-blank-at-eof
+"docs/FOLLOWUP_P2T_LEAKAGE_DEVIATION2_20261227.md" -text whitespace=cr-at-eol,-blank-at-eof
+"docs/FOLLOWUP_P2T_LEAKAGE_REDUCED_ANALYSIS_ADDENDUM_20261227.md" -text whitespace=cr-at-eol,-blank-at-eof
+"src/drone_detection/followup_reduced.py" -text whitespace=cr-at-eol,-blank-at-eof
+"tools/analyze_followup_reduced.py" -text whitespace=cr-at-eol,-blank-at-eof
+"tests/test_followup_reduced.py" -text whitespace=cr-at-eol,-blank-at-eof
+"tools/verify_sealed_bytes.py" -text whitespace=cr-at-eol,-blank-at-eof
+# Sealed as CRLF bytes by FOLLOWUP_P2T_LEAKAGE_20261215_LOCK / _ANALYSIS_LOCK but previously stored without -text
+# (2026-12-27, Deviation 2 section 6): store the sealed bytes verbatim, independent of core.autocrlf.
+"configs/paper/YOLO26_LAPTOP_V3_LOCK.json" -text whitespace=cr-at-eol,-blank-at-eof
+"configs/paper/E0_1280_RESOLUTION_CONTROL_V2.json" -text whitespace=cr-at-eol,-blank-at-eof
+"src/drone_detection/scene_redundancy_analysis.py" -text whitespace=cr-at-eol,-blank-at-eof
