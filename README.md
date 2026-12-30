@@ -7,14 +7,32 @@ small UAVs and real-time performance. Shared implementation lives in the
 `drone_detection` package; model definitions and experiment settings live in
 `configs/`.
 
+## Where to find things
+
+| Looking for | Go to |
+|---|---|
+| Current manuscript | [paper/latex/main.tex](paper/latex/main.tex); the Word edition in [paper/word/](paper/word/) is based on it, with changes listed in its [revision notes](paper/word/REVISION_NOTES.md) |
+| Source of each number in the paper | [Evidence map](paper/latex/EVIDENCE_MAP.md) |
+| Frozen paper tables | [06_results/paper_tables_20261204/](06_results/paper_tables_20261204/) |
+| What each results folder is | [Results index](06_results/README.md) |
+| Protocols and claim wording | [Documentation index](docs/README.md) |
+| Analysis scripts | [Tools index](tools/README.md) |
+
+Drafts in `08_thesis/` date from November 2026 and are not the current manuscript.
+
 ## Layout
 
 ```text
 src/drone_detection/     Reusable training, evaluation, metrics and custom models
 configs/experiments/     Reproducible experiment inputs
 configs/models/         Model topology, historical definitions and labelled drafts
+configs/paper/          Paper protocols, arm configurations and locks
+configs/datasets/       Frozen dataset identities
+paper/                  Current manuscript (LaTeX and Word) and its evidence audit
+tools/                  Analysis and orchestration scripts for the paper
+scripts/                Older launchers, preflights and report builders
 tests/                  Workflow regression and CPU model checks
-docs/architecture.md    Boundaries, migration notes and experiment workflow
+docs/                   Protocols, claim status and guides
 03_code/                Compatible entry points for existing commands
 notebooks/              Exploration and historical analyses
 01_literature/          Research planning and literature notes
@@ -23,8 +41,8 @@ notebooks/              Exploration and historical analyses
 05_models/              Local pretrained weights
 06_results/             Evaluation CSVs and analysis outputs
 07_figures/             Thesis figures
-08_thesis/              Thesis files
-09_papers/              Publications
+08_thesis/              Earlier manuscript drafts and supervisor updates
+09_papers/              Third-party reference papers
 ```
 
 ## Setup
@@ -139,10 +157,10 @@ evaluation for the nine fixed Clean_v2 checkpoints is specified in the
 was executed once and audited. Test remains locked for training and model
 selection.
 
-The current YOLO26 paper milestone and reproducibility state are documented in
-[YOL026 paper milestone](docs/YOL026_PAPER_MILESTONE_20261111.md) and the
-[YOLO26 protocol](docs/paper_protocol_yolo26.md). Only E0_Y26 Seed 17 is
-authorized next; E1/E2/E3 and Test remain locked.
+The controlled YOLO26 runs (E0 and E1-P2 at 960 px, and E0 at 1280 px, with
+seeds 17, 42 and 123) are complete; see the [results index](06_results/README.md).
+E2/E3 were not run. The design is in the [YOLO26 protocol](docs/paper_protocol_yolo26.md),
+and the [November milestone](docs/YOL026_PAPER_MILESTONE_20261111.md) is a dated snapshot.
 
 For visual review of every YOLO26 false positive and a single correction without
 training, see [YOLO26 FP review](docs/yolo26_fp_review.md).
