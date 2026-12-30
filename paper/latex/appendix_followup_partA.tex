@@ -1,0 +1,26 @@
+% DRAFT, not yet \input into main.tex.
+% Sources: 06_results/followup_p2t_leakage_20261221_partA/{estimates.csv,manifest.json}
+%          docs/FOLLOWUP_P2T_LEAKAGE_INJECTION_PROTOCOL_20261215.md (A.3 complexity, A.5, C.5 wording)
+%          docs/FOLLOWUP_P2T_LEAKAGE_DEVIATION_20261220.md (Part B deferred)
+%          per-seed recall_by_size.csv under 04_experiments/followup_20261215/ and controlled_yolo26_v3/
+
+\section{Follow-up stride-4 ablation (Validation only)}
+\label{app:followup}
+
+After the main study we ran a sealed follow-up with two further arms, trained on \cleanv{} Train with the same recipe and seeds (17, 42, 123). E4-P2T@960 keeps the stride-4 output of E1-P2@960 but drops its concatenation with stride-4 backbone features. Its stride-4 branch is built only from stride-8 neck features, upsampled by a learned transposed convolution (54.9 GFLOPs, 0.99$\times$ E1-P2@960). E0@1024 is the stock model at 1024\,px (54.1 GFLOPs, 0.98$\times$), so it spends roughly the compute of the P2 arm on input pixels instead. Both arms were evaluated on Validation only. Table~\ref{tab:followup} gives seed-averaged paired differences with 95\% percentile intervals from 2,000 bootstrap draws over the 321 Validation scene groups. E4-P2T@960 had lower Tiny recall than E1-P2@960 by 6.0\pp{} [$-8.9$, $-3.6$] and lower mAP50 by 3.1\pp{} [$-4.9$, $-1.4$], and it was lower on both metrics in each of the three seeds. Against E0@960 the differences were $-1.8$\pp{} [$-5.2$, $+0.9$] and $-1.3$\pp{} [$-3.0$, $+0.1$]. E0@1024 had lower Tiny recall than E1-P2@960 by 4.6\pp{} [$-7.2$, $-2.3$], with an mAP50 difference of $-1.5$\pp{} [$-3.1$, $+0.1$]. Relative to E0@960 it changed Tiny recall by $-0.3$\pp{} and mAP50 by $+0.3$\pp{}, while precision fell by 4.4\pp{} [$-8.6$, $-0.5$]. These results are consistent with the stride-4 backbone features, rather than the stride-4 grid alone, carrying the Validation gain of E1-P2@960. They are also consistent with a 64\,px increase in input size not reproducing that gain at similar cost. Both readings are exploratory. Validation had already been used in the main study, and the Validation gain of E1-P2@960 did not transfer to Test (Section~\ref{sec:results}). The intervals resample scene groups but not seeds, and the seed-to-seed range of Tiny recall within one arm reached 5.6\pp{}. Several runs were resumed after interruption, and mAP50-95 is reported as a point estimate only. A planned second part, which would have added frames from the same audit scene groups to training, was not run. This follow-up therefore gives no estimate of the effect of scene-group leakage on accuracy.
+
+\begin{table}[t]
+\centering
+\caption{Follow-up arms on \cleanv{} Validation. Paired differences in percentage points, mean of three seeds; 95\% scene-group bootstrap percentile intervals (321 groups, 2,000 draws). Exploratory; Test not accessed.}
+\label{tab:followup}
+\begin{tabular}{lcc}
+\hline
+Contrast & Tiny recall (\pp) & mAP50 (\pp) \\
+\hline
+E4-P2T@960 $-$ E1-P2@960 & $-6.0$ [$-8.9$, $-3.6$] & $-3.1$ [$-4.9$, $-1.4$] \\
+E4-P2T@960 $-$ E0@960    & $-1.8$ [$-5.2$, $+0.9$] & $-1.3$ [$-3.0$, $+0.1$] \\
+E0@1024 $-$ E1-P2@960    & $-4.6$ [$-7.2$, $-2.3$] & $-1.5$ [$-3.1$, $+0.1$] \\
+E0@1024 $-$ E0@960       & $-0.3$ [$-3.3$, $+2.4$] & $+0.3$ [$-1.1$, $+1.4$] \\
+\hline
+\end{tabular}
+\end{table}

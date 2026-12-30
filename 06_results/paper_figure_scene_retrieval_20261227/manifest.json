@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-12-27T12:10:59.499529+00:00",
+  "purpose": "Schematic paper figure: Clean_v2 candidate retrieval (DINOv2 CLS + patch-mean kNN, pHash, prior links)",
+  "numbers_from_reports": {
+    "images": 9451,
+    "construction": {
+      "k_per_descriptor": 60,
+      "phash_k": 20,
+      "phash_max": 8,
+      "candidates": 459118
+    },
+    "fresh_audit": {
+      "k_per_descriptor": 120,
+      "phash_k": 40,
+      "phash_max": 8,
+      "candidates": 1106070
+    },
+    "final_ledger_pairs": 1106071,
+    "targeted_additional_pairs": 1
+  },
+  "locked_test_accessed": false,
+  "images_opened": false,
+  "inputs": {
+    "02_datasets/DUT_Anti_UAV_Clean_v2/construction_retrieval_report.json": "5c4e5a82b940d2305d97fa721b8fe6e82190ca1511dae30fbc2b386f71fcb6cd",
+    "02_datasets/DUT_Anti_UAV_Clean_v2/fresh_retrieval_report.json": "4f9d49dbfb33c83bed6fc6ff3ec5b25b75806d085ebb95e9df49d0c72fd2f950",
+    "02_datasets/DUT_Anti_UAV_Clean_v2/targeted_visual_extension.json": "d5671f5eeb5834dcb2584fbc9b450ccb4c465464589340b1a9c83c1d8a8a16e2"
+  },
+  "outputs": {
+    "scene_retrieval.png": "1aaf6a4f263c05b572d07f41949535d892dd64b75cfca19dd396a7269eedc746",
+    "scene_retrieval.pdf": "5f3eaeb671eb03eb58ff3ef05c3c18c58347a955ce61d480614bf0526fe1a0e2"
+  },
+  "script_sha256": "5737fa611adb130ec3c23fdba7deb71a8e12cf58115a28ea7ebbea79278a0c8b"
+}
